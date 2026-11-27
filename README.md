@@ -69,10 +69,3 @@ Windows：`.\scripts\windows\dev-stack-isolated.bat`
 本地预览：`pip install -r requirements-docs.txt && mkdocs serve`
 
 ---
-
-
-<div align="center">
-
-Built by **EvovexAI** · [English](README.en.md)
-
-</div>
