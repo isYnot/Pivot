@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 
 # Stable id so Agent / UI can rely on it across fresh installs.
 BUILTIN_USER_GUIDE_VAULT_ID = "evoflow-user-guide"
-BUILTIN_USER_GUIDE_VAULT_NAME = "EvoFlow 用户指南"
+BUILTIN_USER_GUIDE_VAULT_NAME = "Pivot 用户指南"
 BUILTIN_OWNED_USER_GUIDE_KB_ID = "kb_builtin_user_guide"
 _FP_META_KEY = f"builtin_owned:{BUILTIN_USER_GUIDE_VAULT_ID}:fingerprint"
 

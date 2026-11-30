@@ -1,7 +1,7 @@
 """ChatGPT / Codex subscription OAuth (device-code + refresh).
 
 Ported from Hermes Agent ``hermes_cli.auth`` Codex helpers (device-code login,
-``refresh_codex_oauth_pure``). Tokens are stored under EvoFlow home so they do
+``refresh_codex_oauth_pure``). Tokens are stored under Pivot home so they do
 not fight Codex CLI's ``~/.codex/auth.json`` refresh rotation by default;
 CLI import remains an explicit option.
 """
@@ -365,7 +365,7 @@ def resolve_runtime_tokens(
             "account_id": refreshed.get("account_id") or tokens.get("account_id") or "",
         }
         last_refresh = refreshed.get("last_refresh") or _utc_now_iso()
-        # Persist into EvoFlow store even when source was CLI import, so refresh
+        # Persist into Pivot store even when source was CLI import, so refresh
         # rotation stays local and does not stomp Codex CLI's file.
         save_auth_store(tokens, source="refresh" if source == "cli" else source, last_refresh=last_refresh)
         source = "evoflow"
@@ -432,7 +432,7 @@ def import_cli_and_save() -> dict[str, Any]:
             code="codex_cli_missing",
             relogin_required=True,
         )
-    # Refresh once so we own a rotated refresh token in EvoFlow store.
+    # Refresh once so we own a rotated refresh token in Pivot store.
     if tokens.get("refresh_token"):
         try:
             refreshed = refresh_codex_oauth_pure(tokens["access_token"], tokens["refresh_token"])

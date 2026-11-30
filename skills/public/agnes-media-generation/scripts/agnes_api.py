@@ -27,7 +27,7 @@ def get_api_key() -> str:
         if value:
             return value
     raise SystemExit(
-        "Missing Agnes API key. Add AGNES_API_KEY in EvoFlow: Settings → Environment variables."
+        "Missing Agnes API key. Add AGNES_API_KEY in Pivot: Settings → Environment variables."
     )
 
 
@@ -125,7 +125,7 @@ def extract_video_urls(data: dict[str, Any]) -> list[str]:
 
 def download_url(url: str, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
-    req = urllib.request.Request(url, headers={"User-Agent": "EvoFlow-Agnes/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Pivot-Agnes/1.0"})
     with urllib.request.urlopen(req, timeout=300) as resp:
         dest.write_bytes(resp.read())
 

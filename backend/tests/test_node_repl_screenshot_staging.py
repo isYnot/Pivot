@@ -453,7 +453,7 @@ class TestCompactBrowserDocsDump:
         )
         out = _maybe_compact_browser_docs_dump(fake)
         assert out == _EVOFLOW_COMPACT_BROWSER_DOCS
-        assert "EvoFlow compact API guide" in out
+        assert "Pivot compact API guide" in out
         assert len(out) < len(fake)
 
         with_tail = fake + '\n==> {"ok": true, "title": "Shanghai"}'

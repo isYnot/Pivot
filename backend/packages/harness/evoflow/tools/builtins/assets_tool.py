@@ -710,7 +710,7 @@ def assets_tool(
             # 真正的原因其实只有三种，且都能从入参一眼判出来：
             #   ① 少写 `.md` 后缀 —— '系统优化清单-按可证伪性排序'，磁盘上无同名文件，
             #      resolve_asset_rel 的 basename 查找自然落空，裸名原样返回 → 被拒；
-            #   ② 传了绝对路径 —— 'D:/dev/github/EvoFlow/../检索效果AB的池规模口径.md'，
+            #   ② 传了绝对路径 —— 'D:/dev/github/Pivot/../检索效果AB的池规模口径.md'，
             #      资产是 entity 相对路径，盘符/..  一律不参与解析；
             #   ③ 确实写到了白名单外 —— 'outputs/_perf_probe_w.md'、'memory/_inbox/...'
             #      （探针/收件箱不属于四个可写目录），这类原样拒是对的。

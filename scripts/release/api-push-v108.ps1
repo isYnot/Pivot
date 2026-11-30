@@ -9,7 +9,7 @@
 [CmdletBinding()]
 param(
   [string]$Owner = 'EvovexAI',
-  [string]$Repo  = 'EvoFlow',
+  [string]$Repo  = 'Pivot',
   [string]$FromRef = '9a08e42a',
   [string]$ToRef   = '71e327ad',
   [switch]$DryRun

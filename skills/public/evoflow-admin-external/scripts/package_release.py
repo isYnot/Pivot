@@ -2,7 +2,7 @@
 """Build downloadable evoflow-admin-external release artifacts.
 
 Produces (official-aligned layout):
-  evoflow-admin-external-<ver>.zip     # preferred for EvoFlow install
+  evoflow-admin-external-<ver>.zip     # preferred for Pivot install
   evoflow-admin-external-<ver>.skill   # same ZIP bytes, .skill extension
   SHA256SUMS.txt
 

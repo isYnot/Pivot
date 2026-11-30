@@ -12,7 +12,7 @@
   Release tag, e.g. v1.2.3
 
 .PARAMETER NsisDir
-  Directory containing EvoFlow_*_x64-setup.exe (+ optional .sha256 / nsis.zip)
+  Directory containing Pivot_*_x64-setup.exe (+ optional .sha256 / nsis.zip)
 
 .PARAMETER Body
   Release notes markdown/text.
@@ -76,13 +76,13 @@ function Get-GiteeToken {
 }
 
 $owner = if ($env:GITEE_OWNER) { $env:GITEE_OWNER.Trim() } else { "evovexai" }
-$repo = if ($env:GITEE_REPO) { $env:GITEE_REPO.Trim() } else { "EvoFlow" }
+$repo = if ($env:GITEE_REPO) { $env:GITEE_REPO.Trim() } else { "Pivot" }
 $token = Get-GiteeToken
 $tagName = $Tag.Trim()
 if (-not $tagName.StartsWith('v')) { $tagName = "v$tagName" }
 $semVer = $tagName.Substring(1)
-if (-not $ReleaseName) { $ReleaseName = "EvoFlow $semVer" }
-if (-not $Body) { $Body = "EvoFlow $semVer" }
+if (-not $ReleaseName) { $ReleaseName = "Pivot $semVer" }
+if (-not $Body) { $Body = "Pivot $semVer" }
 
 $apiBase = "https://gitee.com/api/v5/repos/$owner/$repo"
 $rel = $null

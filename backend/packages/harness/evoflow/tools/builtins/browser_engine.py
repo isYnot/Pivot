@@ -1,8 +1,8 @@
-"""EvoFlow browser engine — single Tauri-orchestrator (ZCode parity).
+"""Pivot browser engine — single Tauri-orchestrator (ZCode parity).
 
 ZCode's architecture in one sentence: renderer creates a child ``<webview>``,
 the main process attaches CDP to it, and the agent drives the *same* webview
-through that single CDP channel. EvoFlow's twist is that the agent lives in a
+through that single CDP channel. Pivot's twist is that the agent lives in a
 separate Python gateway, so commands have to cross the process boundary — this
 file is the cross-process dispatcher.
 
@@ -377,7 +377,7 @@ async def _dispatch_run(
     """
     if _read_transport_marker() == "edge":
         raise RuntimeError(
-            "EvoFlow only drives the in-app WebView2 panel. "
+            "Pivot only drives the in-app WebView2 panel. "
             "System Edge is not used. Restart the desktop app so the panel browser is available."
         )
 
@@ -385,7 +385,7 @@ async def _dispatch_run(
     if not port:
         raise RuntimeError(
             "WebView2 CDP bridge not running. "
-            "Is the EvoFlow desktop app running and has it finished booting?"
+            "Is the Pivot desktop app running and has it finished booting?"
         )
 
     url = f"http://127.0.0.1:{port}/browser-cdp/command"
@@ -1068,7 +1068,7 @@ class BrowserEngine:
     def drop_session_if_not_embedded(self, thread_id: str, cdp_url: str) -> bool:
         """ZCode parity — discard any stale session so the next call rebinds.
 
-        In ZCode this is a guard against a stale guest WebContents; in EvoFlow the
+        In ZCode this is a guard against a stale guest WebContents; in Pivot the
         underlying WebView2 is fixed, so there's nothing to rebind to. We still
         expose the method (panel-side ``registerBrowserEmbedCdp`` calls it as a
         safety net) and return ``False`` — there is no stale session to drop

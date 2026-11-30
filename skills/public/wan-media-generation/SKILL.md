@@ -41,7 +41,7 @@ Harness provider 名 **`wan`**。运行时与平台 `media.*` **共用** `provid
 | 万相视频总览 | [视频生成 API](https://help.aliyun.com/zh/model-studio/wan-video-generation-api-reference) |
 | 万相 2.1/2.6 文生图（legacy） | [文生图 V2](https://help.aliyun.com/zh/model-studio/text-to-image-v2-api-reference) |
 
-API 基址默认：`https://dashscope.aliyuncs.com/api/v1`  
+API 基址默认：`https://dashscope.aliyuncs.com/api/v1`
 认证：`Authorization: Bearer <DASHSCOPE_API_KEY>`
 
 ## 凭据
@@ -119,5 +119,5 @@ python skills/public/wan-media-generation/scripts/wan_api.py image \
 
 - 图生图未传 `--reference-image-urls`
 - 视频未 `task-get` / `--poll` 就当作失败
-- Key 未在 EvoFlow **启用**
+- Key 未在 Pivot **启用**
 - 失败 **勿自动换** 其它厂商（须用户同意）

@@ -1,7 +1,7 @@
 """PDF page extraction for the read tool (zcode Read PDF alignment).
 
 zcode reads PDFs either natively (base64 file part) or by rendering pages to
-images via Poppler. EvoFlow's read pipeline is text-based, so the equivalent
+images via Poppler. Pivot's read pipeline is text-based, so the equivalent
 alignment is **per-page text extraction** via pdfminer.six (already a
 transitive dependency through markitdown):
 

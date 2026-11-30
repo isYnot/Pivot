@@ -1,4 +1,4 @@
-﻿# Shared helpers for EvoFlow backend (Gateway with LangGraph in-process) on Windows.
+﻿# Shared helpers for Pivot backend (Gateway with LangGraph in-process) on Windows.
 # Keep this file as UTF-8 with BOM; Windows PowerShell 5.1 mis-parses it if the BOM is stripped.
 # Port roles in this repo:
 #   1420 — Tauri 桌面开发时加载的前端地址 (evopanel/src-tauri/tauri.conf.json devUrl)，即「桌面 Web」入口
@@ -386,7 +386,7 @@ function Stop-EvoFlowBackend {
         }
     }
     if (Test-Path -LiteralPath $pidFile) {
-        Write-Host "  Stopping console sessions from PID file (same as closing the two EvoFlow windows)..." -ForegroundColor DarkGray
+        Write-Host "  Stopping console sessions from PID file (same as closing the two Pivot windows)..." -ForegroundColor DarkGray
         foreach ($line in @(Get-Content -LiteralPath $pidFile -ErrorAction SilentlyContinue)) {
             if ($line -match '^\s*langgraph_ps_pid=(\d+)\s*$') {
                 Stop-EvoFlowProcessTree -ProcessId ([int]$Matches[1])
@@ -663,7 +663,7 @@ function Start-EvoFlowBackend {
         $gatewayEventsEnv += "`$env:INTERNAL_EVENTS_SECRET='$escaped'; "
     }
 
-    $gwTitle = "EvoFlow Gateway :$gatewayPortInt [LangGraph in-process] [close window = stop]"
+    $gwTitle = "Pivot Gateway :$gatewayPortInt [LangGraph in-process] [close window = stop]"
 
     # LangGraph CLI may print UTF-8 / symbols; default GBK consoles throw UnicodeEncodeError and look like a stuck black window.
     # PYTHONUNBUFFERED surfaces early logs while the agent graph imports (can take 30–90s on cold start).

@@ -1,7 +1,7 @@
 /**
  * 右栏开合的统一写入口（overlay defer + 可选 flushSync + 恢复 stream bump）。
  *
- * 这不是 ZCode「高频 store commit」：EvoFlow 流式写右栏走 rightStageStore 自己的
+ * 这不是 ZCode「高频 store commit」：Pivot 流式写右栏走 rightStageStore 自己的
  * 路径；这里只收敛「用户点开/关掉侧栏时」反复出现的三件套——
  *   1. setChatOverlayDefer：挡住 scheduleBump，避免布局抖动中途被流式 UI 抢重绘；
  *   2. flushSync：布局相关 setState 同帧落地，再让后续逻辑读到新 DOM/状态；

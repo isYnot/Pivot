@@ -19,7 +19,7 @@ bt = importlib.import_module("evoflow.tools.zcode_port.bash_tool")
     [
         ("git status --short", True),
         ("git -C 'D:/repo' log --oneline -5", True),
-        ("cd D:/dev/github/EvoFlow && ls -la", True),
+        ("cd D:/dev/github/Pivot && ls -la", True),
         ("cd D:/repo && git status --short | head -30", True),
         ("npm install", False),
         ("pytest -q", False),

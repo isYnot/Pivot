@@ -1,5 +1,5 @@
 /**
- * EvoFlow 对话内工作流进度卡 —— 走 ZCode ``WorkflowRunDigest``（协议对齐）。
+ * Pivot 对话内工作流进度卡 —— 走 ZCode ``WorkflowRunDigest``（协议对齐）。
  *
  * 数据优先用工具卡 context 上的 ``workflowRun`` 投影（snapshot.workflowRuns join）；
  * 否则本地 ``GET /tasks`` 投影成同一套 ``WorkflowRunState`` + 因果图。

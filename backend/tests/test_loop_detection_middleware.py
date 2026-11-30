@@ -470,7 +470,7 @@ class TestErrorRepeat:
         等于固化了个用不了的工具。近 2 天该拦截共 700 次。
         """
         base = (
-            "cd /d/dev/github/EvoFlow/backend && "
+            "cd /d/dev/github/Pivot/backend && "
             "PYTHONPATH=packages/harness:. python packages/harness/scripts/obs_query.py --db obs "
         )
         cmd_a = base + '--sql "SELECT tool_name, count(*) FROM t GROUP BY tool_name"'
@@ -498,10 +498,10 @@ class TestErrorRepeat:
         """
         seen = set()
         for cmd in (
-            "cd /d/dev/github/EvoFlow/backend && PYTHONPATH=. uv run python scripts/verify_a.py",
-            "cd /d/dev/github/EvoFlow/backend && PYTHONPATH=. uv run python scripts/verify_b.py",
-            "cd /d/dev/github/EvoFlow/backend && PYTHONPATH=. uv run pytest tests/test_x.py -q",
-            "cd /d/dev/github/EvoFlow/backend && PYTHONPATH=. uv run python -m pytest tests/test_y.py -q",
+            "cd /d/dev/github/Pivot/backend && PYTHONPATH=. uv run python scripts/verify_a.py",
+            "cd /d/dev/github/Pivot/backend && PYTHONPATH=. uv run python scripts/verify_b.py",
+            "cd /d/dev/github/Pivot/backend && PYTHONPATH=. uv run pytest tests/test_x.py -q",
+            "cd /d/dev/github/Pivot/backend && PYTHONPATH=. uv run python -m pytest tests/test_y.py -q",
         ):
             fp = _terminal_command_fingerprint({"command": cmd})
             assert fp is not None, cmd
@@ -509,7 +509,7 @@ class TestErrorRepeat:
         assert len(seen) == 4, seen
         # 同一门禁重复跑仍算同一目标（不得因剥前缀而失去检测力）
         again = _terminal_command_fingerprint(
-            {"command": "cd /d/dev/github/EvoFlow/backend && PYTHONPATH=. uv run pytest tests/test_x.py -q"}
+            {"command": "cd /d/dev/github/Pivot/backend && PYTHONPATH=. uv run pytest tests/test_x.py -q"}
         )
         assert again in seen, again
 
@@ -538,11 +538,11 @@ class TestErrorRepeat:
         第12轮已把 echo/printf 当打点跳过，但 ``date`` 漏了 —— 同一缺陷的另一半。
         """
         pytest_cmd = (
-            "cd /d/dev/github/EvoFlow/backend && PYTHONPATH=packages/harness:. "
+            "cd /d/dev/github/Pivot/backend && PYTHONPATH=packages/harness:. "
             "python -m pytest tests/test_craft_note_body_dedup.py 2>&1 | tail -3; date +%H:%M:%S"
         )
         obs_cmd = (
-            "cd /d/dev/github/EvoFlow && python backend/packages/harness/scripts/obs_query.py "
+            "cd /d/dev/github/Pivot && python backend/packages/harness/scripts/obs_query.py "
             "--list-tables 2>&1 | tail -10; date +%H:%M:%S"
         )
         f1 = _terminal_command_fingerprint({"command": pytest_cmd})
@@ -624,12 +624,12 @@ class TestCompoundCommandFingerprint:
         本条断言在旧版下**确实红**（不是自造样例那种两版都能过的假证据）。
         """
         only_ruff = (
-            'cd /d/dev/github/EvoFlow && python -m ruff check '
+            'cd /d/dev/github/Pivot && python -m ruff check '
             'backend/packages/harness/evoflow/agents/middlewares/tool_error_handling_middleware.py'
             '; echo "RUFF_EXIT=$?"'
         )
         compile_plus_ruff = (
-            'cd /d/dev/github/EvoFlow && echo "=== FRESH gates on round-5 file ===" && cd backend '
+            'cd /d/dev/github/Pivot && echo "=== FRESH gates on round-5 file ===" && cd backend '
             '&& python -m py_compile packages/harness/evoflow/agents/middlewares/'
             'tool_error_handling_middleware.py; echo "PYC_EXIT=$?"; '
             'python -m ruff check packages/harness/evoflow/agents/middlewares/'
@@ -649,13 +649,13 @@ class TestCompoundCommandFingerprint:
         实际跑的东西不同：前者只查 E1~E5，后者多查工作区状态与 E6。
         """
         e1_to_e5 = (
-            'cd /d/dev/github/EvoFlow && echo "===E1) 三份说明文件无未提交改动（diff应为空）===" '
+            'cd /d/dev/github/Pivot && echo "===E1) 三份说明文件无未提交改动（diff应为空）===" '
             '&& git diff --name-only -- evopanel/CHANGELOG.md scripts/maintainer/update/latest.json '
             '; echo "(空=无回退)" && echo "===E5) 交付文档存在===" '
             '&& test -f docs/roles/release-engineer/20261115-16/1.3.28发版核对结论.md && echo ok'
         )
         e1_to_e6 = (
-            'cd /d/dev/github/EvoFlow && echo "===E1) 工作区状态（别的工作流未提交，非我造成）===" '
+            'cd /d/dev/github/Pivot && echo "===E1) 工作区状态（别的工作流未提交，非我造成）===" '
             '&& git status --porcelain && echo "===E2) 我的三份说明文件无未提交回退===" '
             '&& git diff --name-only -- evopanel/CHANGELOG.md ; echo "(空=无回退)" '
             '&& echo "===E6) 交付文档存在===" '
@@ -791,8 +791,8 @@ class TestMutationResetsExploreHistory:
     下面用那两条真实命令原文复跑，不是自造样例。
     """
 
-    REAL_PYTEST = "cd /d/dev/github/EvoFlow/backend && PYTHONPATH=packages/harness:. python -m pytest"
-    REAL_PYCOMPILE = "cd /d/dev/github/EvoFlow/backend && python -m py_compile packages/harness/evoflow/"
+    REAL_PYTEST = "cd /d/dev/github/Pivot/backend && PYTHONPATH=packages/harness:. python -m pytest"
+    REAL_PYCOMPILE = "cd /d/dev/github/Pivot/backend && python -m py_compile packages/harness/evoflow/"
 
     @staticmethod
     def _ok_write(call_id="call_write_ok"):

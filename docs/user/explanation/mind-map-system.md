@@ -133,7 +133,7 @@ AI 告诉你"已修复"之前，思维导图里必须有对应的 `claim:` 结�
 🎯 goal:session —— 会话目标
   └─ 🔄 flow:auth-error —— 排查认证错误
        ├─ 📄 file:src/auth.ts —— verifyToken() L42
-       ├─ 📄 file:src/jwt.ts —— decodeToken() 
+       ├─ 📄 file:src/jwt.ts —— decodeToken()
        ├─ ⚡ fn:verify_token —— def verify_token(token: str) -> dict
        ├─ ❓ gap:jwt-decode —— "假设：token 解码失败" → refuted
        ├─ ✅ claim:auth-fix —— "根因：缺 Bearer 前缀检查"
@@ -201,7 +201,7 @@ AI 在排查过程中——读文件、搜索代码、跑命令——每一步�
 
 ## 使用方式
 
-思维导图由 AI 自动构建，用户通常不需要手动操作。但在 EvoFlow 面板中，你可以：
+思维导图由 AI 自动构建，用户通常不需要手动操作。但在 Pivot 面板中，你可以：
 
 - **查看图谱**：在会话面板中查看实时构建的思维导图树形结构
 - **查看图表**：点击 `diagram:` 节点查看渲染后的 Mermaid 图表

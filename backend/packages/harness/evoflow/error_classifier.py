@@ -1,4 +1,4 @@
-"""Centralized API error classification for EvoFlow.
+"""Centralized API error classification for Pivot.
 
 Maps API errors from various providers (OpenAI, Anthropic, etc.) to
 structured recovery actions. Enables smart retry, credential rotation,

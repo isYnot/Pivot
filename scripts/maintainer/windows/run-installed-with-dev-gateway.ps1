@@ -1,8 +1,8 @@
-# Launch installed EvoFlow but prefer editable backend (thinking-off / local fixes).
+# Launch installed Pivot but prefer editable backend (thinking-off / local fixes).
 # Usage:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\maintainer\windows\run-installed-with-dev-gateway.ps1
 param(
-  [string]$InstallExe = "D:\app\EvoFlow\evoflow.exe",
+  [string]$InstallExe = "D:\app\Pivot\evoflow.exe",
   [string]$BackendDir = ""
 )
 

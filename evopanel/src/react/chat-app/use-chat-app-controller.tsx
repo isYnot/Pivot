@@ -1654,7 +1654,7 @@ export function useChatAppController() {
     return true
   })
   const [voiceReplyEnabled, setVoiceReplyEnabled] = useState(() => getVoiceReplyEnabled())
-  /** V4 ConversationTimeline sticky bottomDock 挂载点：EvoFlow 输入区 portal 进去，与 ZCode 同滚动视口。 */
+  /** V4 ConversationTimeline sticky bottomDock 挂载点：Pivot 输入区 portal 进去，与 ZCode 同滚动视口。 */
   const [v4ComposerHostEl, setV4ComposerHostElState] = useState<HTMLElement | null>(null)
   // 回调 ref：同节点身份不 setState；避免 portal/侧栏开合时 null→el 空转触发 #185。
   const setV4ComposerHostEl = useCallback((node: HTMLElement | null) => {
@@ -3957,7 +3957,7 @@ export function useChatAppController() {
     suppressedGoalProposalKeysRef.current.clear()
   }, [selectedSessionKey])
 
-  // EvoFlow：v4 目标活跃（active/verifying）时抑制 hosted goal 提案面板。
+  // Pivot：v4 目标活跃（active/verifying）时抑制 hosted goal 提案面板。
   // threadId 从会话映射同步取（映射未命中返回 false，下一轮 effect 再收敛）。
   const isV4GoalActiveForSession = useCallback((sk: string | null | undefined): boolean => {
     const key = String(sk || '').trim()
@@ -5767,11 +5767,11 @@ export function useChatAppController() {
       ? '显示子任务工作流'
       : '工作流（当前会话暂无）'
 
-  
+
 
   const knowledgeMapToggleTitle = knowledgeMapPanelOpen ? '隐藏思维导图' : '显示思维导图'
 
-  
+
 
   // 浏览器面板头部开关：存在则激活，再点一次关掉这一页（不关整栏其它标签）
   // 小V 占用期间按小V 会话过滤，避免主对话签混进右侧。
@@ -5986,7 +5986,7 @@ export function useChatAppController() {
     return () => window.removeEventListener('keydown', onKey)
   }, [workspaceFolderMenuOpen])
 
-  
+
   const planExecToolArrays = useMemo(() => [mergedPlanTools], [mergedPlanTools])
 
   const planExecConfirmAnchor = useMemo(

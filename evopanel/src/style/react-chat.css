@@ -781,7 +781,7 @@ html[data-theme='dark'] .react-chat-aside-brand-logo {
 }
 
 /* 激活态：ZCode 用 bg-selected 底色 + 保持 400，不靠加粗区分。
-   EvoFlow 原来 active 提到 500 并加左侧 3px 竖条，和底色并存时显得又重又挤。 */
+   Pivot 原来 active 提到 500 并加左侧 3px 竖条，和底色并存时显得又重又挤。 */
 .react-chat-aside-nav-item.active {
   background: var(--shell-active-bg, color-mix(in srgb, var(--accent, #635bff) 10%, transparent));
   color: var(--text-primary, #1a1c24);
@@ -8692,7 +8692,7 @@ html.dark .react-chat-conversation-col {
 }
 
 /*
- * V4 ConversationTimeline 挂进 EvoFlow 后：正文列默认吃 zcode 的 max-w-4xl/6xl，
+ * V4 ConversationTimeline 挂进 Pivot 后：正文列默认吃 zcode 的 max-w-4xl/6xl，
  * 与底部 composer-shell 外层（dock gutter 内、--chat-composer-max）错位。
  * 这里强制同一中轴、同宽：滚动层 gutter = dock gutter；正文列与 composer-stack
  * 都限宽 --chat-composer-max 并水平居中。

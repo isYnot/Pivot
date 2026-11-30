@@ -452,7 +452,7 @@ _CACHED_PORT: dict[str, int] = {}
 def _read_browser_cdp_port() -> int | None:
     """Read the CDP HTTP server port from the well-known file.
 
-    Resolves the EvoFlow home dir the same way the engine does (EVOFLOW_CONFIG_DIR
+    Resolves the Pivot home dir the same way the engine does (EVOFLOW_CONFIG_DIR
     and the debug-build ~/.evoflow-dev variant), not a hardcoded ~/.evoflow.
     """
     from evoflow.tools.builtins.browser_engine import _resolve_evoflow_dir

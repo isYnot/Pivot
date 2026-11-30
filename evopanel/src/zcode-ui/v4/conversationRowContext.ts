@@ -88,9 +88,9 @@ export interface ConversationRowRenderContext {
   onOpenFileLink?: (target: MessageFileLinkTarget) => void;
   onOpenSubagentSession?: (request: OpenSubagentSideTabRequest) => void;
   /**
-   * EvoFlow：Agent/Task 工具卡 → 右侧「子代理实时输出」面板。
+   * Pivot：Agent/Task 工具卡 → 右侧「子代理实时输出」面板。
    * zcode 原生靠 subagentRow（镜像事件配对）拿到 childSessionId 才有下钻；
-   * EvoFlow 的 AG-UI wire 不产镜像事件，宿主按 toolCallId 联接 subagentTasks
+   * Pivot 的 AG-UI wire 不产镜像事件，宿主按 toolCallId 联接 subagentTasks
    * 后打开 transcript 面板。缺席即卡片无「在右侧打开」入口（对齐 zcode 语义）。
    */
   onOpenSubagentToolCall?: (toolCallId: string) => void;
@@ -172,7 +172,7 @@ export interface ConversationRowRenderContext {
    */
   workflowGraphByToolCallId?: ReadonlyMap<string, WorkflowCausalityGraphData>;
   /**
-   * EvoFlow：底部 SessionChildWorkIcons 已亮的 workflow（execution/state.childWorks），
+   * Pivot：底部 SessionChildWorkIcons 已亮的 workflow（execution/state.childWorks），
    * 轮尾 digest 在工具行 join 不到时仍用这些 run 出卡——与图标同源。
    */
   childWorkActiveWorkflows?: ReadonlyArray<{
@@ -181,7 +181,7 @@ export interface ConversationRowRenderContext {
     summary: WorkflowRunCardSummary;
   }>;
   /**
-   * EvoFlow：childWorks 熄灭后仍按发起轮钉住的进度卡（流式结束 / 跑完后不丢卡）。
+   * Pivot：childWorks 熄灭后仍按发起轮钉住的进度卡（流式结束 / 跑完后不丢卡）。
    * turnKey = ConversationTurnGroup unit.key。
    */
   workflowDigestSticky?: ReadonlyArray<{
@@ -223,7 +223,7 @@ export interface ConversationRowRenderContext {
     params: Parameters<ConversationTransport["attachmentReadRange"]>[0],
   ) => ReturnType<ConversationTransport["attachmentReadRange"]>;
   /**
-   * EvoFlow 等宿主：在指定 toolCall 卡片正下方渲染授权 UI（对齐旧 MessageRow 行内审批）。
+   * Pivot 等宿主：在指定 toolCall 卡片正下方渲染授权 UI（对齐旧 MessageRow 行内审批）。
    * 缺席则不渲染；不要用底部浮层代替，避免「乱弹」脱离对应命令行。
    */
   renderToolCallApproval?: (toolCallId: string) => ReactNode;

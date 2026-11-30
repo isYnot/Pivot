@@ -386,7 +386,7 @@ function channelsShellHtml(settingsModal) {
     <div class="page-header">
       <div>
         <h1 class="page-title">IM Channels</h1>
-        <p class="page-desc">Manage EvoFlow multi-channel (Feishu, Weixin, Slack, Telegram, etc)</p>
+        <p class="page-desc">Manage Pivot multi-channel (Feishu, Weixin, Slack, Telegram, etc)</p>
       </div>
       <div class="page-actions">
         <button type="button" class="btn btn-secondary btn-sm" id="btn-reload">Reload</button>
@@ -643,7 +643,7 @@ function renderChannels(page, data) {
   html += '</div>'
   html += '</div>'
   html +=
-    '<p class="im-field-hint" style="margin:0">\u6bcf\u4e2a\u5fae\u4fe1\u53f7\u72ec\u7acb\u626b\u7801\u7ed1\u5b9a\u4e00\u4e2a\u673a\u5668\u4eba\uff1b\u9ed8\u8ba4\u5168\u90e8\u63a5\u5165\u4e3b\u667a\u80fd\u4f53\uff0c\u4e5f\u53ef\u628a\u67d0\u4e2a\u8d26\u53f7\u6539\u7ed1\u7ed9\u6307\u5b9a AI \u5458\u5de5\u3002\u89e3\u7ed1\u53ea\u505c\u6b62 EvoFlow \u54cd\u5e94\uff0c\u5fae\u4fe1 App \u91cc\u7684\u673a\u5668\u4eba\u9700\u81ea\u884c\u5220\u9664\u3002</p>'
+    '<p class="im-field-hint" style="margin:0">\u6bcf\u4e2a\u5fae\u4fe1\u53f7\u72ec\u7acb\u626b\u7801\u7ed1\u5b9a\u4e00\u4e2a\u673a\u5668\u4eba\uff1b\u9ed8\u8ba4\u5168\u90e8\u63a5\u5165\u4e3b\u667a\u80fd\u4f53\uff0c\u4e5f\u53ef\u628a\u67d0\u4e2a\u8d26\u53f7\u6539\u7ed1\u7ed9\u6307\u5b9a AI \u5458\u5de5\u3002\u89e3\u7ed1\u53ea\u505c\u6b62 Pivot \u54cd\u5e94\uff0c\u5fae\u4fe1 App \u91cc\u7684\u673a\u5668\u4eba\u9700\u81ea\u884c\u5220\u9664\u3002</p>'
   html += '<div id="weixin-accounts-body" class="im-bindings-body" aria-live="polite">\u2014</div>'
   html += '</div>'
   html += '</div>'
@@ -1668,7 +1668,7 @@ async function refreshWeixinAccountsUi() {
         if (act === 'delete') {
           const ok = await showConfirm(
             '确定解绑这个微信账号（…' + accountId.slice(-8) + '）？\n\n'
-            + '解绑后 EvoFlow 不再响应这个微信机器人；微信 App 里的机器人需自行删除/拉黑。',
+            + '解绑后 Pivot 不再响应这个微信机器人；微信 App 里的机器人需自行删除/拉黑。',
           )
           if (!ok) return
           try {

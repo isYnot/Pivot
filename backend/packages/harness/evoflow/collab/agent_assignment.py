@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 # Built-in worker ids (aligned with evoflow.subagents.builtins / agents_config materialize).
 BUILTIN_AGENT_UI_NAMES: dict[str, str] = {
-    "main": "EvoFlow",
+    "main": "Pivot",
     "xiaomi": "小V",
     "agent": "Agent",
     "code-agent": "代码助手",

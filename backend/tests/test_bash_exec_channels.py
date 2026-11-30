@@ -122,7 +122,7 @@ def test_guard_allows_mid_length_sleep_with_real_work():
     assert _pure_wait_guard("sleep 45 && tail -8 outputs/build.log") is None
     assert _pure_wait_guard("sleep 60 && python build.py") is None
     assert _pure_wait_guard(
-        'cd /d/dev/github/EvoFlow && sleep 25; tail -3 outputs/pytest_full.txt'
+        'cd /d/dev/github/Pivot && sleep 25; tail -3 outputs/pytest_full.txt'
     ) is None
 
 

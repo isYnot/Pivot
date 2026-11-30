@@ -197,7 +197,7 @@ export function useSessionsMentionProvider(
   title: string,
 ): MentionCategoryResult {
   const baseServices = useBaseWorkspaceServices();
-  // EvoFlow V4 行内编辑 ChatPromptActionMenu 无 TabStoreProvider。
+  // Pivot V4 行内编辑 ChatPromptActionMenu 无 TabStoreProvider。
   const tabs = useOptionalTabStore((state) => state.tabs);
   const workspaceTabs = useMemo(() => tabs.filter(isWorkspaceTab), [tabs]);
   const sessionsById = useRemoteWorkspaceSessionStore((state) => state.sessionsById);

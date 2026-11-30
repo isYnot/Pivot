@@ -132,7 +132,7 @@ def _resolve_session_agent_label(tid: str) -> str | None:
         if code_l == "xiaomi" or ctx.get("xiaomi_global_assistant") in (True, "true", 1, "1"):
             return "小V"
         if code_l == "main":
-            return "EvoFlow"
+            return "Pivot"
         if code_l == "claude-code":
             return "代码助手"
         try:

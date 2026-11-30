@@ -3,7 +3,7 @@ name: agnes-media-generation
 description: |
   Agnes AI 生图/改图/生视频。用户指定 Agnes、agnes-ai.com 时使用。
   ⏰ 触发：「用 Agnes 生图/生视频」「agnes-ai 画图」等。
-  凭据 vendor id：`agnes`（EvoFlow 设置 → 创意媒体）。
+  凭据 vendor id：`agnes`（Pivot 设置 → 创意媒体）。
 ---
 
 # Agnes AI 媒体生成
@@ -18,7 +18,7 @@ description: |
 | 生图 / 图生图 | [Agnes Image 2.1 Flash](https://agnes-ai.com/doc/agnes-image-21-flash) — **图生图必须传 `image`** |
 | 生视频 | [Agnes Video v2.0](https://agnes-ai.com/doc/agnes-video-v20) |
 
-API 基址：`https://apihub.agnes-ai.com`  
+API 基址：`https://apihub.agnes-ai.com`
 认证：`Authorization: Bearer <key>`
 
 ## 凭据

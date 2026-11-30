@@ -42,7 +42,7 @@ class NoChatModelConfiguredError(RuntimeError):
 def _runtime_override(cfg: Mapping[str, Any] | None) -> str:
     """Pull the highest-priority name written by whoever started the run.
 
-    Accepts both ``model_name`` (EvoFlow canonical) and ``model`` (LangChain
+    Accepts both ``model_name`` (Pivot canonical) and ``model`` (LangChain
     convention) for compatibility with library-side hooks. ``"default"`` is
     treated as a sentinel for "unset" so that the Agents panel can signal
     "follow defaults" without writing a real name.

@@ -23,7 +23,7 @@
 //   const { join } = await import("node:path"); const { pathToFileURL } = await import("node:url");
 //   const { setupComputerUseRuntime } = await import(pathToFileURL(join(root,"scripts","computer-use-client.mjs")).href);
 //   await setupComputerUseRuntime({ globals: globalThis });
-//   const flows = await import(pathToFileURL("D:/dev/github/EvoFlow/scripts/cua/flows.mjs").href);
+//   const flows = await import(pathToFileURL("D:/dev/github/Pivot/scripts/cua/flows.mjs").href);
 //   console.log(await flows.drawRedHeart({ cu: agent.computerUse }));
 //
 // 五条硬约束（都是踩出来的）：

@@ -47,7 +47,7 @@ def test_assemble_skips_artifact_and_adds_im_block_when_im():
     zh = get_static_blocks("zh")
     base_kwargs = dict(
         scenario="ask",
-        agent_name="EvoFlow",
+        agent_name="Pivot",
         soul="",
         memory_context="",
         workspace_memory_context="",
@@ -94,7 +94,7 @@ def test_assemble_skips_artifact_and_adds_im_block_when_im():
 def test_assemble_en_im_block():
     prompt = _assemble_system_prompt(
         scenario="ask",
-        agent_name="EvoFlow",
+        agent_name="Pivot",
         soul="",
         memory_context="",
         workspace_memory_context="",

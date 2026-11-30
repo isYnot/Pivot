@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions
 rem ============================================================================
-rem  EvoFlow - double-click Windows build helper
+rem  Pivot - double-click Windows build helper
 rem
 rem  Menu (default = 1):
 rem    1  Gateway sidecar only   -> backend\dist\evoflow-gateway (PyInstaller)
@@ -19,7 +19,7 @@ rem
 rem  Logs are kept next to the build output; failures stay on screen.
 rem ============================================================================
 
-cd /d "%~dp0" || (echo [EvoFlow] Cannot enter repo folder & pause & exit /b 1)
+cd /d "%~dp0" || (echo [Pivot] Cannot enter repo folder & pause & exit /b 1)
 
 set "GATEWAY_PS1=backend\packaging\windows\build-gateway-exe.ps1"
 set "INSTALLER_PS1=evopanel\scripts\build-installer-win.ps1"
@@ -31,7 +31,7 @@ if not "%~1"=="" (
 
 echo.
 echo  ==========================================
-echo   EvoFlow Windows build
+echo   Pivot Windows build
 echo  ==========================================
 echo.
 echo   1  Gateway sidecar only      ^(fast; backend\dist\evoflow-gateway^)
@@ -43,7 +43,7 @@ if "%CHOICE%"=="" set "CHOICE=1"
 
 :dispatch
 if not exist "%GATEWAY_PS1%" (
-  echo [EvoFlow] Missing: %GATEWAY_PS1%
+  echo [Pivot] Missing: %GATEWAY_PS1%
   pause
   exit /b 1
 )
@@ -51,7 +51,7 @@ if not exist "%GATEWAY_PS1%" (
 if "%CHOICE%"=="1" goto :gateway
 if "%CHOICE%"=="3" goto :gateway_lean
 if "%CHOICE%"=="2" goto :installer
-echo [EvoFlow] Unknown choice: %CHOICE%
+echo [Pivot] Unknown choice: %CHOICE%
 pause
 exit /b 1
 
@@ -65,7 +65,7 @@ goto :finish
 
 :installer
 if not exist "%INSTALLER_PS1%" (
-  echo [EvoFlow] Missing: %INSTALLER_PS1%
+  echo [Pivot] Missing: %INSTALLER_PS1%
   pause
   exit /b 1
 )
@@ -76,11 +76,11 @@ goto :finish
 set "RC=%ERRORLEVEL%"
 echo.
 if not "%RC%"=="0" (
-  echo [EvoFlow] Build FAILED ^(exit code %RC%^). Scroll up for the first error.
+  echo [Pivot] Build FAILED ^(exit code %RC%^). Scroll up for the first error.
   pause
   exit /b %RC%
 )
-echo [EvoFlow] Build finished.
+echo [Pivot] Build finished.
 echo.
 echo   Sidecar:  backend\dist\evoflow-gateway\
 echo   Installer: evopanel\src-tauri\target\release\bundle\

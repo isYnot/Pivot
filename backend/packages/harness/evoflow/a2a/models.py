@@ -71,7 +71,7 @@ class A2ATask(BaseModel):
     status: TaskStatus = Field(default_factory=TaskStatus)
     messages: list[A2AMessage] = Field(default_factory=list)
     artifacts: list[A2AArtifact] = Field(default_factory=list)
-    # EvoFlow extensions (non-standard, prefixed)
+    # Pivot extensions (non-standard, prefixed)
     agent_code: str = ""
     role_name: str = ""
     subscribeUrl: str = ""
@@ -105,7 +105,7 @@ class AgentCard(BaseModel):
     defaultInputModes: list[str] = Field(default_factory=lambda: ["text/plain"])
     defaultOutputModes: list[str] = Field(default_factory=lambda: ["text/plain", "application/json"])
     skills: list[AgentSkill] = Field(default_factory=list)
-    # EvoFlow extensions
+    # Pivot extensions
     agent_code: str = ""
     department: str = ""
     workspace: str = ""

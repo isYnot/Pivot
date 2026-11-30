@@ -21,7 +21,7 @@ def test_normalize_standing_collapses_dense_whats_in_memory() -> None:
 
 #### 2026-11-04
 
-- EvoFlow 生图网关: media.credentials, openai-image, b64_json
+- Pivot 生图网关: media.credentials, openai-image, b64_json
   - desc: long prose that must not stay in standing
   - learnings: retry once on do_request_failed
 - EvoPanel 自动化页 UI 重设计: cron.js, craft/evopanel-page-redesign.md
@@ -30,7 +30,7 @@ def test_normalize_standing_collapses_dense_whats_in_memory() -> None:
 
 ### Older Memory Topics
 
-#### D:/dev/github/EvoFlow
+#### D:/dev/github/Pivot
 - 员工名册卡: roleDeptLabel, craft/evoflow-role-card-enhancement.md
   - desc: chip layout
 """
@@ -39,7 +39,7 @@ def test_normalize_standing_collapses_dense_whats_in_memory() -> None:
     assert "## What's in Memory" in out
     assert "craft/evopanel-page-redesign.md" in out
     assert "craft/evoflow-role-card-enhancement.md" in out
-    assert "EvoFlow 生图网关" in out
+    assert "Pivot 生图网关" in out
     assert "desc:" not in out
     assert "learnings:" not in out
     assert "#### 2026-11-04" not in out

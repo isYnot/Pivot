@@ -56,7 +56,7 @@ function parseProcessTable(text) {
         name: win[2],
         cpuPercent: 0,
         memoryBytes: Number(win[4]) || 0,
-        groupLabel: /python|uvicorn|langgraph/i.test(win[2]) ? 'Gateway / Python' : 'EvoFlow',
+        groupLabel: /python|uvicorn|langgraph/i.test(win[2]) ? 'Gateway / Python' : 'Pivot',
       })
       continue
     }
@@ -68,7 +68,7 @@ function parseProcessTable(text) {
         name: parts.slice(10).join(' ') || 'process',
         cpuPercent: Number(parts[2]) || 0,
         memoryBytes: rss > 0 && rss < 50_000_000 ? rss * 1024 : rss,
-        groupLabel: 'EvoFlow',
+        groupLabel: 'Pivot',
       })
     }
   }
@@ -125,7 +125,7 @@ function meterHtml(label, appText, systemText, appPct, systemPct) {
     <div class="ef-rm-card">
       <div class="ef-rm-card-title">${label}</div>
       <div class="ef-rm-meter-row">
-        <span>EvoFlow</span><strong>${appText}</strong>
+        <span>Pivot</span><strong>${appText}</strong>
       </div>
       <div class="ef-rm-bar"><i style="width:${a}%"></i></div>
       <div class="ef-rm-meter-row">
@@ -197,7 +197,7 @@ function renderSnapshot(body, snapshot, error, metric) {
       ${left}
       <div class="ef-rm-table-wrap">
         <div class="ef-rm-table-head">
-          归属 EvoFlow 的进程（${processes.length}）
+          归属 Pivot 的进程（${processes.length}）
           <div class="ef-rm-table-sub">${escapeHtml(groupSummary || '暂无')}；电脑插件多为进程内能力，不一定有独立 PID</div>
         </div>
         <table class="ef-rm-table">

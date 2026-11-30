@@ -31,7 +31,7 @@ from typing import Any
 
 logger = logging.getLogger(__name__)
 
-# 熔断护栏（EvoFlow 化补强，对齐 hosted goal 的 interpreter_fallback_streak 思路）：
+# 熔断护栏（Pivot 化补强，对齐 hosted goal 的 interpreter_fallback_streak 思路）：
 # 连续续跑次数上限 + 同一 nextAction 连续重复次数上限，防 verifier 误判导致无限迭代。
 MAX_CONTINUATIONS = 20
 MAX_SAME_NEXT_ACTION_STREAK = 3
@@ -50,7 +50,7 @@ def escape_goal_prompt_text(text: str) -> str:
 
 
 def build_goal_verification_prompt(objective: str, *, status: str, iteration: int) -> str:
-    """ZCode ``formatGoalCompletionVerificationPrompt`` 的 EvoFlow 适配版。"""
+    """ZCode ``formatGoalCompletionVerificationPrompt`` 的 Pivot 适配版。"""
     return "\n".join(
         [
             "Verify whether the active session goal is actually complete.",
@@ -135,7 +135,7 @@ def build_goal_continuation_prompt(
     reason: str,
     time_used_seconds: int,
 ) -> str:
-    """ZCode ``formatGoalContinuationPrompt`` 的 EvoFlow 适配版（作为续跑轮 user 输入）。"""
+    """ZCode ``formatGoalContinuationPrompt`` 的 Pivot 适配版（作为续跑轮 user 输入）。"""
     lines = [
         f"Continue working toward the active session goal. {escape_goal_prompt_text(next_action)}"
         if next_action
@@ -480,7 +480,7 @@ class V4GoalEngine:
     def on_run_finished(self, session_id: str, *, run_id: str | None = None, run_failed: bool = False) -> None:
         """任何 run 结束后：活跃目标 → 调度 verifier（按 run_id 去重）。
 
-        EvoFlow 适配：``run_failed=True``（模型配额/上游故障等）不触发验证——
+        Pivot 适配：``run_failed=True``（模型配额/上游故障等）不触发验证——
         本轮没有产出，verifier 又大概率同样故障（fail-open 会把空轮误判完成）；
         保持 active，等下一次 run 结束或用户操作再推进。
         """

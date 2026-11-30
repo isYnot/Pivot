@@ -62,7 +62,7 @@ Delete this entire "Structuring This Skill" section when done - it's just guidan
 - Concrete examples with realistic user requests
 - References to scripts/templates/references as needed]
 
-## EvoFlow tools (when this skill runs in EvoFlow / EvoFlow)
+## Pivot tools (when this skill runs in Pivot / Pivot)
 
 Skills live **outside** the user's workspace. Use:
 
@@ -70,7 +70,7 @@ Skills live **outside** the user's workspace. Use:
 - **Run scripts**: `terminal(..., workdir="skill:{skill_name}")` or `process_start(..., workdir="skill:{skill_name}")` with **relative** commands (e.g. `python scripts/helper.py`)
 - Do **not** use install-dir absolute paths or deprecated `execute_command` / `bash`
 
-See `skills/EVOFLOW_TOOLS.md` in the EvoFlow repo.
+See `skills/EVOFLOW_TOOLS.md` in the Pivot repo.
 
 ## Resources
 

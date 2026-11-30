@@ -94,7 +94,7 @@ class FastFirstSentenceAggregator(SimpleTextAggregator):
 
 
 class VolcengineTTSService(TTSService):
-    """Pipecat TTSService wrapping EvoFlow ``synthesize_tts_stream``."""
+    """Pipecat TTSService wrapping Pivot ``synthesize_tts_stream``."""
 
     def __init__(
         self,

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""对话模型渠道探活 / 试调用工具 — 直读 EvoFlow SQLite，直连厂商 HTTP。
+"""对话模型渠道探活 / 试调用工具 — 直读 Pivot SQLite，直连厂商 HTTP。
 
 用途：
   - 列出本机已配置的模型连接（``evoflow_model_connections``）与对话模型（``evoflow_models``）
   - 实调各厂商 ``/chat/completions``，区分「DB 里标 available 但其实调不通」的情况
   - 试调用指定模型并打印首段回复
 
-注意：EvoFlow 的**对话模型连接**与**生图/语音渠道**分开存放：
+注意：Pivot 的**对话模型连接**与**生图/语音渠道**分开存放：
   - 对话连接 → ``evoflow_model_connections``
   - 生图/语音 → ``evoflow_app_settings`` 的 ``media.credentials``（如 ``openaiImageBaseUrl``）
     部分 OpenAI 兼容生图网关同时提供 ``/chat/completions``，本脚本以 ``sakutime`` 别名挂出来。
@@ -289,7 +289,7 @@ def cmd_call(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="EvoFlow 对话模型渠道探活 / 试调用")
+    parser = argparse.ArgumentParser(description="Pivot 对话模型渠道探活 / 试调用")
     parser.add_argument("--db", help="evoflow.db 路径（默认自动定位）")
     parser.add_argument("--list", action="store_true", help="列出连接与模型")
     parser.add_argument("--probe", action="store_true", help="探活全部已知可用模型")

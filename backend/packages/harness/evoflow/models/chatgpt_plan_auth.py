@@ -1,4 +1,4 @@
-"""Local Sign in with ChatGPT for EvoFlow's subscription model provider."""
+"""Local Sign in with ChatGPT for Pivot's subscription model provider."""
 
 from __future__ import annotations
 
@@ -214,11 +214,11 @@ def start_login(*, open_browser: bool = False) -> dict:
                 try:
                     _finish_login(session, query)
                     session["status"] = "success"
-                    body = b"ChatGPT authorization completed. Return to EvoFlow."
+                    body = b"ChatGPT authorization completed. Return to Pivot."
                 except (CodexAuthError, jwt.PyJWTError, httpx.HTTPError, KeyError, ValueError):
                     session["error"] = "ChatGPT authorization failed or subscription permission was not granted."
                     session["status"] = "failed"
-                    body = b"ChatGPT authorization did not complete. Return to EvoFlow."
+                    body = b"ChatGPT authorization did not complete. Return to Pivot."
                 self.send_response(200)
                 self.send_header("Content-Type", "text/plain; charset=utf-8")
                 self.send_header("Cache-Control", "no-store")
@@ -245,7 +245,7 @@ def start_login(*, open_browser: bool = False) -> dict:
             "code_challenge": base64.urlsafe_b64encode(challenge).decode("ascii").rstrip("="),
         }
         if not session["client_id"]:
-            params["agent_name_hint"] = "EvoFlow"
+            params["agent_name_hint"] = "Pivot"
         elif not profile.get("access_token"):
             params["prompt"] = "consent"
         authorization_url = f"{ISSUER}/api/accounts/authorize?{urlencode(params)}"
@@ -292,7 +292,7 @@ def access_token() -> str:
     with _store_lock():
         profile = _load_profile()
         if PLAN_SCOPE not in profile.get("scopes", []) or not profile.get("refresh_token"):
-            raise CodexAuthError("Authorize ChatGPT plan usage in EvoFlow settings.", relogin_required=True)
+            raise CodexAuthError("Authorize ChatGPT plan usage in Pivot settings.", relogin_required=True)
         now = time.time()
         if profile["expires_at"] > now + 60:
             return profile["access_token"]

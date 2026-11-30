@@ -191,7 +191,7 @@ def append_token_to_url(url: str, token: str) -> str:
 
 def _http_get_json(url: str, *, token: str = "", timeout: float = 4.0) -> dict[str, Any]:
     final = append_token_to_url(url, token)
-    headers = {"User-Agent": "EvoFlow-ResourceMarket/1.0", "Accept": "application/json"}
+    headers = {"User-Agent": "Pivot-ResourceMarket/1.0", "Accept": "application/json"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(final, headers=headers)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- keep-utf8 -*-
-"""一键自检 EvoFlow 日志链路：环境变量 → 日志目录 → 文件在写 → LangGraph 开关 → gateway 存活 → 实测写入。
+"""一键自检 Pivot 日志链路：环境变量 → 日志目录 → 文件在写 → LangGraph 开关 → gateway 存活 → 实测写入。
 
 用法（仓库根目录）:
     backend\\.venv\\Scripts\\python.exe scripts\\check_logging.py
@@ -45,12 +45,12 @@ def step(name: str, ok: bool, detail: str, hint: str = "", *, warn_only: bool = 
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="EvoFlow logging health check")
+    parser = argparse.ArgumentParser(description="Pivot logging health check")
     parser.add_argument("--port", type=int, default=int(os.getenv("EVOFLOW_GATEWAY_PORT") or 8012))
     args = parser.parse_args()
 
     print("=" * 72)
-    print("EvoFlow 日志链路自检", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+    print("Pivot 日志链路自检", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
     print("=" * 72)
 
     print("\n[1/6] 相关环境变量")

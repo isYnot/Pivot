@@ -10,9 +10,9 @@ const GITEE_RAW = 'https://gitee.com/evovexai'
 
 // 仓库名映射（GitHub → Gitee，名称不同时需映射）
 const REPO_MAP = {
-  EvoFlow: 'EvoFlow',
-  evopanel: 'EvoFlow',
-  evoflow: 'EvoFlow',
+  Pivot: 'Pivot',
+  evopanel: 'Pivot',
+  evoflow: 'Pivot',
 }
 
 /**

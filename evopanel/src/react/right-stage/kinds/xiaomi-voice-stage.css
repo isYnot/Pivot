@@ -56,7 +56,7 @@ html.dark {
   z-index: 1;
 }
 
-/* 深色：与 EvoFlow 暗色面板同族（#05070c / #0a0e15） */
+/* 深色：与 Pivot 暗色面板同族（#05070c / #0a0e15） */
 html[data-theme='dark'] .xws-root,
 html.dark .xws-root {
   --xws-bg: #02040a;

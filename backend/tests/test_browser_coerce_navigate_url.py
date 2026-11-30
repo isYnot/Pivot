@@ -7,24 +7,24 @@ from evoflow.tools.builtins.browser_engine import _coerce_navigate_url, _local_p
 
 def test_windows_drive_path_to_file_url() -> None:
     assert (
-        _coerce_navigate_url(r"D:\dev\github\EvoFlow\simple_demo.html")
-        == "file:///D:/dev/github/EvoFlow/simple_demo.html"
+        _coerce_navigate_url(r"D:\dev\github\Pivot\simple_demo.html")
+        == "file:///D:/dev/github/Pivot/simple_demo.html"
     )
     assert (
-        _coerce_navigate_url("D:/dev/github/EvoFlow/simple_demo.html")
-        == "file:///D:/dev/github/EvoFlow/simple_demo.html"
+        _coerce_navigate_url("D:/dev/github/Pivot/simple_demo.html")
+        == "file:///D:/dev/github/Pivot/simple_demo.html"
     )
 
 
 def test_chromium_pathname_to_file_url() -> None:
     assert (
-        _coerce_navigate_url("/D:/dev/github/EvoFlow/simple_demo.html")
-        == "file:///D:/dev/github/EvoFlow/simple_demo.html"
+        _coerce_navigate_url("/D:/dev/github/Pivot/simple_demo.html")
+        == "file:///D:/dev/github/Pivot/simple_demo.html"
     )
 
 
 def test_explicit_file_url_preserved() -> None:
-    u = "file:///D:/dev/github/EvoFlow/simple_demo.html"
+    u = "file:///D:/dev/github/Pivot/simple_demo.html"
     assert _coerce_navigate_url(u) == u
 
 

@@ -964,7 +964,7 @@ fn sanitize_thread_key(thread_id: &str) -> String {
 /// 单例窗口：所有 thread 共用同一个原生 WebView2。thread_id 只是引擎侧的会话键
 /// （refs/history 记账），而可见的浏览器区域在 UI 上只有一个——按 thread 派生
 /// label 会让「面板 upsert 的线程」和「引擎 early-create 的线程」各建一个
-/// EvoFlow Browser 窗口，重叠或悬浮在客户端之外（面板不在线时无人回收）。
+/// Pivot Browser 窗口，重叠或悬浮在客户端之外（面板不在线时无人回收）。
 /// 固定 label 后，upsert/set_bounds/CDP 分发/ensure/close 全部收敛到同一个
 /// HWND：面板挂载后 set_bounds 会把它吸进槽位，未挂载时它也只是客户端右侧
 /// 的预估位置，不再产生第二个窗口。
@@ -1427,7 +1427,7 @@ fn handle_client_frame(app: &tauri::AppHandle, label: &str, raw: &str) -> Option
                     "targetInfos": [{
                         "targetId": SYNTHETIC_TARGET_ID,
                         "type": "page",
-                        "title": "EvoFlow Browser",
+                        "title": "Pivot Browser",
                         "url": "about:blank",
                         "attached": true,
                         "canAccessOpener": false
@@ -2231,7 +2231,7 @@ fn create_embed_window(
             });
             tauri::webview::NewWindowResponse::Deny
         })
-        .title("EvoFlow Browser")
+        .title("Pivot Browser")
         .decorations(false)
         .resizable(false)
         .shadow(false)
@@ -2324,7 +2324,7 @@ fn create_embed_window(
 ///
 /// ZCode parity: in ZCode the Electron main process owns a `webContents` per
 /// thread from app start; the renderer simply `show()`s it when the user
-/// opens the panel.  EvoFlow has a separate Python gateway, but the same
+/// opens the panel.  Pivot has a separate Python gateway, but the same
 /// property — "the host process owns the webview, the user just sees it when
 /// they open the panel" — can be mirrored by spawning a child window the
 /// moment the agent first drives the thread.
@@ -3651,11 +3651,11 @@ mod tests {
 
     #[test]
     fn windows_drive_path_becomes_file_url() {
-        let url = normalize_target_url(r"D:\dev\github\EvoFlow\simple_demo.html")
+        let url = normalize_target_url(r"D:\dev\github\Pivot\simple_demo.html")
             .expect("drive path must become file://");
         assert_eq!(url.scheme(), "file");
         assert!(
-            url.path().eq_ignore_ascii_case("/D:/dev/github/EvoFlow/simple_demo.html")
+            url.path().eq_ignore_ascii_case("/D:/dev/github/Pivot/simple_demo.html")
                 || url.as_str().to_ascii_lowercase().contains("simple_demo.html"),
             "got {}",
             url.as_str()
@@ -3664,7 +3664,7 @@ mod tests {
 
     #[test]
     fn chromium_file_pathname_becomes_file_url() {
-        let url = normalize_target_url("/D:/dev/github/EvoFlow/simple_demo.html")
+        let url = normalize_target_url("/D:/dev/github/Pivot/simple_demo.html")
             .expect("/D:/… must become file://");
         assert_eq!(url.scheme(), "file");
         assert!(
@@ -3678,7 +3678,7 @@ mod tests {
 
     #[test]
     fn explicit_file_url_survives() {
-        let url = normalize_target_url("file:///D:/dev/github/EvoFlow/simple_demo.html")
+        let url = normalize_target_url("file:///D:/dev/github/Pivot/simple_demo.html")
             .expect("file:// must survive");
         assert_eq!(url.scheme(), "file");
         assert!(
@@ -3719,7 +3719,7 @@ mod tests {
     #[test]
     fn label_is_singleton_across_threads() {
         // 单例窗口：不同 thread 必须映射到同一个 label，否则引擎 early-create
-        // 与面板 upsert 会产生两个重叠/悬浮的 EvoFlow Browser 窗口。
+        // 与面板 upsert 会产生两个重叠/悬浮的 Pivot Browser 窗口。
         assert_eq!(
             webview_label_for_thread("evoflow-node-repl-bridge"),
             webview_label_for_thread("71254177-d872-4fcb-96b7-01c43db11231")

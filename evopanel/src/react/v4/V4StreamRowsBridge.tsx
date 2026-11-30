@@ -102,7 +102,7 @@ function getSharedLayer(): SessionDataLayer {
   return sharedLayer;
 }
 
-/** EvoFlow 外部模块（goalCommand / 头部 goal 徽标）复用同一条共享数据层，
+/** Pivot 外部模块（goalCommand / 头部 goal 徽标）复用同一条共享数据层，
  *  禁止自建 SessionDataLayer——那会开出第二条 frames SSE 连接。 */
 export function getSharedV4SessionDataLayer(): SessionDataLayer {
   return getSharedLayer();

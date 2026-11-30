@@ -1,6 +1,6 @@
 ---
 name: diagnosing-plugins
-description: Use to diagnose and fix EvoFlow plugin problems. Applies when a plugin is not listed in the marketplace, fails to install, has missing components (skills/commands/hooks/MCP), is not enabled, or its icon does not display. Provides storage layout, install mechanism, enable state, and a step-by-step localization and repair workflow.
+description: Use to diagnose and fix Pivot plugin problems. Applies when a plugin is not listed in the marketplace, fails to install, has missing components (skills/commands/hooks/MCP), is not enabled, or its icon does not display. Provides storage layout, install mechanism, enable state, and a step-by-step localization and repair workflow.
 ---
 
 # Diagnosing Plugins Configuration
@@ -48,7 +48,7 @@ Cached marketplace manifest. Contains the `plugins` array with listings (name, d
 ### Plugin not listed in marketplace
 
 1. **Check marketplace manifest**: Look in `marketplaces/<id>/marketplace.json` for the plugin entry.
-2. **Check `EXCLUDED_OFFICIAL_PLUGINS`**: Some official plugins are intentionally excluded from EvoFlow's marketplace (e.g. `node-repl-host`, `zcode-guide`).
+2. **Check `EXCLUDED_OFFICIAL_PLUGINS`**: Some official plugins are intentionally excluded from Pivot's marketplace (e.g. `node-repl-host`, `zcode-guide`).
 3. **Check marketplace source**: If the plugin comes from a custom marketplace, verify the marketplace is in `known_marketplaces.json` and its manifest is cached.
 4. **Refresh marketplace**: Use the UI (Discover tab → refresh) or call `POST /api/plugins/marketplaces/{id}/refresh`.
 

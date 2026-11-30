@@ -1,9 +1,9 @@
 /**
- * EvoFlow 运行状态提示话术
+ * Pivot 运行状态提示话术
  * 根据当前活动类型和上下文，生成有趣、有用、定制化的提示文字
  */
 
-// 工具调用话术池 - EvoFlow 定制版
+// 工具调用话术池 - Pivot 定制版
 const TOOL_HINTS: Record<string, string[]> = {
   // 文件操作
   'write_file': [
@@ -11,7 +11,7 @@ const TOOL_HINTS: Record<string, string[]> = {
     '敲键盘中，别催 🚀',
     '正在写文件，稍等片刻~',
     '代码在指尖流淌… ✨',
-    'EvoFlow 正在创作中~',
+    'Pivot 正在创作中~',
   ],
   'read_file': [
     '翻阅文档中… 📖',
@@ -31,7 +31,7 @@ const TOOL_HINTS: Record<string, string[]> = {
     '搜索一波~',
     '全网搜寻中…',
   ],
-  
+
   // 子任务/协作
   'subagent': [
     '派单给同事了，等回复… 📨',
@@ -45,7 +45,7 @@ const TOOL_HINTS: Record<string, string[]> = {
     '正在拆解任务~',
     '大脑在画流程图…',
   ],
-  
+
   // 工具执行
   'tool_call': [
     '工具执行中… 🔧',
@@ -53,7 +53,7 @@ const TOOL_HINTS: Record<string, string[]> = {
     '干活了干活了~',
     '工具箱已打开~',
   ],
-  
+
   // 思考
   'think': [
     '思考中… 🤔',
@@ -62,7 +62,7 @@ const TOOL_HINTS: Record<string, string[]> = {
     '想一下怎么回你~',
     '推理引擎启动中…',
   ],
-  
+
   // 澄清
   'clarification': [
     '等你选择呢~ 🎯',
@@ -70,14 +70,14 @@ const TOOL_HINTS: Record<string, string[]> = {
     '需要你的决策~',
     '选一个？',
   ],
-  
+
   // 审批
   'approval': [
     '等你批准… ✋',
     '请审批这个操作~',
     '需要确认一下',
   ],
-  
+
   // 记忆整理
   'compacting': [
     '整理记忆碎片… 🧠',
@@ -85,7 +85,7 @@ const TOOL_HINTS: Record<string, string[]> = {
     '回忆一波~',
     '把东西收一收~',
   ],
-  
+
   // 重试
   'retrying': [
     '重来一次… 🔄',
@@ -93,13 +93,13 @@ const TOOL_HINTS: Record<string, string[]> = {
     '再试一把~',
     '卷土重来~',
   ],
-  
+
   // 默认
   'default': [
     '正在处理中… ⚡',
     '干活ing…',
     '稍等，正在执行~',
-    'EvoFlow 在忙~',
+    'Pivot 在忙~',
   ]
 }
 

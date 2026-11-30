@@ -46,7 +46,7 @@ export function runClarificationHydrateEffect(ctx: RunClarificationHydrateCtx): 
   const userJustSent =
     selectedTurnBusy && rowsAwaitUserReplyAfterSend(liveRows) && !rowsHaveAwaitingAsk
   const restored = extractLatestClarificationFromRows(liveRows)
-  // EvoFlow：v4 目标（goal 引擎）推进中，hosted goal 提案不再恢复弹出。
+  // Pivot：v4 目标（goal 引擎）推进中，hosted goal 提案不再恢复弹出。
   const v4GoalActive = ctx.isV4GoalActiveForSession?.(selectedSessionKey) ?? false
   const hostedProp = v4GoalActive ? null : extractLatestGoalProposalFromRows(liveRows)
   const suppressed = suppressedGoalProposalKeysRef.current

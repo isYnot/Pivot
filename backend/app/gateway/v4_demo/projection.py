@@ -1,9 +1,9 @@
 """H1 demo projection writer。
 
-按 EvoFlow 现有会话状态 -> v4 frame 的最小投影器。
+按 Pivot 现有会话状态 -> v4 frame 的最小投影器。
 
 完整 spec 见 ``ZCode/packages/shared/src/zcode-protocol-v4`` 和
-``EvoFlow/docs/protocol-evolution-spec.md``。
+``Pivot/docs/protocol-evolution-spec.md``。
 """
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-const { chromium } = require('D:/dev/github/EvoFlow/node_modules/playwright-core');
+const { chromium } = require('D:/dev/github/Pivot/node_modules/playwright-core');
 const EXE = 'C:/Users/admin/AppData/Local/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-win64/chrome-headless-shell.exe';
 (async () => {
   const b = await chromium.launch({ executablePath: EXE, args: ['--enable-unsafe-swiftshader'] });
@@ -6,7 +6,7 @@ const EXE = 'C:/Users/admin/AppData/Local/ms-playwright/chromium_headless_shell-
   const errs = [];
   p.on('pageerror', (e) => errs.push('E:' + e.message));
   p.on('console', (m) => { if (m.type() === 'error') errs.push('C:' + m.text()); });
-  await p.goto('file:///D:/dev/github/EvoFlow/evopanel/public/console/test-embed.html');
+  await p.goto('file:///D:/dev/github/Pivot/evopanel/public/console/test-embed.html');
   await p.waitForTimeout(6000);
   const diag = await p.evaluate(() => ({
     fps: Math.round((window.CJ && CJ.app) ? CJ.app.fps : -1),

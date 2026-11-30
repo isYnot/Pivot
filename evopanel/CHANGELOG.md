@@ -2088,7 +2088,7 @@ GitHub Release 正文见 `scripts/maintainer/windows/release-notes/PRODUCT-NOTES
 
 ### Added
 
-- 发布 EvoFlow **1.0.0** 首个公开源码可见版本（桌面端 / 面板 / 后端统一版本）
+- 发布 Pivot **1.0.0** 首个公开源码可见版本（桌面端 / 面板 / 后端统一版本）
 - 原生 Agent Teams：长任务规划、拆解、执行、恢复与验收
 - 对话 / Plan / Goal 主流程，以及任务中心、工作流、自动化与 IM 渠道
 - 技能包与 MCP 连接器扩展能力；知识库、沙箱执行与可观测
@@ -2212,7 +2212,7 @@ GitHub Release 正文见 `scripts/maintainer/windows/release-notes/PRODUCT-NOTES
 
 - 最新一轮对话过程聚焦：思考一行摘要、正文正常阅读、更早轮次收入「明细」；折叠与贴底滚动更稳
 - 壳层工作台视觉：新建对话并入主导航；会话列表更易扫读；顶栏窗口按钮更接近系统习惯；后台暂停动画与轮询
-- 默认主智能体对外统一为 EvoFlow（名称与头像）
+- 默认主智能体对外统一为 Pivot（名称与头像）
 - 任务详情状态轮询与协作执行图更及时；有汇总节点时交付物去噪
 - 应用列表按最近更新排序并显示更新时间
 - 「停止当前工作」会暂停自动值班；单次思考默认不再被短超时掐断
@@ -2444,7 +2444,7 @@ GitHub Release 正文见 `scripts/maintainer/windows/release-notes/PRODUCT-NOTES
 
 - 修复桌面端密码框等输入框 Ctrl+V / 右键粘贴经常无效的问题（聊天主输入仍保留图片粘贴）
 - 修复首次添加知识库时长时间卡在「保存中」、并可能弹出控制台窗口的问题；安装检索组件与建索引改为后台任务，页面可看进度
-- 升级后内置「EvoFlow 用户指南」会随版本自动同步最新文档并后台重建索引，避免检索仍是旧内容
+- 升级后内置「Pivot 用户指南」会随版本自动同步最新文档并后台重建索引，避免检索仍是旧内容
 
 - Gateway `/health/ready` 在 **core routers 注册后即就绪**；停 sidecar 时强制清端口并等待释放，避免多实例 SQLite `database is locked` 把 `create_app` 卡到数十秒。
 
@@ -2550,7 +2550,7 @@ GitHub Release 正文见 `scripts/maintainer/windows/release-notes/PRODUCT-NOTES
 
 ### Changed
 
-- 官网品牌、文档与导航统一为 EvoFlow，入门与教程入口已对齐
+- 官网品牌、文档与导航统一为 Pivot，入门与教程入口已对齐
 - 对话流式输出与消息展示进一步优化，长回复阅读更顺畅
 - 模型连接在多端点场景下的匹配与列表展示更稳定
 
@@ -2613,7 +2613,7 @@ GitHub Release 正文见 `scripts/maintainer/windows/release-notes/PRODUCT-NOTES
 
 ### Changed
 
-- EvoFlow 0.3.x 正式版发布，桌面端功能与体验达到对外正式发布标准
+- Pivot 0.3.x 正式版发布，桌面端功能与体验达到对外正式发布标准
 
 ## [0.1.9] - 2026-05-18
 

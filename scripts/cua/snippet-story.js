@@ -17,7 +17,7 @@ const { setupComputerUseRuntime } = await import(
 await setupComputerUseRuntime({ globals: globalThis });
 
 const flows = await import(
-  pathToFileURL("D:/dev/github/EvoFlow/scripts/cua/flows.mjs").href
+  pathToFileURL("D:/dev/github/Pivot/scripts/cua/flows.mjs").href
 );
 
 // 每段一句，段落之间自动 Return 分段（用户要看到一段段实时出现，不要整篇粘贴）
@@ -32,7 +32,7 @@ const paragraphs = [
 const t0 = Date.now();
 const r = await flows.writeStoryToWps({
   cu: globalThis.agent.computerUse,
-  file: "D:/dev/github/EvoFlow/outputs/小狐狸的月亮灯.docx",
+  file: "D:/dev/github/Pivot/outputs/小狐狸的月亮灯.docx",
   paragraphs,
 });
 console.log(JSON.stringify(r, null, 1), "wall", Date.now() - t0, "ms");

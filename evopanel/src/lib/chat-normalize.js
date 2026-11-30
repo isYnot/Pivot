@@ -49,7 +49,7 @@ export function evfToolStreamDebug(label, compactPayload) {
             if (typeof v === 'bigint') return String(v)
             return v
           })
-     
+
     console.log(`[evf-tool-stream] ${label} ${text}`)
   } catch {
     /* ignore */
@@ -942,7 +942,7 @@ function isEmptyToolInput(x) {
 /**
  * LangGraph / OpenAI 流式 tool_call：顶层 `args` 常为占位 `{}`，真实参数在 `function.arguments`（JSON 字符串）。
  * 若 `args` 已非空对象则优先用 `args`（避免与已合并字段冲突）。
- */ 
+ */
 function resolvePrimaryToolCallArgs(tc) {
   if (!tc || typeof tc !== 'object') return null
   const direct = tc.args ?? tc.input ?? tc.parameters ?? tc.arguments ?? tc.kwargs ?? null
@@ -4330,7 +4330,7 @@ export function normalizeChatToolPayloadToEntries(payload) {
     output: output !== undefined ? output : undefined,
     status,
   }
-  // EvoFlow CUA：流式层结构化字段优先；否则从正文标记 / Screenshot banner 还原。
+  // Pivot CUA：流式层结构化字段优先；否则从正文标记 / Screenshot banner 还原。
   if (d.cua_display && typeof d.cua_display === 'object') {
     toolEntry.cua_display = d.cua_display
   } else {
@@ -5074,7 +5074,7 @@ export function messagesToDisplayRows(rawMessages) {
 }
 
 // ---------------------------------------------------------------------------
-// EvoFlow CUA display 标记（node_repl js 工具结果尾部）
+// Pivot CUA display 标记（node_repl js 工具结果尾部）
 //
 // 后端 plugins/node_repl_tool.py 在 Computer Use 结果末尾追加一行
 // `{evoflow-cua-display:{...}}` JSON 标记（目标应用身份 + 截图 URL + 状态）。

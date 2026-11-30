@@ -619,7 +619,7 @@ export function PreviewPane({
     scrollTop: 0,
   });
   const previousRenderHeavyContentRef = useRef(renderHeavyContent);
-  // 桥接宿主（EvoFlow）下跟随宿主 data-theme 并订阅其变化；
+  // 桥接宿主（Pivot）下跟随宿主 data-theme 并订阅其变化；
   // 独立 zcode 页仍用 store 主题。两者都落到 resolveTheme 里。
   const hostTheme = useHostResolvedTheme();
   const resolvedTheme = resolveTheme(theme, hostTheme);

@@ -56,7 +56,7 @@ function firstStr(...vals: unknown[]): string {
 function notifyMissingFields(kind: string, data: Record<string, unknown>): void {
   const missing = missingContractFields(kind, data)
   const text = describeMissingFields(kind, missing)
-  typeof console !== 'undefined' && console.warn(`[EvoFlow:right-stage] ${text}`)
+  typeof console !== 'undefined' && console.warn(`[Pivot:right-stage] ${text}`)
   // 非阻断提示：复用现有 toast 通道（不存在时静默降级，绝不因此抛错）
   try {
     const g = globalThis as unknown as { evoflowToast?: (m: string, k?: string) => void }

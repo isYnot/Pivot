@@ -1155,7 +1155,7 @@ function buildOverlayDiagnosticText(opts: {
     ? waterlineApiEntries
     : apiEntries;
   const lines: string[] = [];
-  lines.push("## EvoFlow V4 视口诊断（精简）");
+  lines.push("## Pivot V4 视口诊断（精简）");
   lines.push(
     `- ${new Date().toISOString()} · tab=${tab} · ${problems || "OK"} · 异常=${anomalies.length}${path && path.verdict !== "OK" && path.verdict !== "IDLE" ? ` · 根因=${path.verdict}` : ""}`,
   );

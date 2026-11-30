@@ -1,4 +1,4 @@
-"""External smoke test for a running EvoFlow MCP Streamable-HTTP endpoint.
+"""External smoke test for a running Pivot MCP Streamable-HTTP endpoint.
 
 This script intentionally uses real HTTP and a real bearer token. It does not
 construct the FastAPI app, replace dependencies, or mock the MCP registry.

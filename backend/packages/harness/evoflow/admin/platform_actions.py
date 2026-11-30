@@ -1,6 +1,6 @@
 """平台行政：单一注册表 + 说明书（catalog）+ 分发执行。
 
-通用内置工具 ``platform`` 的后端（EvoFlow / 小V 等均可挂载）。
+通用内置工具 ``platform`` 的后端（Pivot / 小V 等均可挂载）。
 能力只加注册条目，不新增工具名。Handler 见 ``platform_handlers.py``。
 """
 
@@ -851,7 +851,7 @@ def _build_registry() -> dict[str, PlatformAction]:
             "write",
             "dept_id/name（二选一）, head_agent_code（空=清空）, align_unmanaged?（默认 false）",
             H.employees_set_department_head,
-            "把自我进化BOT设为EvoFlow研发部负责人",
+            "把自我进化BOT设为Pivot研发部负责人",
             "清空研发部负责人",
         ),
         _A(

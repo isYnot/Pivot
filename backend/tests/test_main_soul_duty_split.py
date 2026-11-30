@@ -37,4 +37,4 @@ def test_person_kernel_en_detector():
         "**Lessons Learned**\n\n_(收工后由系统自动补充；主会话聊天不注入此段。)_"
     )
     assert _soul_looks_like_person_kernel_en(bad) is True
-    assert _soul_looks_like_person_kernel_en("# EvoFlow\n\n气质：务实。") is False
+    assert _soul_looks_like_person_kernel_en("# Pivot\n\n气质：务实。") is False

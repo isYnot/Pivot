@@ -15,7 +15,7 @@ fn audit_log(action: &str, detail: &str) {
     let _ = super::log_files::append_daily_log_line(&log_dir, "assistant-audit", &line);
 }
 
-/// EvoFlow 数据目录（~/.evoflow/evopanel/）
+/// Pivot 数据目录（~/.evoflow/evopanel/）
 fn data_dir() -> PathBuf {
     super::evoflow_dir().join(super::PANEL_DATA_DIR_NAME)
 }

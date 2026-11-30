@@ -1,6 +1,6 @@
 version: "1.0"
 name: evoflow-smoke
-displayName: EvoFlow 冒烟检查
+displayName: Pivot 冒烟检查
 triggers:
   push:
     branches:

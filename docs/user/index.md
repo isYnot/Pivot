@@ -1,6 +1,6 @@
-# EvoFlow 文档中心
+# Pivot 文档中心
 
-> **从这开始就对了**——不管你是第一次听说 EvoFlow，还是已经装好了想查功能：
+> **从这开始就对了**——不管你是第一次听说 Pivot，还是已经装好了想查功能：
 >
 > - **第一次听说**：先看[项目介绍](getting-started/introduction.md) [[getting-started/introduction|项目介绍]]，了解它跟 ChatGPT 有什么区别
 > - **想试试**：去[下载安装](getting-started/downloads.md) [[getting-started/downloads|下载安装]]，5 分钟就能聊上
@@ -11,7 +11,7 @@
 
 ## 先读这一页（推荐）
 
-**[给谁用 · 解决什么 · 功能怎么串](getting-started/product-overview.md) [[getting-started/product-overview|给谁用 · 解决什么 · 功能怎么串]]**  
+**[给谁用 · 解决什么 · 功能怎么串](getting-started/product-overview.md) [[getting-started/product-overview|给谁用 · 解决什么 · 功能怎么串]]**
 目标人群、问题 → 能力对照、功能地图、组合用法、三条典型路径。
 
 ## 快速导航
@@ -19,7 +19,7 @@
 | 你的目标 | 从这里开始 |
 |--------|-----------|
 | 我是谁、该用啥 | [产品总览](getting-started/product-overview.md) [[getting-started/product-overview|产品总览]] |
-| 第一次听说 EvoFlow | [项目介绍](getting-started/introduction.md) [[getting-started/introduction|项目介绍]] |
+| 第一次听说 Pivot | [项目介绍](getting-started/introduction.md) [[getting-started/introduction|项目介绍]] |
 | 下载安装 | [下载与安装](getting-started/downloads.md) [[getting-started/downloads|下载与安装]] |
 | 5 分钟上手 | [快速上手](getting-started/quick-start.md) [[getting-started/quick-start|快速上手]] |
 | 完成第一个任务 | [第一个任务](getting-started/first-task.md) [[getting-started/first-task|第一个任务]] |
@@ -29,7 +29,7 @@
 | 面板入口速查 | [EvoPanel 指南](guides/configuration/evopanel-guide.md) [[guides/configuration/evopanel-guide|EvoPanel 指南]] |
 | 部门群聊 | [部门群聊](guides/chat/dept-group-chat.md) [[guides/chat/dept-group-chat|部门群聊]] |
 | 员工 / 工作流 / 知识库 | [员工](guides/configuration/smart-employees.md) · [工作流](guides/configuration/app-center.md) · [知识库](guides/configuration/knowledge-base.md) |
-| 设计理念 | [为什么是 EvoFlow](explanation/why-evoflow.md) [[explanation/why-evoflow|为什么是 EvoFlow]] |
+| 设计理念 | [为什么是 Pivot](explanation/why-evoflow.md) [[explanation/why-evoflow|为什么是 Pivot]] |
 | 踩坑 | [FAQ](guides/faq.md) [[guides/faq|FAQ]] |
 
 ## 文档怎么分类

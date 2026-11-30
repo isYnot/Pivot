@@ -36,7 +36,7 @@ Communication
 
 def main() -> int:
     out_path = os.environ["PROBE_OUT"]
-    workspace = os.environ.get("GITHUB_WORKSPACE", "/home/runner/work/EvoFlow/EvoFlow")
+    workspace = os.environ.get("GITHUB_WORKSPACE", "/home/runner/work/Pivot/Pivot")
     with mock.patch("evoflow.config.agents_config.load_agent_soul", return_value=MOCK_SOUL):
         out = lp.apply_prompt_template(
             subagent_enabled=False,

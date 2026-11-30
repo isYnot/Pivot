@@ -1,6 +1,6 @@
 # Maintainer Windows scripts
 
-Local desktop release helpers for this public repo (`EvovexAI/EvoFlow`). Contributor day-to-day: `../windows/` and `../../README.md`.
+Local desktop release helpers for this public repo (`EvovexAI/Pivot`). Contributor day-to-day: `../windows/` and `../../README.md`.
 
 **升版本清单（VERSION / 三份说明 / tag）见仓库根 [RELEASE.md](../../../RELEASE.md)。** 下文是 Windows 本地打包与上传。
 
@@ -18,8 +18,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\maintainer\windows
   -PushGitTag
 ```
 
-**双击只打安装包（不上传）**：[`build-desktop-installer.bat`](./build-desktop-installer.bat)  
-（等价于下面的 `-BuildDesktopInstaller`；可选参数 `-InstallNpmDeps`。）  
+**双击只打安装包（不上传）**：[`build-desktop-installer.bat`](./build-desktop-installer.bat)
+（等价于下面的 `-BuildDesktopInstaller`；可选参数 `-InstallNpmDeps`。）
 默认 `EVOFLOW_SKIP_UPDATER_SIGN=1`，避免本机 `updater-signing.key` 弹出 Password 卡住；正式发版仍走 CI 签名。
 
 **本地只验证功能（跳过向量/embedding，打包快很多）**：
@@ -60,7 +60,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\maintainer\windows
   -Build -SkipWake
 
 # 3) 反悔（只在 DelaySec 窗口内有效）
-Unregister-ScheduledTask -TaskName EvoFlow-SelfVerify-Watchdog -Confirm:$false
+Unregister-ScheduledTask -TaskName Pivot-SelfVerify-Watchdog -Confirm:$false
 
 # 4) 【第16轮】自检模式：客户端已经起来了、只想验后半段（就绪→名册→投递面→wake），
 #    不重装、不双开抢 sidecar.lock —— 用户已手动重启时用这条，别浪费时间再装一遍
@@ -81,8 +81,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\maintainer\windows
 | `-TaskId` / `-RoundId` | 空 | **本岗验收不要传**（用户 2026-11-20 定：验证在当前对话里继续做）。仅发版流水线这类跨进程接力用，且必须同时传 `-AllowWake`，否则脚本直接 throw |
 | `-AllowWake` | 关 | 显式放行 wake 的开关。只传 `-TaskId` 不传它 → 当场报错退出，不会默默走唤醒 |
 | `-SkipWake` | 关 | 只装只拉、不叫醒任何人。**本岗需要重装时用这个**（配 `-Build -SkipWake`） |
-| `-InstallDir` | `D:\app\EvoFlow` | 被安装目录；安装器按此路径扫杀孤儿进程 |
-| `-DelaySec` | 30 | 留给你收尾/落盘的时间窗；此间可 `Unregister-ScheduledTask -TaskName EvoFlow-SelfVerify-Watchdog -Confirm:$false` 取消 |
+| `-InstallDir` | `D:\app\Pivot` | 被安装目录；安装器按此路径扫杀孤儿进程 |
+| `-DelaySec` | 30 | 留给你收尾/落盘的时间窗；此间可 `Unregister-ScheduledTask -TaskName Pivot-SelfVerify-Watchdog -Confirm:$false` 取消 |
 | `-ReadyTimeoutSec` | 240 | 等 `backend-runtime.json` 换代（pid 变或 generation 变大）**且** `GET /health` 通过 |
 | `-WakeAttempts` | 6 | wake 失败重试次数（退避递增 10→25→40…封顶 60s；仅名册/状态类错误重试） |
 | `-RosterTimeoutSec` | 300 | **wake 前等目标岗位在册的上限**。它只防"gateway 刚起、名册有延迟"这一种；真因若是数据目录指错库 / 岗位码已改名（第13、16轮实测），**等多久都没用** —— 所以触发端改为登记时就实证挑库，不认这个岗就直接拒 |
@@ -166,5 +166,5 @@ Or piece-wise via `local-publish.ps1`:
 | `prune-public-github-releases.ps1` | Keep newest N public releases |
 | `public-release-body.txt` | Footer under PRODUCT-NOTES in Release body |
 
-Updater draft: `../update/latest.json`（安装包未就绪前不要往公仓塞假 `update/`）。  
+Updater draft: `../update/latest.json`（安装包未就绪前不要往公仓塞假 `update/`）。
 现行：GitHub Actions 打包装 GitHub Releases；清单推双仓；客户端 **优先 Gitee** 检查更新，下载用 ghfast 镜像。

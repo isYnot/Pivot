@@ -66,7 +66,7 @@ export function tryShowEngagement() {
   _showing = true
   localStorage.setItem(KEYS.lastShown, String(Date.now()))
 
-  const shareText = '推荐源码可见的 EvoFlow（非商业许可）桌面客户端，一键搭建、便捷管理模型和 Agent，还内置 AI 助手帮你排查问题，小白也能轻松上手'
+  const shareText = '推荐源码可见的 Pivot（非商业许可）桌面客户端，一键搭建、便捷管理模型和 Agent，还内置 AI 助手帮你排查问题，小白也能轻松上手'
 
   const overlay = document.createElement('div')
   overlay.className = 'engage-overlay'
@@ -78,23 +78,14 @@ export function tryShowEngagement() {
         <div class="engage-icon">
           <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
         </div>
-        <div class="engage-title">感谢你使用 EvoFlow</div>
+        <div class="engage-title">感谢你使用 Pivot</div>
       </div>
 
       <div class="engage-message">
-        EvoFlow 是一个<strong>源码可见、个人与非商业可用（商用需授权）</strong>的项目，由 Evovex AI 维护更新。如果它帮到了你，对我们最大的鼓励就是：
+        Pivot 是一个<strong>源码可见、个人与非商业可用（商用需授权）</strong>的项目。如果它帮到了你，对我们最大的鼓励就是：
       </div>
 
       <div class="engage-actions-grid">
-        <a class="engage-action-card" href="https://github.com/EvovexAI/EvoFlow" target="_blank" rel="noopener">
-          <div class="engage-action-icon engage-action-star">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="#f59e0b" stroke="#f59e0b" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </div>
-          <div class="engage-action-text">
-            <div class="engage-action-title">GitHub Star</div>
-            <div class="engage-action-desc">点个 Star 是最直接的支持</div>
-          </div>
-        </a>
         <div class="engage-action-card engage-action-share" data-action="copy-share">
           <div class="engage-action-icon engage-action-link">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>

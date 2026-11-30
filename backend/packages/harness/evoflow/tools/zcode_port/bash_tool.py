@@ -1,7 +1,7 @@
 """Bash tool — ZCode shell execution with embedded-search prelude and background tasks.
 
 Source: ZCode packages/contracts/src/tools/bash.ts
-        ZCode packages/core/src/tool/handlers/bash.ts (execution surface used by EvoFlow)
+        ZCode packages/core/src/tool/handlers/bash.ts (execution surface used by Pivot)
 """
 
 from __future__ import annotations
@@ -44,7 +44,7 @@ MAX_INLINE_BYTES = 30_000
 MODEL_PREVIEW_CHARS = 2_000
 # ZCode bash-model-content.ts: assistant turns must not block on a foreground shell.
 ASSISTANT_BLOCKING_BUDGET_MS = 15_000
-# EvoFlow multi-agent reality (2026-11-07 prod data): an explicit timeout let
+# Pivot multi-agent reality (2026-11-07 prod data): an explicit timeout let
 # builds (`pnpm install`, `npm run build`) park the thread channel in the
 # foreground for up to 10 minutes — parallel tool calls of the same turn queued
 # behind it, and 42% of >10s bash rows in observability were pure queue wait.
@@ -57,7 +57,7 @@ FOREGROUND_BLOCKING_CEILING_MS = int(os.getenv("EVOFLOW_BASH_FOREGROUND_CEILING_
 # Execution channels are PER-THREAD + a process-wide concurrency cap.
 # History: the original single process-global lock (ZCode interactive model:
 # one user, one assistant, sequential commands) serialized EVERY bash call —
-# in EvoFlow's multi-agent process a main conversation holding an explicit-
+# in Pivot's multi-agent process a main conversation holding an explicit-
 # timeout `sleep 50` parked the only slot and blocked all parallel workflow
 # workers (observed 2026-10-25: trivial worker `ls` queued 40–55s behind
 # main-chat sleeps). Commands are independent Popen processes and CWD
@@ -783,8 +783,8 @@ def thread_cwd_for(thread_id: str, workspace_root: str = "") -> str:
     【self-evolution-bot · 2026-11-20 · 第89轮 · 模型:deepseek-v4.1-flash-1017】
     改了什么/为什么：此前 bash 学到的 cwd **只对 bash 自己生效**，read/replace/grep
     各自按「进程 cwd / 会话工作区根」拼——三套「当前目录」互不相通。于是 bash 返回
-    `cwd: /d/dev/github/EvoFlow` 时，read 仍拼出 `backend/backend/...`、
-    grep 仍拼到 profile 目录，模型只能每次都写 `D:/dev/github/EvoFlow/...` 全量路径。
+    `cwd: /d/dev/github/Pivot` 时，read 仍拼出 `backend/backend/...`、
+    grep 仍拼到 profile 目录，模型只能每次都写 `D:/dev/github/Pivot/...` 全量路径。
     现网实证（近7天 obs）：read/replace/grep 相对路径调用失败 116 次，其中 41 次
     两边都没有（探针）、16 次目标文件其实就在仓库根下——判据不是路径写错，是根不对。
     统一成一个「当前目录」= IDE 语义，也让 cwd 持久化那次修复真正对全部工具生效。
@@ -1978,7 +1978,7 @@ def bash_tool(
     run_in_background: Set to true to run this command in the background.
     dangerouslyDisableSandbox: Set this to true to dangerously override sandbox mode and run commands without sandboxing.
     """
-    del dangerouslyDisableSandbox  # EvoFlow host-direct already runs on the host; flag is accepted for schema parity.
+    del dangerouslyDisableSandbox  # Pivot host-direct already runs on the host; flag is accepted for schema parity.
     # 【self-evolution-bot · 2026-11-19 · 第68轮】把本轮工作区记进 _THREAD_WORKSPACE，
     # 供只拿得到 thread_id 的 _strip_pwd_marker 判断「记住 cwd 时属于哪个工作区」。
     _ws_root = _workspace_root(runtime)

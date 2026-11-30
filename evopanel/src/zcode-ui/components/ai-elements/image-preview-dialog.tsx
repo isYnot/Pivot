@@ -359,7 +359,7 @@ export function ImagePreviewDialog({
           return;
         }
       }
-      // EvoFlow 聊天壳若仍是 stub platform：本机落盘图回落 Tauri reveal。
+      // Pivot 聊天壳若仍是 stub platform：本机落盘图回落 Tauri reveal。
       const { api } = await import("../../../lib/tauri-api.js");
       await api.revealPathInFileManager(activeLocalPath);
       toast(intl.formatMessage({ id: "markdownImage.revealSucceeded" }));

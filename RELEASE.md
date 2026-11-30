@@ -1,6 +1,6 @@
 # 桌面版发版清单（必读）
 
-每次升版本（如 `1.0.9` → `1.1.0`）按本文操作。  
+每次升版本（如 `1.0.9` → `1.1.0`）按本文操作。
 **不要只改 `package.json`。** 正式构建会读 `evopanel/VERSION` 并回写各处；漏改 `VERSION` 会打出旧版本号。
 
 ---
@@ -14,7 +14,7 @@
 | **下载安装包** | 清单里的地址：国内用 `ghfast.top` 镜像 GitHub Release；海外可直连 GitHub |
 | **刷新清单** | 装包上传后跑 `push-public-latest-json.ps1`（写 hash/size，推 GitHub + Gitee） |
 
-Gitee **不能**托管 ~380MB 的 `setup.exe`（附件上限约 100MB），所以正式包不走 Gitee Releases。  
+Gitee **不能**托管 ~380MB 的 `setup.exe`（附件上限约 100MB），所以正式包不走 Gitee Releases。
 Gitee 只负责：**代码镜像** + **升级清单（小文件）**，让国内「检查更新」能通。
 
 （曾探索过 Gitee Go 自建机 + 对象存储独立打包，**当前不启用**；见 [`scripts/maintainer/gitee/README.md`](scripts/maintainer/gitee/README.md)。）
@@ -84,21 +84,21 @@ commit 用多段 `-m`，保留四字段，供 `git log` 追责。这部分**不�
 
 ```bash
 git commit -m "chore(release): x.y.z" \
-  -m "开发负责人：EvoFlow · 全栈开发工程师" \
+  -m "开发负责人：Pivot · 全栈开发工程师" \
   -m "修复内容：<具体现象 + 模块，禁空话>" \
-  -m "发版角色：EvoFlow · 发版工程师" \
-  -m "推送执行人：EvoFlow · 发版工程师"
+  -m "发版角色：Pivot · 发版工程师" \
+  -m "推送执行人：Pivot · 发版工程师"
 ```
 
 要点：**开发负责人 ≠ 推送执行人**，分两行写，责任不混。
 
-**署名格式固定为：`EvoFlow · <岗位名>`**（中间用全角间隔号 `·` 分隔）。
+**署名格式固定为：`Pivot · <岗位名>`**（中间用全角间隔号 `·` 分隔）。
 
 | # | 字段 | 填什么 | 出现在哪 |
 |---|------|--------|----------|
-| 1 | 开发负责人 | 实现本次需求的人，默认 **EvoFlow · 全栈开发工程师** | 仅 commit message（内部） |
+| 1 | 开发负责人 | 实现本次需求的人，默认 **Pivot · 全栈开发工程师** | 仅 commit message（内部） |
 | 2 | 修复内容 | 本次实际修的问题（有现象、有模块，禁空话） | 用户可见说明的正文 + commit |
-| 3 | 发版角色 | 固定 **EvoFlow · 发版工程师** | 仅 commit message（内部） |
+| 3 | 发版角色 | 固定 **Pivot · 发版工程师** | 仅 commit message（内部） |
 | 4 | 推送执行人 | 实际敲 `git push` / 打 tag 的人 | 仅 commit message（内部） |
 
 用户可见的 `PRODUCT-NOTES` 与 `CHANGELOG` 只用「参与本次发版」名单 + 变更正文，不搬上面的字段表。
@@ -137,9 +137,9 @@ CI：`.github/workflows/release-desktop-public.yml`（也可 `workflow_dispatch`
 
 客户端轮询清单（**国内优先 Gitee**）：
 
-1. `https://gitee.com/evovexai/EvoFlow/raw/main/update/latest.json`
-2. `https://cdn.jsdelivr.net/gh/EvovexAI/EvoFlow@main/update/latest.json`
-3. `https://raw.githubusercontent.com/EvovexAI/EvoFlow/main/update/latest.json`
+1. `https://gitee.com/evovexai/Pivot/raw/main/update/latest.json`
+2. `https://cdn.jsdelivr.net/gh/EvovexAI/Pivot@main/update/latest.json`
+3. `https://raw.githubusercontent.com/EvovexAI/Pivot/main/update/latest.json`
 
 GitHub Release 上传完成后：
 

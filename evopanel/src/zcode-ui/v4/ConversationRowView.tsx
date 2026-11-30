@@ -1303,7 +1303,7 @@ const UserInputRowView = memo(function UserInputRowView({
           ) : null}
         </div>
       ) : null}
-      {/* EvoFlow：goal 引擎推送的输入（origin=goalContinuation）在气泡上方加浅色
+      {/* Pivot：goal 引擎推送的输入（origin=goalContinuation）在气泡上方加浅色
           「目标推送」徽标——用户消息位置能证明这条消息是目标自动推进的。 */}
       {row.origin === "goalContinuation" && hasBubble ? (
         <div data-v4-user-input-goal-badge="true" className="flex justify-end">
@@ -2078,10 +2078,10 @@ const ToolCallRowView = memo(function ToolCallRowView({
   // 工具行去掉纵向内边距（对齐 z-code-2 无 per-tool padding）；连续工具间距由
   // ConversationAssistantWorkItems 的 gap-4 组容器统一给。
   // zcode 的 Agent/Task 卡摘要行带「Open on the right」入口（agentSummaryAction）。
-  // EvoFlow 没有镜像事件产出的 subagentRow，宿主经 onOpenSubagentToolCall
+  // Pivot 没有镜像事件产出的 subagentRow，宿主经 onOpenSubagentToolCall
   // 按 toolCallId 联接 subagentTasks 后打开右侧实时输出面板。
   //
-  // ⚠ hooks 必须在所有 early return 之前：EvoFlow 注入 workflowRunByToolCallId 后，
+  // ⚠ hooks 必须在所有 early return 之前：Pivot 注入 workflowRunByToolCallId 后，
   // join 命中会走摘要卡分支；若 useMemo 写在 return 之后，会触发
   // 「Rendered fewer hooks than expected」把整棵时间线打崩。
   const agentSummaryAction = useMemo(() => {
@@ -2130,7 +2130,7 @@ const ToolCallRowView = memo(function ToolCallRowView({
   ]);
   // 原因：已启动的工具卡与轮尾摘要重复画同一条实时进度；上方改为普通摘要入口。
   // 只替换成功关联的发起行，编译诊断及 Resume 等其他工具仍走原有渲染。
-  // EvoFlow platform workflow.run：走下方 ToolCallBlock → WorkflowToolSummary（一行），
+  // Pivot platform workflow.run：走下方 ToolCallBlock → WorkflowToolSummary（一行），
   // 完整进度卡只在轮尾 digests，避免双卡。
   if (
     workflowRun &&
@@ -2334,7 +2334,7 @@ function ConversationRowViewImpl({
 }: ConversationRowViewProps) {
   switch (row.kind) {
     case "userInput": {
-      // EvoFlow 工具审批内部标记（__evf_tool_approval_v1__ / replay / 中文授权回执）
+      // Pivot 工具审批内部标记（__evf_tool_approval_v1__ / replay / 中文授权回执）
       // 旧 MessageRow 不渲染；已镜像进 V4 的也要隐藏，避免右侧再冒一串审批字符串。
       const userText = String(row.text || "").trim();
       const lower = userText.toLowerCase();

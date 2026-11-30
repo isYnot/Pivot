@@ -227,7 +227,7 @@ fn main() {
         std::thread::sleep(Duration::from_millis(600));
 
         // 真查窗口是否存在（按标题找）
-        let found = find_window_by_title("EvoFlow CUA glow ring");
+        let found = find_window_by_title("Pivot CUA glow ring");
         println!("  按标题查找窗口：{:?}", found.map(|h| h.0 as usize));
         check!(found.is_some(), "窗口真的创建了", String::from("找不到窗口句柄"));
 
@@ -279,7 +279,7 @@ fn main() {
         // 轮询等窗口消失，最多 2s
         let mut gone_at = None;
         for _ in 0..40 {
-            if find_window_by_title("EvoFlow CUA glow ring").is_none() {
+            if find_window_by_title("Pivot CUA glow ring").is_none() {
                 gone_at = Some(t0.elapsed());
                 break;
             }
@@ -307,7 +307,7 @@ fn main() {
         match imp::spawn_ring(rx, ry, rw, rh) {
             Ok(()) => {
                 std::thread::sleep(Duration::from_millis(500));
-                let again = find_window_by_title("EvoFlow CUA glow ring").is_some();
+                let again = find_window_by_title("Pivot CUA glow ring").is_some();
                 println!("  第二次 spawn 后窗口存在 = {again}");
                 check!(again, "stop 后能重新亮起", String::from("第二次没亮"));
                 imp::stop_ring();

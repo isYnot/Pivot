@@ -1,4 +1,4 @@
-"""EvoFlow owned knowledge base (local-first RAG).
+"""Pivot owned knowledge base (local-first RAG).
 
 See ``internal design docs (not published in this repository)``."""
 

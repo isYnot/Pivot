@@ -29,7 +29,7 @@ interface SessionDataLayerOptions {
 }
 
 // 对齐 ZCode 客户端 keep-warm 的角色，但口径更大：ZCode 冷开便宜（服务端常驻+60 行快照），
-// 30s 足够；EvoFlow 冷开贵（服务端 hydrate 2000 条串行），来回扫会话 30s 一过就掉冷开，
+// 30s 足够；Pivot 冷开贵（服务端 hydrate 2000 条串行），来回扫会话 30s 一过就掉冷开，
 // 逐会话白屏「加载中」。120s 覆盖「扫一圈再扫回来」的节奏；内存压力巡检仍会按水位逐出。
 const SESSION_DATA_LAYER_KEEP_WARM_MS = 120_000;
 const E2E_SESSION_DATA_LAYER_KEEP_WARM_MS = 1_000;

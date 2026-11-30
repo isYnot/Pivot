@@ -1,7 +1,7 @@
 """Embed a real Pipecat TTSService inside our Xiaomi Frame pipeline.
 
-Maps EvoFlow frames → Pipecat Text/TTSSpeak/Interruption → VolcengineTTSService
-(SimpleTextAggregator + AudioContextManager) → EvoFlow BotStarted / TTSAudio / BotStopped.
+Maps Pivot frames → Pipecat Text/TTSSpeak/Interruption → VolcengineTTSService
+(SimpleTextAggregator + AudioContextManager) → Pivot BotStarted / TTSAudio / BotStopped.
 
 Wire protocol stays seq(4 LE) + MP3 for the browser MSE player.
 """

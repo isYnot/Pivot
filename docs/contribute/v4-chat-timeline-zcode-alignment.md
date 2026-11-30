@@ -1,10 +1,10 @@
-# V4 对话时间线对齐清单（EvoFlow ↔ ZCode）
+# V4 对话时间线对齐清单（Pivot ↔ ZCode）
 
-> 日期：2026-11-19（A5 全窗对齐更新：2026-11-22）。  
-> 目的：把「聊天视口」拆成可逐条对齐的原子点，停止零打碎敲。  
-> 上游契约：`D:/dev/github/ZCode/docs/ui/chat-virtual-scroll.md`  
-> 上游实现：`D:/dev/github/ZCode/packages/ui/src/v4/`  
-> EvoFlow 副本：`evopanel/src/zcode-ui/v4/`（vendored，见 `THIRD_PARTY_ZCODE.md`）
+> 日期：2026-11-19（A5 全窗对齐更新：2026-11-22）。
+> 目的：把「聊天视口」拆成可逐条对齐的原子点，停止零打碎敲。
+> 上游契约：`D:/dev/github/ZCode/docs/ui/chat-virtual-scroll.md`
+> 上游实现：`D:/dev/github/ZCode/packages/ui/src/v4/`
+> Pivot 副本：`evopanel/src/zcode-ui/v4/`（vendored，见 `THIRD_PARTY_ZCODE.md`）
 
 相关：流式协议对齐见 `v4-streaming-alignment-logbook.md`；本文只覆盖**渲染层时间线**（滚动 / 投影窗 / 轮序 / 轮尾媒体）。
 
@@ -12,8 +12,8 @@
 
 ## 0. 先记住三条总规则
 
-1. **ZCode：`rows.window` 是唯一事实源**；虚拟化只限 DOM，客户端不得再发明第二套「焦点窗」。  
-2. **`following` = 用户滚动权**，不是瞬时几何；只有真实用户输入能改它；程序化贴底 / 测高 / 折叠不得抢权。  
+1. **ZCode：`rows.window` 是唯一事实源**；虚拟化只限 DOM，客户端不得再发明第二套「焦点窗」。
+2. **`following` = 用户滚动权**，不是瞬时几何；只有真实用户输入能改它；程序化贴底 / 测高 / 折叠不得抢权。
 3. **对齐 ZCode 投影**：宽屏问题导航 `loadAllOlder` 分页到 `!hasMore`（先尾窗、后一次合并全量——ZCode TN07 本意）。禁止 `releaseBalloon` 跟底裁回。内存靠 lighten + pin。跟底仍禁止 loadOlder（A3）。
 
 ```text
@@ -30,7 +30,7 @@
 
 ## 1. 十个原子点（整段对话就这些）
 
-| ID | 原子点 | 一句话 | 主文件（EvoFlow） |
+| ID | 原子点 | 一句话 | 主文件（Pivot） |
 |----|--------|--------|-------------------|
 | **A1** | following 滚动权 | 只有用户输入改 following | `timelineScrollAnchor.ts`, `ConversationTimeline.tsx` |
 | **A2** | stickToBottom | following→instant 吸底；测高在途不抢吸底 | 同上 + `contentMeasurementPending` |
@@ -45,14 +45,14 @@
 
 ---
 
-## 2. 逐点：ZCode 契约 → EvoFlow 现状 → 对齐动作
+## 2. 逐点：ZCode 契约 → Pivot 现状 → 对齐动作
 
 ### A1 · following 滚动权
 
 | | |
 |--|--|
 | **ZCode** | `following` 非几何快照；`resolveFollowingAfterScroll`：非 user 源保持原值；user 源按是否贴底。文档强调上滚优先于布局回调。 |
-| **EvoFlow** | 在上游基础上加了 `userScrollIntent`：`awayFromBottom` 永不恢复；`intent=none` 时已离底不因高度塌缩「假贴底」而粘回。估矮时去掉「必须有滚动条才登记意图」门槛。 |
+| **Pivot** | 在上游基础上加了 `userScrollIntent`：`awayFromBottom` 永不恢复；`intent=none` 时已离底不因高度塌缩「假贴底」而粘回。估矮时去掉「必须有滚动条才登记意图」门槛。 |
 | **状态** | ✅ 对齐并加固（防结束态上滚被拽回） |
 | **动作** | 保持；回归：`tests/v4-timeline-scroll-anchor.test.ts` |
 
@@ -61,7 +61,7 @@
 | | |
 |--|--|
 | **ZCode** | `anchorActionAfterContentChange(following)` → stick / hold；`scrollToBottom` 必须 **instant**（smooth 会被误判离底）。内容变高、测高、宽度变化批处理后吸底。 |
-| **EvoFlow** | 同契约；内容 effect 用 `rowWindowKey` 代替绑整个 `rows` 数组（防 React #185）。**缺**上游 `contentMeasurementPendingRef` + resize **同步批测高**（见 ZCode `chat-virtual-scroll.md`「resize 中的底部跟随」）。 |
+| **Pivot** | 同契约；内容 effect 用 `rowWindowKey` 代替绑整个 `rows` 数组（防 React #185）。**缺**上游 `contentMeasurementPendingRef` + resize **同步批测高**（见 ZCode `chat-virtual-scroll.md`「resize 中的底部跟随」）。 |
 | **状态** | ✅ 已回港 resize 同步批测高 + `contentMeasurementPending` 门闸（2026-11-19） |
 | **动作** | 保持；测高在途时 prepend / stick / heal 让位，跟底再 `flushSync` 吸底 |
 
@@ -70,7 +70,7 @@
 | | |
 |--|--|
 | **ZCode** | `shouldTriggerLoadOlder`：仅几何（近顶 + 可拉 + 非在途）。**无 following 参数**——上游无 soft-cap，窗够长。`mergeOlderRows` = **纯前插** `[...older, ...window]`，不裁行。前插后 `prependVirtualAnchor` 平移 scrollTop。 |
-| **EvoFlow** | 全窗后尾窗够长；仍保留 `following===true → 禁止预取`（防短尾窗过渡态死循环）。`mergeOlderRows` **纯前插**（2026-11-20）。 |
+| **Pivot** | 全窗后尾窗够长；仍保留 `following===true → 禁止预取`（防短尾窗过渡态死循环）。`mergeOlderRows` **纯前插**（2026-11-20）。 |
 | **状态** | ✅ 跟底门闸 + 近底短窗门闸 + 上滚纯前插对齐 ZCode 语义 |
 | **动作** | 验收：跟底 `auto=0`；近底刚离底不预取；上滚离开近底或真到顶后 `loading=1` 且 winFirst 前进（A4） |
 
@@ -79,7 +79,7 @@
 | | |
 |--|--|
 | **ZCode** | `prependVirtualAnchorAdjustment` / `prependScrollAdjustment`；前插只撑高，scrollTop+=Δ。 |
-| **EvoFlow** | 同实现。 |
+| **Pivot** | 同实现。 |
 | **状态** | ✅ 对齐 |
 | **动作** | 保持；勿在 prepend 同帧再 `scrollToBottom` |
 
@@ -88,7 +88,7 @@
 | | |
 |--|--|
 | **ZCode** | **不存在** soft-cap。文档写明：store 持全窗；分区 + memoize 控派生成本。 |
-| **EvoFlow** | 对齐 ZCode：`loadAllOlder` 日常分页到 `!hasMore`（`conversation-turn-navigator.md`：until firstRowId）；跟底 `releaseBalloon` 恒 no-op；`projectionSoftCap`→100k。分享另限 SHARE_CAP。内存靠 lighten + pin/keep-warm。 |
+| **Pivot** | 对齐 ZCode：`loadAllOlder` 日常分页到 `!hasMore`（`conversation-turn-navigator.md`：until firstRowId）；跟底 `releaseBalloon` 恒 no-op；`projectionSoftCap`→100k。分享另限 SHARE_CAP。内存靠 lighten + pin/keep-warm。 |
 | **状态** | ✅ 目录全量补拉 + 跟底不裁窗 |
 | **动作** | 禁止再给日常 `loadAllOlder` 加行顶；禁止跟底裁窗；「先短后长」是 ZCode 宽屏预期 |
 
@@ -97,7 +97,7 @@
 | | |
 |--|--|
 | **ZCode** | snapshot 整窗替换；loadOlder 纯前插；流式 delta 只改尾轮；`advanceConversationRowsPartition` 冻结历史引用。 |
-| **EvoFlow** | snapshot：`applySoftCap`（全窗上限下日常只 lighten）+ `mergePreservedOlderRowsIntoTailSnapshot`；loadOlder：纯前插；**delta 路径禁止 cap**。无 rowPool/partition。 |
+| **Pivot** | snapshot：`applySoftCap`（全窗上限下日常只 lighten）+ `mergePreservedOlderRowsIntoTailSnapshot`；loadOlder：纯前插；**delta 路径禁止 cap**。无 rowPool/partition。 |
 | **状态** | ✅ snapshot/preserve/delta 不裁；⚠️ partition 未跟 |
 | **动作** | backlog：评估回港 partition（降每帧 O(N)）；**禁止**再在 delta 热路径加 cap |
 
@@ -106,7 +106,7 @@
 | | |
 |--|--|
 | **ZCode** | `shouldAutoLoadIncompleteLeadingTurn` → SessionPane `loadOlder`；cursor 去重。 |
-| **EvoFlow** | 同逻辑；分享用 `loadAllOlder({ forShare })`。 |
+| **Pivot** | 同逻辑；分享用 `loadAllOlder({ forShare })`。 |
 | **状态** | ✅ 对齐 |
 | **动作** | 勿与 A3 跟底门闸冲突：这是「缺 header」专项，不是短窗狂拉 |
 
@@ -115,7 +115,7 @@
 | | |
 |--|--|
 | **ZCode** | 严格按 CLI `orderedRows` 全序；guided / `header.workSegments` 切视觉段；折叠外只留可见正文。 |
-| **EvoFlow** | soft-cap/late-mirror 可致同 turn 下 tool rowId &lt; user → 先画「已工作」。已加 `normalizeOrderedRowsUserFirst`。折叠外正文收紧为段末/流式。guided 切段简化（未必跟 CLI workSegments）。 |
+| **Pivot** | soft-cap/late-mirror 可致同 turn 下 tool rowId &lt; user → 先画「已工作」。已加 `normalizeOrderedRowsUserFirst`。折叠外正文收紧为段末/流式。guided 切段简化（未必跟 CLI workSegments）。 |
 | **状态** | ✅ 割裂主路径已修；⚠️ guided 多段仍可能偏离上游 |
 | **动作** | 回归：`tests/v4-turn-user-first-order.test.ts`；产品确认是否回港 CLI workSegments |
 
@@ -124,8 +124,8 @@
 | | |
 |--|--|
 | **ZCode** | `browser_turn_end` 类截图抽出为 `browserTurnEndRows`，渲染在 file diff 摘要之后、操作栏之前；**不进「已工作」折叠**。 |
-| **EvoFlow** | 同槽位；扩展识别 `cua`+media、`platform_ui`+media；另有右栏 autoOpen（产品扩展）。 |
-| **状态** | ✅ 槽位契约对齐；🔶 媒体种类为 EvoFlow 扩展 |
+| **Pivot** | 同槽位；扩展识别 `cua`+media、`platform_ui`+media；另有右栏 autoOpen（产品扩展）。 |
+| **状态** | ✅ 槽位契约对齐；🔶 媒体种类为 Pivot 扩展 |
 | **动作** | 对齐时禁止把媒体塞回 assistantHistory；右栏 autoOpen 标宿主扩展 |
 
 ### A10 · 测高 / 思考显隐 / KeepAlive
@@ -133,7 +133,7 @@
 | | |
 |--|--|
 | **ZCode** | resize 同步批测高（见文档）；搜索/定位保持离底；记忆按 pane 隔离。 |
-| **EvoFlow** | 思考开关清 heightCache；KeepAlive 切回仅 when following；缺 resize 批测高。 |
+| **Pivot** | 思考开关清 heightCache；KeepAlive 切回仅 when following；缺 resize 批测高。 |
 | **状态** | ✅ 批测高 / KeepAlive 上滚守卫 / 离底停周期 heal（2026-11-19） |
 | **动作** | 保持；离底只靠 mountedRowsKey 批测高纠偏，禁止 scroll/interval heal 抢阅读位 |
 
@@ -175,12 +175,12 @@
 
 - CUA / platform 轮尾媒体种类扩展（A9）
 - 视口调试浮层（宿主诊断，非协议）
-- 跟底仍禁 loadOlder（A3；上游无 following 参数，EvoFlow 留门闸防短尾窗）
+- 跟底仍禁 loadOlder（A3；上游无 following 参数，Pivot 留门闸防短尾窗）
 
 ### backlog（按优先级）
 
-1. 回港 **rows partition / memoizeByRows**（A6，降长会话每帧成本）  
-2. 产品确认 **guided workSegments** 是否跟 CLI（A8）  
+1. 回港 **rows partition / memoizeByRows**（A6，降长会话每帧成本）
+2. 产品确认 **guided workSegments** 是否跟 CLI（A8）
 3. 验收矩阵：跟底 / 上滚 / 发消息 / 切会话 / 绘画轮尾 五条浏览器路径
 
 ---
@@ -210,7 +210,7 @@
 
 以后改对话视口：
 
-1. 先标 **A1–A10 哪一条**；  
-2. 对照 ZCode 源码 / `conversation-turn-navigator.md` / `chat-virtual-scroll.md`；  
-3. 投影窗相关改动必须同时检查 **A3 跟底门闸** 与 **A5**；  
+1. 先标 **A1–A10 哪一条**；
+2. 对照 ZCode 源码 / `conversation-turn-navigator.md` / `chat-virtual-scroll.md`；
+3. 投影窗相关改动必须同时检查 **A3 跟底门闸** 与 **A5**；
 4. 日常 `loadAllOlder` 必须跟 ZCode 一样拉到 `!hasMore`；禁止跟底裁窗；禁止「为对齐而去掉 following 门闸」。

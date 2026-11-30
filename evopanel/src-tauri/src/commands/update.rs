@@ -14,9 +14,9 @@ pub fn update_dir() -> PathBuf {
 /// 更新清单 URL（公共仓库 `update/latest.json`）。
 /// 国内优先 Gitee；再 jsDelivr / GitHub raw（后者在国内常被劫持或不可达）。
 const LATEST_JSON_URLS: &[&str] = &[
-    "https://gitee.com/evovexai/EvoFlow/raw/main/update/latest.json",
-    "https://cdn.jsdelivr.net/gh/EvovexAI/EvoFlow@main/update/latest.json",
-    "https://raw.githubusercontent.com/EvovexAI/EvoFlow/main/update/latest.json",
+    "https://gitee.com/evovexai/Pivot/raw/main/update/latest.json",
+    "https://cdn.jsdelivr.net/gh/EvovexAI/Pivot@main/update/latest.json",
+    "https://raw.githubusercontent.com/EvovexAI/Pivot/main/update/latest.json",
 ];
 
 async fn fetch_latest_manifest(

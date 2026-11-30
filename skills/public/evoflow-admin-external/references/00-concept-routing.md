@@ -2,7 +2,7 @@
 
 > 尚无桌面端 / CLI？先 [`00a-desktop-setup.md`](00a-desktop-setup.md)。
 
-外部 Agent **先读本页再动手**。EvoFlow 里有多套「待办 / 员工 / 流程」，名字容易混。
+外部 Agent **先读本页再动手**。Pivot 里有多套「待办 / 员工 / 流程」，名字容易混。
 
 ## 1. 一张表定路由
 
@@ -32,10 +32,10 @@ workflow  = 面板 Apps（可发布、可重复跑的参数化流程）。
 
 典型组合：
 
-1. **只记事** → `items create`  
-2. **记事并马上派人** → `items create` → `items dispatch --agent <code>`（会派生 Task + 尽量 wake）  
-3. **已有岗，直接派目标** → `employees dispatch <code> --goal "…"`  
-4. **任务中心结案** → `tasks state … --status completed --summary "…"`  
+1. **只记事** → `items create`
+2. **记事并马上派人** → `items create` → `items dispatch --agent <code>`（会派生 Task + 尽量 wake）
+3. **已有岗，直接派目标** → `employees dispatch <code> --goal "…"`
+4. **任务中心结案** → `tasks state … --status completed --summary "…"`
 5. **跑固化 App** → `workflow run App_xxx --file params.json`
 
 ## 3. 两套「人」别混
@@ -47,7 +47,7 @@ workflow  = 面板 Apps（可发布、可重复跑的参数化流程）。
 | 顺序 | **先** `agents create` | **再** `employees hire`（同一 `agent_code`） |
 | 删除/归档 | `agents delete` 默认级联岗 | `employees delete` 删岗位（`--delete-agent` 可一并删 Agent） |
 
-「Lead / 主对话 / 小蜜」一般是 `main`（或产品配置的前台码），**不是**必须雇成 employees。  
+「Lead / 主对话 / 小蜜」一般是 `main`（或产品配置的前台码），**不是**必须雇成 employees。
 用户说「lcw / 岗位 / 值班 / 自动上班」→ 走 **employees**；说「角色配置 / 改提示词」→ 走 **agents**。
 
 ## 4. 三套「流程」别混
@@ -55,7 +55,7 @@ workflow  = 面板 Apps（可发布、可重复跑的参数化流程）。
 | | 含义 | 外部 Agent 怎么动 |
 |--|------|-------------------|
 | **workflow / Apps** | 面板可发布应用 | CLI：`workflow list/get/run/status/stop`；创建发布：`POST /api/platform` `workflow.*` 或 `/api/apps` |
-| **Plan + supervisor** | 对话内长任务编排 | 主要在 EvoFlow 会话；外部可用 `tasks` 观察台账 |
+| **Plan + supervisor** | 对话内长任务编排 | 主要在 Pivot 会话；外部可用 `tasks` 观察台账 |
 | **LangGraph** | `lead_agent` / `goal_agent` 运行时 | `/api/langgraph`；**不要**当成 `workflow` CLI |
 
 ## 5. 决策小流程（给 Agent）
@@ -73,6 +73,6 @@ workflow  = 面板 Apps（可发布、可重复跑的参数化流程）。
   └─ 排障？ ───────────────────────────► logs / diagnostics
 ```
 
-命令细节 → [`03-cli-cheatsheet.md`](03-cli-cheatsheet.md)  
-剧本 → [`05-playbooks.md`](05-playbooks.md)  
+命令细节 → [`03-cli-cheatsheet.md`](03-cli-cheatsheet.md)
+剧本 → [`05-playbooks.md`](05-playbooks.md)
 JSON → [`../examples/README.md`](../examples/README.md)

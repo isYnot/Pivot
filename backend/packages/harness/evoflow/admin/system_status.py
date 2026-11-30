@@ -93,7 +93,7 @@ def resolve_install_dir() -> dict[str, Any]:
             # …/binaries/evoflow-gateway/evoflow-gateway.exe → prefer app root when obvious
             parent = exe.parent
             for candidate in (parent, parent.parent, parent.parent.parent):
-                if (candidate / "evopanel").is_dir() or (candidate / "EvoFlow.exe").is_file():
+                if (candidate / "evopanel").is_dir() or (candidate / "Pivot.exe").is_file():
                     return {
                         "path": str(candidate.resolve()),
                         "source": "frozen_exe_tree",
@@ -368,7 +368,7 @@ def format_system_status_markdown(snap: dict[str, Any]) -> str:
         system_line = "未解析"
 
     lines = [
-        "## EvoFlow 系统运行状态",
+        "## Pivot 系统运行状态",
         f"- 总览：**{overall_zh}**（`{overall}`）",
         f"- 生成时间：{snap.get('generated_at') or datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
         "",

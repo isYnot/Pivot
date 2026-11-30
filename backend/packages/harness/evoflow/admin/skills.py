@@ -376,7 +376,7 @@ def install_skill_from_market(slug: str, owner_handle: str | None = None) -> dic
     tmp_path: str | None = None
     try:
         with httpx.Client(timeout=60.0, follow_redirects=True) as client:
-            resp = client.get(url, headers={"User-Agent": "EvoFlow-CLI/1.0"})
+            resp = client.get(url, headers={"User-Agent": "Pivot-CLI/1.0"})
             # Map common market misses to clear errors (CORE-ASSET-05).
             if resp.status_code in {404, 410}:
                 raise NotFoundError(f"Skill slug '{clean}' not found on market")

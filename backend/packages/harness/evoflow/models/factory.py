@@ -47,7 +47,7 @@ _VOLC_COMPLETION_RESERVE_MIN = 8192
 _VOLC_COMPLETION_RESERVE_DEFAULT = 16384
 _OPENAI_COMPAT_MAX_OUTPUT_TOKENS = 65536
 
-# EvoFlow-only config keys that must not reach LangChain / OpenAI SDK constructors.
+# Pivot-only config keys that must not reach LangChain / OpenAI SDK constructors.
 # Also includes LangGraph runtime keys that can leak into model ``extra_json`` (extra="allow")
 # and then into ChatOpenAI.model_kwargs → AsyncCompletions.create().
 _PROVIDER_INTERNAL_KEYS = frozenset(
@@ -66,7 +66,7 @@ _PROVIDER_INTERNAL_KEYS = frozenset(
         "unavailable_reason",
         "unavailable_code",
         "unavailable_at",
-        # Agent Plan metadata (v124) — EvoFlow-only, not vendor HTTP params
+        # Agent Plan metadata (v124) — Pivot-only, not vendor HTTP params
         "plan_type",
         "plan_config",
         *NON_VENDOR_CREATE_KEYS,
@@ -601,7 +601,7 @@ def _volc_uses_reasoning_effort_api(model_config: Any) -> bool:
 
 
 def _volc_vendor_reasoning_effort(effort: str | None, model_config: Any) -> str | None:
-    """Map EvoFlow effort labels to Volc Chat API values."""
+    """Map Pivot effort labels to Volc Chat API values."""
     norm = _normalize_reasoning_effort(effort)
     if not norm:
         return None

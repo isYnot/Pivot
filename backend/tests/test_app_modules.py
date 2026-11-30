@@ -1,4 +1,4 @@
-"""Unit tests for EvoFlow App v2 modules.
+"""Unit tests for Pivot App v2 modules.
 
 Covers:
 - app_engine.render_plan / validate_parameters / extract_undefined_params

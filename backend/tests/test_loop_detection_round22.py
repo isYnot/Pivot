@@ -32,19 +32,19 @@ def _fp(cmd):
 
 # 实测同桶、不同命令的两族（下面两个 class 直接 import 用）
 LS_FAMILY = [
-    "cd /d/dev/github/EvoFlow && ls -l --time-style=+%H:%M:%S craft.py hub.py",
-    "cd /d/dev/github/EvoFlow && ls -l --time-style=+%H:%M:%S craft.py hub.py; echo done",
-    "cd D:/dev/github/EvoFlow && ls -l --time-style=+%H:%M:%S craft.py hub.py 2>&1",
-    "cd /d/dev/github/EvoFlow && ls -l --time-style=+%H:%M:%S craft.py hub.py | head -3",
-    "cd /d/dev/github/EvoFlow && ls -l --time-style=+%H:%M:%S craft.py hub.py && true",
+    "cd /d/dev/github/Pivot && ls -l --time-style=+%H:%M:%S craft.py hub.py",
+    "cd /d/dev/github/Pivot && ls -l --time-style=+%H:%M:%S craft.py hub.py; echo done",
+    "cd D:/dev/github/Pivot && ls -l --time-style=+%H:%M:%S craft.py hub.py 2>&1",
+    "cd /d/dev/github/Pivot && ls -l --time-style=+%H:%M:%S craft.py hub.py | head -3",
+    "cd /d/dev/github/Pivot && ls -l --time-style=+%H:%M:%S craft.py hub.py && true",
 ]
 
 GIT_DIFF_FAMILY = [
-    "cd /d/dev/github/EvoFlow && echo V1 && git diff --name-only HEAD -- evopanel/CHANGELOG.md",
-    "cd /d/dev/github/EvoFlow && echo V2 && git diff --name-only HEAD -- scripts/x.json",
-    "cd /d/dev/github/EvoFlow && echo V3 && git diff --name-only HEAD -- docs/a.md",
-    "cd /d/dev/github/EvoFlow && echo V4 && git diff --name-only HEAD -- backend/b.py",
-    "cd /d/dev/github/EvoFlow && echo V5 && git diff --name-only HEAD -- evopanel/c.ts",
+    "cd /d/dev/github/Pivot && echo V1 && git diff --name-only HEAD -- evopanel/CHANGELOG.md",
+    "cd /d/dev/github/Pivot && echo V2 && git diff --name-only HEAD -- scripts/x.json",
+    "cd /d/dev/github/Pivot && echo V3 && git diff --name-only HEAD -- docs/a.md",
+    "cd /d/dev/github/Pivot && echo V4 && git diff --name-only HEAD -- backend/b.py",
+    "cd /d/dev/github/Pivot && echo V5 && git diff --name-only HEAD -- evopanel/c.ts",
 ]
 
 
@@ -52,8 +52,8 @@ class TestTerminalExactCommandKey:
     """精确尺本身的归一化语义。"""
 
     def test_same_command_different_cd_prefix_is_same_key(self):
-        a = _terminal_exact_command_key({"command": "cd /d/dev/github/EvoFlow && python -m pytest tests/x.py"})
-        b = _terminal_exact_command_key({"command": "cd D:/dev/github/EvoFlow && python -m pytest tests/x.py"})
+        a = _terminal_exact_command_key({"command": "cd /d/dev/github/Pivot && python -m pytest tests/x.py"})
+        b = _terminal_exact_command_key({"command": "cd D:/dev/github/Pivot && python -m pytest tests/x.py"})
         c = _terminal_exact_command_key({"command": "python -m pytest tests/x.py"})
         assert a == b == c == "python -m pytest tests/x.py", (a, b, c)
 
@@ -128,10 +128,10 @@ class TestTerminalExactHardBlock:
         tid = "cd-variant-thread"
         base = "python -m pytest tests/test_x.py"
         seq = [
-            f"cd /d/dev/github/EvoFlow/backend && {base}",
-            f"cd D:/dev/github/EvoFlow/backend && {base}",
-            f"cd /d/dev/github/EvoFlow/backend && {base}",
-            f"cd D:/dev/github/EvoFlow/backend && {base}",
+            f"cd /d/dev/github/Pivot/backend && {base}",
+            f"cd D:/dev/github/Pivot/backend && {base}",
+            f"cd /d/dev/github/Pivot/backend && {base}",
+            f"cd D:/dev/github/Pivot/backend && {base}",
         ]
         assert all(_fp(c) is not None for c in seq), "样本被豁免了，用例无效"
         for i, cmd in enumerate(seq):
@@ -175,7 +175,7 @@ class TestExactHistoryLifecycle:
     def test_reset_clears_exact_history(self):
         mw = LoopDetectionMiddleware()
         tid = "lifecycle-thread"
-        cmd = "cd /d/dev/github/EvoFlow && python -m pytest tests/x.py"
+        cmd = "cd /d/dev/github/Pivot && python -m pytest tests/x.py"
         for i in range(4):
             mw._check_explore_loops(tid, [_bash(cmd, call_id=f"l{i}")])
         assert tid in mw._explore_exact_history
@@ -217,7 +217,7 @@ class TestExactHistoryLifecycle:
         """沿用第20轮语义：成功写盘作废两本账。"""
         mw = LoopDetectionMiddleware()
         tid = "write-exact-thread"
-        cmd = "cd /d/dev/github/EvoFlow && python -m pytest tests/x.py"
+        cmd = "cd /d/dev/github/Pivot && python -m pytest tests/x.py"
         for i in range(4):
             mw._check_explore_loops(tid, [_bash(cmd, call_id=f"x{i}")])
         assert tid in mw._explore_exact_history

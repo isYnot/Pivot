@@ -74,7 +74,7 @@ def resolve_filesystem_search_root(*, runtime: Any = None) -> tuple[str, str | N
 
 # 【self-evolution-bot · 2026-11-16 · 第23轮】员工岗位工作区检索根（判定单 2611162156 §三①）
 # 为什么：员工值守会话无侧栏 local_workspace_root，旧解析链直接落到 profile 目录的
-# code_index（root=profile），仓库索引（root=D:/dev/github/EvoFlow）从未进查询范围。
+# code_index（root=profile），仓库索引（root=D:/dev/github/Pivot）从未进查询范围。
 # 在 session 绑定与 thread sandbox 之间插入「employee workspace_path」一级；
 # 非员工会话（main/小V/普通聊天）解析为 None → 走原分支，行为零变化。
 @functools.lru_cache(maxsize=64)
@@ -191,8 +191,8 @@ def _bash_cwd_for_thread(thread_id: str, workspace_root: str = "") -> Path | Non
     【self-evolution-bot · 2026-11-20 · 第89轮 · 模型:deepseek-v4.1-flash-1017】
     改了什么/为什么：此前 bash 学到的 cwd **只对 bash 自己生效**，而 read/replace/grep
     按「进程 cwd / 会话工作区根」各自拼接——三套「当前目录」互不相通。于是 bash 返回
-    `cwd: /d/dev/github/EvoFlow` 之后，read 仍拼出 `backend/backend/...`、grep 仍拼到
-    profile 目录，模型只能每条都写 `D:/dev/github/EvoFlow/...` 全量路径。
+    `cwd: /d/dev/github/Pivot` 之后，read 仍拼出 `backend/backend/...`、grep 仍拼到
+    profile 目录，模型只能每条都写 `D:/dev/github/Pivot/...` 全量路径。
     现网实证（近7天 obs）：read/replace/grep 相对路径调用 209 次、失败 116 次，
     其中目标文件真在仓库根下的 16 次 —— 判据不是路径写错，是「当前目录」不一致。
 
@@ -418,9 +418,9 @@ def _not_found_detail(
     【self-evolution-bot · 2026-11-20 · 第89轮 · 模型:deepseek-v4.1-flash-1017】
     改了什么：第二行原来**无条件**写「相对路径是按会话工作区根拼的」。现网实测这句
     在三种情况下都不成立：① 会话未绑定工作区（最近 8 条会话 6 条 local_workspace_root=None）
-    时拼的是**网关进程当前目录**（`EvoFlow/backend`）；② 第 89 轮起相对路径先按 bash
+    时拼的是**网关进程当前目录**（`Pivot/backend`）；② 第 89 轮起相对路径先按 bash
     学到的 cwd 试；③ 目标根是 profile 目录时也不是「会话工作区根」。
-    为什么必须改：本岗亲测在 `EvoFlow/backend` 下 read `backend/app/...` 被拼成
+    为什么必须改：本岗亲测在 `Pivot/backend` 下 read `backend/app/...` 被拼成
     `backend/backend/...`，文案却说「按会话工作区根拼的」——照着这句去改只会更错。
     现在由调用方把**真正参与拼接的那个根**（base_dir / base_kind）传进来，按实回报；
     没传就只报绝对路径，不再猜一个根名。

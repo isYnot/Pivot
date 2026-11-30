@@ -132,7 +132,7 @@ export function normalizeApiUrl(url: unknown): { path: string; query: string; ra
  * SSE 长流（frames / runs/stream）走「流式」页签，这里跳过。
  *
  * 查历史上拉：以 store.loadOlder→transport.rowsRange 为准打点（conversation.rowsRange）。
- * EvoFlow 腿是 HTTP `/api/v4/conversation/rows_range`；ZCode 腿是 RPC rowsRange。
+ * Pivot 腿是 HTTP `/api/v4/conversation/rows_range`；ZCode 腿是 RPC rowsRange。
  */
 export function matchViewportPageApi(path: string): {
   family: ViewportApiTapFamily;
@@ -608,7 +608,7 @@ export function sessionIdMatchesTap(
 
 /**
  * 投影 store 上拉历史总入口打点（loadOlder / autoBackfill / 目录探测）。
- * EvoFlow：SessionDataLayer→EvoFlowV4Transport→HTTP rows_range；
+ * Pivot：SessionDataLayer→EvoFlowV4Transport→HTTP rows_range；
  * 都经 store.transport.rowsRange，在这里打点才不会漏。
  */
 export function pushViewportRowsRangeTap(opts: {

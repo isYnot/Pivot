@@ -28,7 +28,7 @@ def test_is_file_shaped_rejects_chat_and_entity_ids() -> None:
     assert is_file_shaped_output_value("docs/roles/xiaomi/notes.md")
     assert is_file_shaped_output_value("outputs/report.md")
     assert is_file_shaped_output_value("https://example.com/a.pdf")
-    assert is_file_shaped_output_value(r"D:\dev\github\EvoFlow\backend\outputs\a.md")
+    assert is_file_shaped_output_value(r"D:\dev\github\Pivot\backend\outputs\a.md")
 
 
 def test_normalize_demotes_chat_ref_from_file_to_text() -> None:

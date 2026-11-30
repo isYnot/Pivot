@@ -548,7 +548,7 @@ def _create_todo_list_middleware() -> TodoMiddleware:
     - ``plan`` scenario → supervisor subtasks instead of in-session todos.
     """
 
-    # Custom prompts matching EvoFlow's style
+    # Custom prompts matching Pivot's style
     system_prompt = """
 <todo_list_system>
 You have access to the `todo_write` tool to help you manage and track complex multi-step objectives.

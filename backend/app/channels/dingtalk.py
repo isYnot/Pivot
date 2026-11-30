@@ -1,8 +1,8 @@
-"""DingTalk (钉钉) channel for EvoFlow.
+"""DingTalk (钉钉) channel for Pivot.
 
 Connects to DingTalk via **Stream Mode** (official ``dingtalk-stream`` SDK) —
 a long-lived outbound WebSocket, so no public IP or inbound webhook is needed,
-matching EvoFlow's "all channels use outbound connections" philosophy.
+matching Pivot's "all channels use outbound connections" philosophy.
 
 Protocol reference: hermes-agent's ``plugins/platforms/dingtalk/adapter.py``.
 
@@ -398,7 +398,7 @@ class DingtalkChannel(Channel):
         normalized = self._normalize_markdown(text[: self.MAX_MESSAGE_LENGTH])
         payload = {
             "msgtype": "markdown",
-            "markdown": {"title": "EvoFlow", "text": normalized},
+            "markdown": {"title": "Pivot", "text": normalized},
         }
         try:
             resp = await self._http_client.post(session_webhook, json=payload, timeout=15.0)

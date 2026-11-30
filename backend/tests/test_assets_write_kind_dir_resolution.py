@@ -124,7 +124,7 @@ def test_still_rejects_disallowed_target_with_actionable_hint(asset_home: Path) 
 REAL_REJECTED_PATHS = {
     # 类①：裸名、无 kind、且测试环境里确实没有同名文件
     "bare_no_kind": "第19轮-我写了个20+-实测是13-数量词必须来自当轮命令stdout",
-    "absolute_or_dotdot": "D:/dev/github/EvoFlow/../检索效果AB的池规模口径.md",
+    "absolute_or_dotdot": "D:/dev/github/Pivot/../检索效果AB的池规模口径.md",
     "outside_whitelist": "outputs/_perf_probe_w.md",
     "inbox_not_writable": "memory/_inbox/probe_lat_r3.md",
 }

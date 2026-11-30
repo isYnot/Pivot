@@ -1,4 +1,4 @@
-"""WeCom (Enterprise WeChat) channel for EvoFlow.
+"""WeCom (Enterprise WeChat) channel for Pivot.
 
 Connects to WeCom via the **AI Bot WebSocket gateway** (出站长连接，无需公网 IP) —
 same protocol family as hermes-agent's ``plugins/platforms/wecom/adapter.py``:
@@ -164,7 +164,7 @@ class WecomChannel(Channel):
     """WeCom (Enterprise WeChat) channel via AI Bot WebSocket gateway.
 
     Uses an outbound persistent WebSocket — no public IP or webhook needed,
-    matching the EvoFlow Feishu/Weixin "all outbound connections" philosophy.
+    matching the Pivot Feishu/Weixin "all outbound connections" philosophy.
 
     Supports **per-employee bot binding** via ``account_id``:
     - ``account_id == ""`` (default) → "primary bot" (no employee bound). Messages

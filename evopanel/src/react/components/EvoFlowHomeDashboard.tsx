@@ -1082,8 +1082,8 @@ export function EvoFlowHomeDashboard({ onPrompt, workspaceLabel = '', workspaceP
               <h1 className="evo-home-title">{greeting}</h1>
               <p className="evo-home-subtitle">
                 {data.yesterdayDone > 0
-                  ? `昨天完成了 ${data.yesterdayDone} 个任务。描述今天想做的事，EvoFlow 将为你规划并高效推进。`
-                  : '描述你的任务，EvoFlow 将为你规划并高效推进工作。'}
+                  ? `昨天完成了 ${data.yesterdayDone} 个任务。描述今天想做的事，Pivot 将为你规划并高效推进。`
+                  : '描述你的任务，Pivot 将为你规划并高效推进工作。'}
               </p>
             </div>
           )}
@@ -1531,7 +1531,7 @@ export function EvoFlowHomeDashboard({ onPrompt, workspaceLabel = '', workspaceP
                   className="evo-home-btn evo-home-btn--ghost"
                   onClick={() => onPrompt?.(EVOFLOW_INTRO_SELF_PROMPT)}
                 >
-                  了解 EvoFlow
+                  了解 Pivot
                 </button>
               </div>
               <button
@@ -1546,7 +1546,7 @@ export function EvoFlowHomeDashboard({ onPrompt, workspaceLabel = '', workspaceP
               </button>
             </div>
             <p className="evo-home-composer__ai-tip">
-              各个功能还不熟悉也没关系：找「小秘书小V」或「EvoFlow」直接说就行，例如「帮我记一条待办」「雇佣一个智能体员工」。做完后到对应页面查看结果即可。
+              各个功能还不熟悉也没关系：找「小秘书小V」或「Pivot」直接说就行，例如「帮我记一条待办」「雇佣一个智能体员工」。做完后到对应页面查看结果即可。
             </p>
           </section>
         ) : null}
@@ -2086,7 +2086,7 @@ export function EvoFlowHomeDashboard({ onPrompt, workspaceLabel = '', workspaceP
           <aside className="evo-home-settings__tip" aria-label="对话操作说明">
             <p className="evo-home-settings__tip-title">各个功能还不熟悉？直接跟「小秘书小V」说</p>
             <p className="evo-home-settings__tip-desc">
-              想记待办、派任务、建工作流、雇智能体员工、建知识库等，都可以找「小秘书小V」或「EvoFlow」，用平常说话的方式告诉它。
+              想记待办、派任务、建工作流、雇智能体员工、建知识库等，都可以找「小秘书小V」或「Pivot」，用平常说话的方式告诉它。
               不用先搞清楚每个功能在哪、怎么点；它会帮你在对应模块里完成，你再到页面里查看进度和结果即可。
             </p>
           </aside>

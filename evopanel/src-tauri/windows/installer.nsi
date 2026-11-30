@@ -230,7 +230,7 @@ Function PageReinstall
   nsis_tauri_utils::SemverCompare "${VERSION}" $R0
   Pop $R0
 
-  ; EvoFlow: NSIS→NSIS version upgrades overwrite in place (same as same-version
+  ; Pivot: NSIS→NSIS version upgrades overwrite in place (same as same-version
   ; reinstall). Upstream Tauri defaults the first radio to "uninstall before
   ; installing", which forces a full uninstall cycle for every bump — skip that
   ; page. PREINSTALL prompts if running, then stops processes and probes locks.
@@ -391,7 +391,7 @@ Function PageLeaveReinstall
       Abort
     ${EndIf}
 
-    ; --- EvoFlow: post-uninstall safety net -----------------------------------
+    ; --- Pivot: post-uninstall safety net -----------------------------------
     ; Light kill before copy in case the old uninstaller left the app running.
     !insertmacro EvpKillRunningAppProcesses
     !insertmacro EvpBriefSettle
@@ -660,7 +660,7 @@ Section Install
     !insertmacro NSIS_HOOK_PREINSTALL
   !endif
 
-  ; EvoFlow: PREINSTALL prompts if running (unless Silent/Passive), then kills.
+  ; Pivot: PREINSTALL prompts if running (unless Silent/Passive), then kills.
 
   ; Copy main executable
   File "${MAINBINARYSRCPATH}"
@@ -797,7 +797,7 @@ Section Uninstall
     !insertmacro NSIS_HOOK_PREUNINSTALL
   !endif
 
-  ; EvoFlow: PREUNINSTALL prompts if running (unless Silent/Passive), then kills.
+  ; Pivot: PREUNINSTALL prompts if running (unless Silent/Passive), then kills.
 
   ; Delete the app directory and its content from disk
   ; Copy main executable

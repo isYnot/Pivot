@@ -28,7 +28,7 @@ def _synthetic_soul() -> str:
     return """
 ## Identity
 - Role: AI coding assistant
-- Default display: EvoFlow
+- Default display: Pivot
 
 ## Communication Style
 - Be concise and helpful
@@ -58,7 +58,7 @@ def main(argv: list[str]) -> int:
 
     try:
         prompt = apply_prompt_template(
-            agent_name="EvoFlow",
+            agent_name="Pivot",
             subagent_enabled=False,
             # Inject the synthetic soul via custom_system_prompt to exercise
             # the soul codepath without touching the database.

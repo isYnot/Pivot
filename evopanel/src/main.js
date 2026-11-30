@@ -1,5 +1,5 @@
 /**
- * EvoFlow 桌面端入口
+ * Pivot 桌面端入口
  */
 // COMPAT(macOS12-JSC): must evaluate before any chunk that may call new RegExp(lookbehind).
 import './boot/0-polyfills.js'
@@ -62,7 +62,7 @@ if (import.meta.env.DEV) startUserTimingGuard()
 // renderer 内存瞭望：60s 采样 JS 堆 + DOM 节点数 + 各诊断计数器（V4 投影窗口
 // 行数/字节、sessionStore、terminal 等，见 uiMemoryDiagnosticsRegistry 各 register）。
 // 门控只在 heap 变化>5% / 计数器变化 / 5min 心跳时写一行，不会刷屏。
-// EvoFlow 壳没有 zcode 日志桥（zcode-ui App.tsx 的采样器在这里不挂），write 直接走
+// Pivot 壳没有 zcode 日志桥（zcode-ui App.tsx 的采样器在这里不挂），write 直接走
 // console → installConsoleFileLog 落 frontend-*.log；正式包需 efFileLog=1 开关才落盘。
 // 2026-11-15 renderer 1.7GB 悬案：下次内存暴涨时用这条曲线 + projection.windowBytes 定罪。
 import('./zcode-ui/lib/memoryDiagnostics.js')
@@ -798,7 +798,7 @@ async function boot() {
     <button class="mobile-hamburger" id="btn-mobile-menu">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
-    <span class="mobile-topbar-title">EvoFlow</span>
+    <span class="mobile-topbar-title">Pivot</span>
   `
     topbar.querySelector('.mobile-hamburger').addEventListener('click', openMobileShellAside)
     mainCol.prepend(topbar)
@@ -854,7 +854,7 @@ async function boot() {
         try {
           const { showCelebrateDialog } = await import('./components/celebrate-dialog.js')
           showCelebrateDialog({
-            title: '欢迎使用 EvoFlow',
+            title: '欢迎使用 Pivot',
             descHtml:
               '<p>检测到尚未配置 AI 模型。先 <b>添加至少一个模型</b>，即可开始对话与任务。</p>',
             heroCaption: '让我们开始吧',
@@ -867,7 +867,7 @@ async function boot() {
         } catch {
           /* dialog 加载失败则退回 toast */
           const { toast } = await import('./components/toast.js')
-          toast('👋 欢迎使用 EvoFlow! 请先配置至少一个 AI 模型', 'info', 5000)
+          toast('👋 欢迎使用 Pivot! 请先配置至少一个 AI 模型', 'info', 5000)
         }
       }
     } catch {
@@ -1056,7 +1056,7 @@ function renderUpdateBanner(banner, offer) {
     <div class="update-banner-content">
       <div class="update-banner-text">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span class="update-banner-ver">${ready ? '更新已就绪' : `EvoFlow v${escapeHtml(offer.ver)} 可用`}</span>
+        <span class="update-banner-ver">${ready ? '更新已就绪' : `Pivot v${escapeHtml(offer.ver)} 可用`}</span>
         ${!ready && offer.changelog ? `<span class="update-banner-changelog">· ${escapeHtml(offer.changelog)}</span>` : ''}
         ${ready && !isFrontend ? '<span class="update-banner-changelog">· 重启后完成更新</span>' : ''}
         <div class="update-progress-wrap update-progress-hidden" id="update-banner-progress">
@@ -1069,7 +1069,6 @@ function renderUpdateBanner(banner, offer) {
       ${offer.oneClick
     ? `<button type="button" class="btn btn-sm" id="${primaryId}">${primaryLabel}</button>`
     : `<a class="btn btn-sm" href="${escapeHtml(offer.manualUrl)}" target="_blank" rel="noopener">下载安装包</a>`}
-      <a class="btn btn-sm btn-secondary" href="https://github.com/EvovexAI/EvoFlow/releases" target="_blank" rel="noopener">更新说明</a>
       ${lockDismiss ? '' : '<button type="button" class="btn btn-sm" id="btn-update-skip-version" title="本版本不再提示">本版本不再提示</button>'}
       ${lockDismiss ? '' : '<button type="button" class="update-banner-close" id="btn-update-dismiss" title="本次关闭">✕</button>'}
     </div>
@@ -1392,7 +1391,7 @@ async function checkWebuiRemoteAuth() {
         <div style="font-size:18px;font-weight:600;margin-bottom:8px;color:#18181b">页面加载失败</div>
         <div style="font-size:13px;color:#71717a;max-width:400px;line-height:1.6;margin-bottom:16px">${String(bootErr?.message || bootErr).replace(/</g,'&lt;')}</div>
         <button onclick="location.reload()" style="padding:8px 20px;border-radius:8px;border:none;background:#6366f1;color:#fff;font-size:13px;cursor:pointer">刷新重试</button>
-        <div style="margin-top:24px;font-size:11px;color:#a1a1aa">如果问题持续出现，请尝试重新安装 EvoFlow<br>或在 <a href="https://github.com/EvovexAI/EvoFlow/issues" target="_blank" style="color:#6366f1">GitHub Issues</a> 反馈</div>
+        <div style="margin-top:24px;font-size:11px;color:#a1a1aa">如果问题持续出现，请尝试重新安装 Pivot</div>
       </div>`
   }
   startUpdateChecker()
@@ -1403,7 +1402,7 @@ async function checkWebuiRemoteAuth() {
     const { initAIFab, registerPageContext, openAIDrawerWithError } = await import('./components/ai-drawer.js')
     initAIFab()
 
-    
+
     // 挂到全局，供安装/升级失败时调用
     window.__openAIDrawerWithError = openAIDrawerWithError
   }, 500)

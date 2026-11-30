@@ -20,7 +20,7 @@ export function codexAuthCardHtml(status) {
   const err = !loggedIn ? status?.error || '' : ''
 
   const statusLine = loggedIn
-    ? `<div class="form-hint" style="margin:0">已登录${hint ? ` · ${escHtml(hint)}` : ''}${source ? ` · 来源 ${escHtml(source)}` : ''}。已授权 EvoFlow 使用 ChatGPT 订阅额度。</div>`
+    ? `<div class="form-hint" style="margin:0">已登录${hint ? ` · ${escHtml(hint)}` : ''}${source ? ` · 来源 ${escHtml(source)}` : ''}。已授权 Pivot 使用 ChatGPT 订阅额度。</div>`
     : `<div class="form-hint" style="margin:0">${err ? escHtml(err) : '请使用 ChatGPT 账号登录并授权订阅额度。'}</div>`
 
   const pendingSlot = `<div data-codex-pending hidden style="margin-top:10px;padding:10px;border:1px dashed var(--border);border-radius:var(--radius-md)">

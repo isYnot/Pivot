@@ -1,14 +1,14 @@
 /**
  * 右栏生命周期排查日志（打开工作流 → 对话结束被关）。
  *
- * - 控制台过滤：`EvoFlow:right-stage`
+ * - 控制台过滤：`Pivot:right-stage`
  * - 落盘文件：`{evoflow}/logs/right-stage-YYYY-MM-DD.log`（Tauri `append_right_stage_log`）
  *   读尾：`search_log` / `read_log_tail` 的 logName=`right-stage`
  *
  * 控制台：`localStorage.setItem('ef.debug.rightStage','0')` 关闭（默认开控制台）。
  * 落盘：默认关；开启 `localStorage.setItem('ef.debug.rightStage.file','1')`
  */
-const TAG = '[EvoFlow:right-stage]'
+const TAG = '[Pivot:right-stage]'
 
 let seq = 0
 let fileQueue: Promise<void> = Promise.resolve()

@@ -200,7 +200,7 @@ Apache License
 
    --------------------------------------------------------------------------
 
-   Attribution notes for EvoFlow redistribution
+   Attribution notes for Pivot redistribution
    --------------------------------------------------------------------------
 
    Upstream project: ZCode — Z.ai's coding agent harness.
@@ -210,13 +210,13 @@ Apache License
    License         : Apache License, Version 2.0
 
    This copy of the Apache-2.0 license text is redistributed under
-   §4(a) of the License itself so that downstream recipients of EvoFlow
+   §4(a) of the License itself so that downstream recipients of Pivot
    receive the same terms that apply to the vendored ZCode-derived
    portions. The Apache-2.0 terms apply only to those portions; see
    the top-level NOTICE file in this repository for the list of vendored
-   paths and how those portions relate to EvoFlow's primary license.
+   paths and how those portions relate to Pivot's primary license.
 
-   EvoFlow is an independent product released under the PolyForm
+   Pivot is an independent product released under the PolyForm
    Noncommercial License 1.0.0; the Apache-2.0 license applies solely to
    the ZCode-derived portions identified in NOTICE and does not change
    the primary license of the rest of this repository.

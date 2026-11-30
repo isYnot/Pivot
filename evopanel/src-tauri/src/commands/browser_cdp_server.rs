@@ -12,7 +12,7 @@
 //! where ``AppHandle::state`` and WebView2 COM live.
 //!
 //! Python discovers the port via the well-known ``browser-cdp-http-port`` file
-//! in the EvoFlow home dir.
+//! in the Pivot home dir.
 
 #![cfg(target_os = "windows")]
 

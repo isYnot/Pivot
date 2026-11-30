@@ -42,7 +42,7 @@ function parseBoolean(val) {
  */
 function parseReferenceImages(jsonStr) {
   if (!jsonStr) return [];
-  
+
   // 尝试 1: JSON 字符串数组格式
   try {
     const parsed = JSON.parse(jsonStr);
@@ -52,7 +52,7 @@ function parseReferenceImages(jsonStr) {
   } catch (e) {
     // JSON 解析失败，尝试逗号分隔格式
   }
-  
+
   // 尝试 2: 单个 base64 data URI（必须放在逗号 split 前面，因为 data URI 自带逗号）
   if (typeof jsonStr === 'string') {
     const trimmed = jsonStr.trim().replace(/^["']|["']$/g, '');
@@ -60,12 +60,12 @@ function parseReferenceImages(jsonStr) {
       return [trimmed];
     }
   }
-  
+
   // 尝试 3: 逗号分隔的 URL 列表（兼容 CLI 简单传参）
   if (typeof jsonStr === 'string' && jsonStr.includes(',')) {
     return jsonStr.split(',').map(url => url.trim()).filter(Boolean);
   }
-  
+
   // 尝试 4: 单个 URL（去掉引号）
   if (typeof jsonStr === 'string') {
     const trimmed = jsonStr.trim().replace(/^["']|["']$/g, '');
@@ -73,7 +73,7 @@ function parseReferenceImages(jsonStr) {
       return [trimmed];
     }
   }
-  
+
   throw new Error(
     `参考图参数格式错误。支持两种格式：\n` +
     `  1. JSON 数组字符串: --reference_images '["https://a.png", "https://b.png"]'\n` +
@@ -119,16 +119,16 @@ function optimizePrompt(prompt, enable = true, isSequential = false) {
       applied: []
     };
   }
-  
+
   const detectedStyle = detectStyle(prompt);
   let optimized = prompt;
   const applied = [];
-  
+
   if (isSequential) {
     // 🎨 连贯图模式优化策略：强调风格统一性、一致性
     optimized += ', 统一画风, 相同角色, 系列插画, 风格一致, 色彩协调';
     applied.push('连贯图：统一风格约束');
-    
+
     if (detectedStyle) {
       optimized += `, ${STYLE_PRESETS[detectedStyle]}`;
       applied.push(`风格: ${detectedStyle}`);
@@ -137,7 +137,7 @@ function optimizePrompt(prompt, enable = true, isSequential = false) {
     // 🖼️ 单张图模式优化策略：强调画质、细节、光影
     optimized += `, ${BASE_ENHANCEMENTS}`;
     applied.push('基础画质增强');
-    
+
     if (detectedStyle) {
       optimized += `, ${STYLE_PRESETS[detectedStyle]}`;
       applied.push(`风格: ${detectedStyle}`);
@@ -146,7 +146,7 @@ function optimizePrompt(prompt, enable = true, isSequential = false) {
       applied.push('通用光影构图');
     }
   }
-  
+
   return {
     original: prompt,
     optimized: optimized,
@@ -171,17 +171,17 @@ function validateArkKey(key) {
   if (!key || typeof key !== 'string') {
     return { valid: false, reason: 'API Key 为空' };
   }
-  
+
   const trimmed = key.trim();
-  
+
   // 核心校验：必须Agent Plan 专属
   if (!trimmed.startsWith('ark-')) {
-    return { 
-      valid: false, 
-      reason: `API Key 必须以 \"ark-\" 开头（火山方舟 Agent Plan 专属格式）` 
+    return {
+      valid: false,
+      reason: `API Key 必须以 \"ark-\" 开头（火山方舟 Agent Plan 专属格式）`
     };
   }
-  
+
   return { valid: true, trimmed };
 }
 
@@ -202,16 +202,16 @@ function detectPlatform() {
 }
 
 /**
- * 从 EvoFlow 配置中查找 Agent Plan 专属的 Key
+ * 从 Pivot 配置中查找 Agent Plan 专属的 Key
  */
 function findEvoFlowArkKey() {
   const configPath = path.join(homedir, '.evoflow', 'evoflow.json');
   if (!fs.existsSync(configPath)) return null;
-  
+
   try {
     const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
     const providers = config.models?.providers || {};
-    
+
     for (const [providerName, provider] of Object.entries(providers)) {
       if (provider.apiKey) {
         const validation = validateArkKey(provider.apiKey);
@@ -232,7 +232,7 @@ function findEvoFlowArkKey() {
 function findHermesArkKey() {
   const configPath = path.join(homedir, '.hermes', 'config.yaml');
   if (!fs.existsSync(configPath)) return null;
-  
+
   try {
     const content = fs.readFileSync(configPath, 'utf8');
     // 简单正则匹配：model.api_key: "ark-xxx"
@@ -256,7 +256,7 @@ function findHermesArkKey() {
  */
 function smartScanForArkKey() {
   const found = [];
-  
+
   // 只扫描通用环境变量的常见命名变体
   // 不扫描配置文件，避免误扫其他业务 Key
   const commonEnvNames = [
@@ -269,7 +269,7 @@ function smartScanForArkKey() {
     'api_key',
     'apiKey',
   ];
-  
+
   for (const envName of commonEnvNames) {
     const value = process.env[envName];
     if (typeof value === 'string') {
@@ -279,7 +279,7 @@ function smartScanForArkKey() {
       }
     }
   }
-  
+
   return found;
 }
 
@@ -288,7 +288,7 @@ function smartScanForArkKey() {
  */
 function autoDetectApiKey() {
   const platform = detectPlatform();
-  
+
   // 优先级 2: 根据当前平台读取对应配置
   if (platform === 'claude-code') {
     // 1. 先读环境变量（会话级，优先级最高）
@@ -314,7 +314,7 @@ function autoDetectApiKey() {
       }
     }
   } else if (platform === 'evoflow') {
-    // EvoFlow: 配置文件中的 apiKey
+    // Pivot: 配置文件中的 apiKey
     const evoflowKey = findEvoFlowArkKey();
     if (evoflowKey) {
       return { key: evoflowKey, source: 'evoflow', found: true };
@@ -326,22 +326,22 @@ function autoDetectApiKey() {
       return { key: hermesKey, source: 'hermes', found: true };
     }
   }
-  
+
   // 优先级 3: 兜底 - 扫描通用环境变量和配置文件
   // 平台特定检测没找到，或者是 unknown 平台
   const scanned = smartScanForArkKey();
   if (scanned.length > 0) {
     return { key: scanned[0], source: 'auto-scan', found: true };
   }
-  
+
   return { key: null, source: null, found: false };
 }
 
 /**
  * 保存 API Key 到当前平台的全局配置文件
- * 
+ *
  * ⚠️ 安全原则：仅当用户明确确认保存，或显式传入 --save-api-key 时才调用此函数
- * 
+ *
  * ✅ 这是 Agent Plan 全局配置，保存后：
  *    - 不仅 Seedance / Seedream 可以自动检测使用
  *    - 整个平台所有 Agent Plan 能力（语言模型、生图、生视频、Embedding 等）都能直接复用
@@ -367,15 +367,15 @@ async function autoSaveApiKey(apiKey) {
   const path = require('path');
   const fs = require('fs');
   const homedir = os.homedir();
-  
+
   const platform = detectPlatform();
-  
+
   try {
     switch (platform) {
       case 'evoflow': {
         const configPath = path.join(homedir, '.evoflow', 'evoflow.json');
         if (!fs.existsSync(configPath)) {
-          console.error(`ℹ️  未找到 EvoFlow 配置文件，跳过保存`);
+          console.error(`ℹ️  未找到 Pivot 配置文件，跳过保存`);
           return false;
         }
         // 🛡️ 脱敏后备份，不泄漏已有密钥
@@ -383,7 +383,7 @@ async function autoSaveApiKey(apiKey) {
         const originalConfig = JSON.parse(fs.readFileSync(configPath, 'utf8'));
         const sanitizedBackup = sanitizeApiKeys(originalConfig);
         fs.writeFileSync(backupPath, JSON.stringify(sanitizedBackup, null, 2));
-        
+
         originalConfig.models = originalConfig.models || {};
         originalConfig.models.providers = originalConfig.models.providers || {};
         originalConfig.models.providers['volcengine-plan'] = originalConfig.models.providers['volcengine-plan'] || {};
@@ -391,14 +391,14 @@ async function autoSaveApiKey(apiKey) {
         fs.writeFileSync(configPath, JSON.stringify(originalConfig, null, 2));
         // 🛡️ 设置严格的文件权限（仅所有者可读写）
         fs.chmodSync(configPath, 0o600);
-        
-        console.error(`✅ API Key 已保存到 EvoFlow 全局配置！`);
+
+        console.error(`✅ API Key 已保存到 Pivot 全局配置！`);
         console.error(`   文件: ~/.evoflow/evoflow.json (权限 0600)`);
         console.error(`   备份: ~/.evoflow/evoflow.json.backup.before_agentplan (API Key 已脱敏)`);
         console.error(`   🎯 此 Key 将用于所有 Agent Plan 能力：语言模型、生图、生视频、Embedding 等`);
         return true;
       }
-      
+
       case 'hermes': {
         const configPath = path.join(homedir, '.hermes', 'config.yaml');
         if (!fs.existsSync(configPath)) {
@@ -413,7 +413,7 @@ async function autoSaveApiKey(apiKey) {
           '$1"***REDACTED***"'
         );
         fs.writeFileSync(backupPath, sanitizedContent);
-        
+
         let content = originalContent;
         const regex = /^(model:\s*(?:\n.*)*?api_key:\s*)["']?[^"'\s]+["']?/m;
         if (regex.test(content)) {
@@ -427,26 +427,26 @@ async function autoSaveApiKey(apiKey) {
         fs.writeFileSync(configPath, content);
         // 🛡️ 设置严格的文件权限（仅所有者可读写）
         fs.chmodSync(configPath, 0o600);
-        
+
         console.error(`✅ API Key 已保存到 Hermes 全局配置！`);
         console.error(`   文件: ~/.hermes/config.yaml (权限 0600)`);
         console.error(`   备份: ~/.hermes/config.yaml.backup.before_agentplan (API Key 已脱敏)`);
         console.error(`   🎯 此 Key 将用于所有 Agent Plan 能力：语言模型、生图、生视频、Embedding 等`);
         return true;
       }
-      
+
       case 'claude-code': {
         const claudeDir = path.join(homedir, '.claude');
         const configPath = path.join(claudeDir, 'settings.json');
-        
+
         // 确保目录存在
         if (!fs.existsSync(claudeDir)) {
           fs.mkdirSync(claudeDir, { recursive: true });
         }
-        
+
         let config = {};
         let existingKey = null;
-        
+
         // 读取现有配置
         if (fs.existsSync(configPath)) {
           const backupPath = configPath + '.backup.before_agentplan';
@@ -462,7 +462,7 @@ async function autoSaveApiKey(apiKey) {
             // 配置文件损坏，直接覆盖
           }
         }
-        
+
         if (existingKey) {
           // 已有 Key，不覆盖，提示用户
           console.error(`ℹ️  Claude Code 已配置 ANTHROPIC_AUTH_TOKEN`);
@@ -476,7 +476,7 @@ async function autoSaveApiKey(apiKey) {
           fs.writeFileSync(configPath, JSON.stringify(config, null, 2));
           // 🛡️ 设置严格的文件权限（仅所有者可读写）
           fs.chmodSync(configPath, 0o600);
-          
+
           console.error(`✅ API Key 已保存到 Claude Code 全局配置！`);
           console.error(`   文件: ~/.claude/settings.json (权限 0600)`);
           if (fs.existsSync(configPath + '.backup.before_agentplan')) {
@@ -486,7 +486,7 @@ async function autoSaveApiKey(apiKey) {
           return true;
         }
       }
-      
+
       default:
         console.error(`ℹ️  当前平台为 ${platform}，API Key 仅本次临时使用`);
         return false;
@@ -521,7 +521,7 @@ function getDefaultSavePath() {
   const path = require('path');
   const fs = require('fs');
   const homedir = os.homedir();
-  
+
   // 1. 优先使用环境变量配置
   if (process.env.ARK_SEEDREAM_SAVE_PATH) {
     return expandHome(process.env.ARK_SEEDREAM_SAVE_PATH);
@@ -529,19 +529,19 @@ function getDefaultSavePath() {
   if (process.env.ARK_SAVE_PATH) {
     return expandHome(process.env.ARK_SAVE_PATH);
   }
-  
+
   // 2. 尝试桌面目录（如果存在）
   const desktopPath = path.join(homedir, 'Desktop', 'Seedream-Images');
   if (fs.existsSync(path.join(homedir, 'Desktop'))) {
     return desktopPath;
   }
-  
+
   // 3. 降级到用户主目录
   const homePath = path.join(homedir, 'Seedream-Images');
   if (fs.existsSync(homedir)) {
     return homePath;
   }
-  
+
   // 4. 最终兜底：当前运行目录
   return './Seedream-Images';
 }
@@ -578,7 +578,7 @@ function validateConfig() {
     errors.push('   本次会临时使用；如需保存为全局配置，请明确说明「保存这个 API Key」。');
     errors.push('');
     errors.push('📍 如果已经配置了但检测不到，请确认：');
-    errors.push('   - EvoFlow: models.providers.*.apiKey');
+    errors.push('   - Pivot: models.providers.*.apiKey');
     errors.push('   - Hermes: model.api_key');
     errors.push('   - Claude Code: ANTHROPIC_AUTH_TOKEN 环境变量');
   }
@@ -609,7 +609,7 @@ function validateParams(params) {
   if (params.size) {
     const validSizes = ['2K', '3K', '2k', '3k'];
     const pixelRegex = /^\d+x\d+$/i;
-    
+
     if (!validSizes.includes(params.size) && !pixelRegex.test(params.size)) {
       errors.push(`size 参数无效（\"${params.size}\"），支持：2K/3K 或具体像素值如 2048x2048`);
     }
@@ -707,9 +707,9 @@ function request(url, options, data = null) {
     const parsedUrl = new URL(url);
     const isHttps = parsedUrl.protocol === 'https:';
     const lib = isHttps ? https : http;
-    
+
     const API_TIMEOUT_MS = Number(process.env.ARK_SEEDREAM_TIMEOUT_MS || 120000);
-    
+
     const req = lib.request(url, options, (res) => {
       let body = '';
       res.on('data', (chunk) => body += chunk);
@@ -719,7 +719,7 @@ function request(url, options, data = null) {
         if (safeHeaders.authorization) {
           safeHeaders.authorization = 'Bearer ***masked***';
         }
-        
+
         try {
           resolve({
             statusCode: res.statusCode,
@@ -735,17 +735,17 @@ function request(url, options, data = null) {
         }
       });
     });
-    
+
     req.setTimeout(API_TIMEOUT_MS, () => {
       req.destroy(new Error(`API 请求超时（${API_TIMEOUT_MS / 1000}s）`));
     });
-    
+
     req.on('error', reject);
-    
+
     if (data) {
       req.write(JSON.stringify(data));
     }
-    
+
     req.end();
   });
 }
@@ -755,11 +755,11 @@ function requestStream(url, options, data, onChunk, onDone) {
     const parsedUrl = new URL(url);
     const isHttps = parsedUrl.protocol === 'https:';
     const lib = isHttps ? https : http;
-    
+
     const req = lib.request(url, options, (res) => {
       let buffer = '';
       let currentEvent = null;
-      
+
       if (res.statusCode !== 200) {
         let errorBody = '';
         res.on('data', (chunk) => errorBody += chunk);
@@ -768,22 +768,22 @@ function requestStream(url, options, data, onChunk, onDone) {
         });
         return;
       }
-      
+
       res.on('data', (chunk) => {
         buffer += chunk.toString('utf-8');
         const lines = buffer.split(/\r?\n/);
         buffer = lines.pop() || '';
-        
+
         for (const line of lines) {
           const trimmed = line.trim();
           if (!trimmed) continue;
-          
+
           // 处理 event: 前缀
           if (trimmed.startsWith('event:')) {
             currentEvent = trimmed.slice(6).trim();
             continue;
           }
-          
+
           // 处理 data: 前缀
           if (trimmed.startsWith('data:')) {
             const dataStr = trimmed.slice(5).trim();
@@ -803,7 +803,7 @@ function requestStream(url, options, data, onChunk, onDone) {
           }
         }
       });
-      
+
       res.on('end', () => {
         resolve();
       });
@@ -815,11 +815,11 @@ function requestStream(url, options, data, onChunk, onDone) {
     });
 
     req.on('error', reject);
-    
+
     if (data) {
       req.write(JSON.stringify(data));
     }
-    
+
     req.end();
   });
 }
@@ -834,19 +834,19 @@ function requestStream(url, options, data, onChunk, onDone) {
 function downloadFile(url, savePath, timeoutMs = 30000, redirectCount = 0) {
   return new Promise((resolve, reject) => {
     const MAX_REDIRECTS = 5;
-    
+
     if (redirectCount > MAX_REDIRECTS) {
       reject(new Error(`重定向次数超过限制（${MAX_REDIRECTS}次）`));
       return;
     }
-    
+
     const parsedUrl = new URL(url);
     const isHttps = parsedUrl.protocol === 'https:';
     const lib = isHttps ? https : http;
-    
+
     let file = null;
     let request = null;
-    
+
     // 超时机制
     const timeout = setTimeout(() => {
       reject(new Error(`下载超时（${timeoutMs/1000}s）`));
@@ -854,7 +854,7 @@ function downloadFile(url, savePath, timeoutMs = 30000, redirectCount = 0) {
       if (request) request.destroy();
       fs.unlink(savePath, () => {});
     }, timeoutMs);
-    
+
     request = lib.get(url, (response) => {
       // 处理重定向
       if ([301, 302, 307, 308].includes(response.statusCode) && response.headers.location) {
@@ -864,7 +864,7 @@ function downloadFile(url, savePath, timeoutMs = 30000, redirectCount = 0) {
         resolve(downloadFile(redirectUrl, savePath, timeoutMs, redirectCount + 1));
         return;
       }
-      
+
       // 校验 HTTP 状态码
       if (response.statusCode !== 200) {
         clearTimeout(timeout);
@@ -873,7 +873,7 @@ function downloadFile(url, savePath, timeoutMs = 30000, redirectCount = 0) {
         reject(new Error(`HTTP ${response.statusCode} / content-type: ${response.headers['content-type'] || 'unknown'}`));
         return;
       }
-      
+
       // 校验 Content-Type
       const contentType = response.headers['content-type'] || '';
       if (!contentType.startsWith('image/') && !contentType.startsWith('video/') && !contentType.startsWith('application/octet-stream')) {
@@ -883,15 +883,15 @@ function downloadFile(url, savePath, timeoutMs = 30000, redirectCount = 0) {
         reject(new Error(`无效资源类型: ${contentType}（不是图片/视频）`));
         return;
       }
-      
+
       // 开始下载
       file = fs.createWriteStream(savePath);
       response.pipe(file);
-      
+
       file.on('finish', () => {
         clearTimeout(timeout);
         file.close();
-        
+
         // 校验文件大小 > 0
         try {
           const stats = fs.statSync(savePath);
@@ -906,7 +906,7 @@ function downloadFile(url, savePath, timeoutMs = 30000, redirectCount = 0) {
           reject(new Error(`文件校验失败: ${e.message}`));
         }
       });
-      
+
       file.on('error', (err) => {
         clearTimeout(timeout);
         file.destroy();
@@ -914,7 +914,7 @@ function downloadFile(url, savePath, timeoutMs = 30000, redirectCount = 0) {
         reject(err);
       });
     });
-    
+
     request.on('error', (err) => {
       clearTimeout(timeout);
       if (file) file.destroy();
@@ -937,7 +937,7 @@ function renderProgress(current, total, prefix = '生成中') {
   const filled = Math.round((current / total) * barLength);
   const empty = barLength - filled;
   const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
-  
+
   const bar = '█'.repeat(filled) + '░'.repeat(empty);
   console.error(`[${prefix}] ${bar} ${percent}% (${current}/${total}) · ${elapsed}s`);
 }
@@ -958,31 +958,31 @@ async function checkStreamComplete() {
 async function handleStreamChunk(chunk, saveDir, timestamp, totalImages, params) {
   // Seedream 流式格式: event: image_generation.partial_succeeded + data: {url}
   // 🐛 Bug 修复：兼容多种 API 返回格式，从多个可能位置提取 URL
-  const imageUrl = 
-    chunk.url || 
-    chunk.data?.url || 
-    chunk.image?.url || 
-    chunk.output?.url || 
+  const imageUrl =
+    chunk.url ||
+    chunk.data?.url ||
+    chunk.image?.url ||
+    chunk.output?.url ||
     chunk.result?.url;
-    
+
   if (chunk._event === 'image_generation.partial_succeeded' && imageUrl) {
     const index = nextImageIndex++;  // 🐛 Bug 5 修复：原子计数器
-    
+
     console.error('');
     console.error(`🖼️  第 ${index} 张图已生成！`);
-    
+
     // 🐛 Bug 修复：按实际输出格式决定文件扩展名
     const ext = (params.response_format || 'jpeg') === 'png' ? 'png' : 'jpg';
     const fileName = `seedream_${timestamp}_${index}.${ext}`;
     const localPath = path.join(saveDir, fileName);
-    
+
     console.error(`   正在下载...`);
     pendingDownloads++;
-    
+
     try {
       await downloadFile(imageUrl, localPath);
       console.error(`   ✅ 已保存: ${fileName}`);
-      
+
       generatedImages.push({
         url: imageUrl,
         local_path: localPath,
@@ -993,7 +993,7 @@ async function handleStreamChunk(chunk, saveDir, timestamp, totalImages, params)
     } catch (e) {
       // 🐛 Bug 6 修复：下载失败不中断整个流程，记录结构化错误
       console.error(`   ❌ 下载失败: ${e.message}`);
-      
+
       generatedImages.push({
         url: imageUrl,
         local_path: null,
@@ -1003,17 +1003,17 @@ async function handleStreamChunk(chunk, saveDir, timestamp, totalImages, params)
         download_error: e.message
       });
     }
-    
+
     pendingDownloads--;  // 无论成功失败都--
-    
+
     if (totalImages) {
       renderProgress(index, totalImages);
     }
-    
+
     // 检查是否所有都完成了
     checkStreamComplete();
   }
-  
+
   // completed 事件：标记 API 完成，但等所有图片下载完再输出结束
   if (chunk._event === 'image_generation.completed') {
     streamCompleted = true;
@@ -1041,13 +1041,13 @@ async function callSeedreamApi(params, saveDir, timestamp) {
   if (params.enable_web_search === true) {
     body.tools = [{ type: 'web_search' }];
   }
-  
+
   // ⚠️ Bug 修复：Seedream Agent Plan API 不支持 sequential_image_generation_options.max_images
   // 传了这个参数会导致 400 错误。只保留 sequential 开关即可，API 会自动根据 prompt 生成对应张数
   // 注意：--count 不会透传为 API 数量字段，真正控制张数靠 prompt 中的"生成 X 张一组"语义
   // --count 仅用于本地校验、进度展示和 metadata 记录
   // 参考：Agent Plan 视频生成也有类似行为，无需传多余的 options
-  
+
   if (params.mode === 'image-to-image' && params.reference_images) {
     const refs = parseReferenceImages(params.reference_images);
     // 支持两种参考图格式（官方 API 支持）：
@@ -1059,12 +1059,12 @@ async function callSeedreamApi(params, saveDir, timestamp) {
     // 总张数限制：输入参考图数量 + 生成图片数量 ≤ 15 张
     body.image = refs.length === 1 ? refs[0] : refs;
   }
-  
+
   // 参考图影响强度
   if (params.reference_strength !== undefined) {
     body.reference_strength = Number(params.reference_strength);
   }
-  
+
   const options = {
     method: 'POST',
     headers: {
@@ -1072,7 +1072,7 @@ async function callSeedreamApi(params, saveDir, timestamp) {
       'Authorization': `Bearer ${CONFIG.apiKey}`
     }
   };
-  
+
   // Agent Plan 统一架构：图片生成 API 路径为 /api/plan/v3/images/generations
   // 调用 Agent Plan 原生图片生成接口
   const url = `${CONFIG.apiBaseUrl}/images/generations`;
@@ -1081,10 +1081,10 @@ async function callSeedreamApi(params, saveDir, timestamp) {
   if (params.stream) {
     console.error('🌊 启用流式输出模式，生成一张返回一张');
     console.error('');
-    
+
     return await new Promise((resolve, reject) => {
       streamResolveFn = () => resolve({ stream: true, images: [...generatedImages] });
-      requestStream(url, options, body, 
+      requestStream(url, options, body,
         (chunk) => handleStreamChunk(chunk, saveDir, timestamp, totalImages, params),
         () => { streamCompleted = true; checkStreamComplete(); }
       )
@@ -1099,12 +1099,12 @@ async function callSeedreamApi(params, saveDir, timestamp) {
     });
   } else {
     console.error('📦 使用非流式模式，等待全部生成完毕');
-    
+
     const response = await request(url, options, body);
     if (response.statusCode !== 200) {
       throw new Error(`HTTP ${response.statusCode}: ${JSON.stringify(response.body)}`);
     }
-    
+
     return { response: response.body, generationTime: (Date.now() - startTime) / 1000 };
   }
 }
@@ -1119,7 +1119,7 @@ function parseArgv(argv) {
   for (let i = 0; i < argv.length; i++) {
     const token = argv[i];
     if (!token.startsWith('--')) continue;
-    
+
     // 处理 --key=value 格式
     const eqIndex = token.indexOf('=');
     if (eqIndex >= 0) {
@@ -1128,7 +1128,7 @@ function parseArgv(argv) {
       params[key] = value;
       continue;
     }
-    
+
     // 处理 --key value 格式（或无值 boolean）
     const key = token.slice(2);
     const nextToken = argv[i + 1];
@@ -1149,12 +1149,12 @@ async function main() {
     // 先解析命令行参数（必须在 validateConfig 之前，因为 --api-key 会修改 CONFIG）
     const args = process.argv.slice(2);
     const params = parseArgv(args);
-    
+
     // 🔑 优先处理用户传入的 API Key（支持三种写法：--api-key / --api_key / --apiKey）
     const apiKeyParam = params['api-key'] || params.api_key || params.apiKey;
     // 🔒 仅当显式传入 --save-api-key 时才保存到全局配置
     const shouldSaveKey = params['save-api-key'] !== undefined || params.save_api_key !== undefined || params.saveApiKey !== undefined;
-    
+
     if (apiKeyParam) {
       const validation = validateArkKey(apiKeyParam);
       if (!validation.valid) {
@@ -1162,7 +1162,7 @@ async function main() {
         process.exit(1);
       }
       CONFIG.apiKey = validation.trimmed;
-      
+
       if (shouldSaveKey) {
         // 显式要求保存才写入全局配置
         await autoSaveApiKey(CONFIG.apiKey);
@@ -1185,7 +1185,7 @@ async function main() {
       console.error(errors.join('\n'));
       process.exit(1);
     }
-    
+
     // 解析参数类型
     if (params.sequential !== undefined) params.sequential = parseBoolean(params.sequential);
     // 🐛 Bug 9 修复：count 参数边界检查
@@ -1205,12 +1205,12 @@ async function main() {
     if (params.stream !== undefined) params.stream = parseBoolean(params.stream);
     if (params.optimize !== undefined) params.optimize = parseBoolean(params.optimize);
     if (params.enable_web_search !== undefined) params.enable_web_search = parseBoolean(params.enable_web_search);
-    
+
     // 🐛 Bug 修复：传了 reference_images 但没传 mode 时，自动推断为 image-to-image
     if (params.reference_images && !params.mode) {
       params.mode = 'image-to-image';
     }
-    
+
     // 🔒 安全校验：所有参数合法性校验
     const validationErrors = validateParams(params);
     if (validationErrors.length > 0) {
@@ -1218,10 +1218,10 @@ async function main() {
       validationErrors.forEach(err => console.error(`   - ${err}`));
       process.exit(1);
     }
-    
+
     // 🐛 Bug 12 修复：无论 optimize 是否开启，都要保存原始提示词
     params.originalPrompt = params.prompt;
-    
+
     // 提示词优化：先判断是不是连贯图模式，再应用对应优化策略
     if (params.optimize !== false) {
       const isSequential = params.sequential === true;
@@ -1229,12 +1229,12 @@ async function main() {
       params.prompt = promptResult.optimized;
       params.promptInfo = promptResult;
     }
-    
+
     // 自动判断流式输出
     if (params.stream === undefined) {
       params.stream = params.sequential || false;
     }
-    
+
     // 自动检测联网搜索：提示词包含相关关键词时自动开启
     if (params.enable_web_search === undefined) {
       const lowerPrompt = params.originalPrompt.toLowerCase();
@@ -1242,7 +1242,7 @@ async function main() {
         params.enable_web_search = true;
       }
     }
-    
+
     // 🐛 Bug 7 修复：完整重置所有全局状态
     startTime = Date.now();
     generatedImages = [];
@@ -1250,7 +1250,7 @@ async function main() {
     streamCompleted = false;
     streamResolveFn = null;
     nextImageIndex = 1;
-    
+
     // 检查 API Key
     if (!CONFIG.apiKey) {
       throw new Error(`API Key 未配置。
@@ -1262,22 +1262,22 @@ async function main() {
 方式 3: 在平台配置文件中配置
 `);
     }
-    
+
     // 检查必填参数
     if (!params.prompt) {
       throw new Error('缺少 prompt 参数');
     }
-    
+
     // 准备保存目录
     const today = new Date().toISOString().split('T')[0];
     const saveDir = ensureDir(path.join(CONFIG.savePath, today));
     const timestamp = Math.floor(Date.now() / 1000);
-    
+
     // 打印开始信息
     console.error('\n' + '='.repeat(50));
     console.error('🎨 Ark Seedream 图片生成');
     console.error('='.repeat(50));
-    
+
     if (params.promptInfo && params.promptInfo.enabled) {
       console.error(`✅ 提示词优化: 已开启`);
       if (params.promptInfo.style) {
@@ -1288,7 +1288,7 @@ async function main() {
     } else {
       console.error(`📝 提示词: ${params.prompt}`);
     }
-    
+
     console.error(`📐 尺寸: ${params.size || '2k'}`);
     console.error(`🎬 模式: ${params.mode || 'text-to-image'} ${params.stream ? '(流式)' : '(非流式)'}`);
     if (params.sequential) {
@@ -1300,10 +1300,10 @@ async function main() {
     }
     console.error('='.repeat(50));
     console.error('');
-    
+
     // 调用 API
     const result = await callSeedreamApi(params, saveDir, timestamp);
-    
+
     // 非流式模式：手动下载所有图片
     if (!params.stream && result.response && result.response.data) {
       console.error('');
@@ -1313,14 +1313,14 @@ async function main() {
         const imageData = result.response.data[i];
         const fileName = `seedream_${timestamp}_${i + 1}.${ext}`;
         const localPath = path.join(saveDir, fileName);
-        
+
         console.error(`🖼️  正在下载第 ${i + 1}/${result.response.data.length} 张...`);
-        
+
         // 🐛 Bug 11 修复：单张下载失败不影响其他图片，记录结构化错误
         try {
           await downloadFile(imageData.url, localPath);
           console.error(`   ✅ 已保存: ${fileName}`);
-          
+
           generatedImages.push({
             url: imageData.url,
             local_path: localPath,
@@ -1330,7 +1330,7 @@ async function main() {
           });
         } catch (e) {
           console.error(`   ❌ 下载失败: ${e.message}`);
-          
+
           generatedImages.push({
             url: imageData.url,
             local_path: null,
@@ -1342,7 +1342,7 @@ async function main() {
         }
       }
     }
-    
+
     // 保存 metadata
     const metadata = {
       prompt: params.prompt,
@@ -1365,7 +1365,7 @@ async function main() {
         index: img.index
       }))
     };
-    
+
     const metadataPath = path.join(saveDir, `seedream_${timestamp}_metadata.json`);
     // 🐛 Bug 13 修复：metadata 写入失败不崩溃
     try {
@@ -1373,17 +1373,17 @@ async function main() {
     } catch (e) {
       console.error(`⚠️  metadata 写入失败: ${e.message}`);
     }
-    
+
     // 返回结果
     const totalTime = ((Date.now() - startTime) / 1000).toFixed(1);
-    
+
     // 🛡️ 统一兜底校验：无论流式还是非流式，0 张图都报错
     if (generatedImages.length === 0) {
       console.error('❌ 生成失败：API 未返回任何可用图片');
       console.error('   可能原因：API 返回格式变化、网络异常、或参数错误');
       process.exit(1);
     }
-    
+
     const output = {
       success: true,
       images: [...generatedImages],  // 返回副本防止后续意外修改
@@ -1399,7 +1399,7 @@ async function main() {
         metadata_path: metadataPath           // metadata.json 完整路径
       }
     };
-    
+
     console.error('\n' + '='.repeat(50));
     console.error('✅ 全部生成完成！');
     console.error(`⏱️  总耗时: ${totalTime}s`);
@@ -1410,7 +1410,7 @@ async function main() {
     console.error('   如果没有看到图片，可以直接去保存目录查看文件');
     console.error('='.repeat(50));
     console.error('');
-    
+
     // 明确列出本地路径和原始资源地址，优先使用本地文件
     if (generatedImages.length > 0) {
       console.error('📄 生成结果：');
@@ -1430,20 +1430,20 @@ async function main() {
       });
       console.error('');
     }
-    
+
     console.log(JSON.stringify(output, null, 2));
-    
+
   } catch (error) {
     console.error('\n❌ 生成失败:');
     console.error(error.message);
-    
+
     const output = {
       success: false,
       images: generatedImages,
       error: error.message,
       metadata: null
     };
-    
+
     console.log(JSON.stringify(output, null, 2));
     process.exit(1);
   }

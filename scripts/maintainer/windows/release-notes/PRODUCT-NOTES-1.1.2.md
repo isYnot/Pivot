@@ -1,4 +1,4 @@
-**EvoFlow v1.1.2 — 官方插件 bundle 打包与 CI / 主动引擎与飞书通知 / 会话执行状态与忙因日志 / prompt 动态分层与 turn timing / 经验工具移除与 admin 路由整合 / lean gateway 打包硬化**
+**Pivot v1.1.2 — 官方插件 bundle 打包与 CI / 主动引擎与飞书通知 / 会话执行状态与忙因日志 / prompt 动态分层与 turn timing / 经验工具移除与 admin 路由整合 / lean gateway 打包硬化**
 
 本版覆盖自 **1.1.1** 以来合并进主线的全部用户可感知变更。
 

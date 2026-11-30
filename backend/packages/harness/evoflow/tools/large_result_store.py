@@ -119,7 +119,7 @@ def _format_persisted_output_envelope(
 ) -> str:
     """Build the zcode-style <persisted-output> envelope.
 
-    EvoFlow 增强：信封尾部附 LLM 摘要（配置启用时）与 read 分页提示，衔接
+    Pivot 增强：信封尾部附 LLM 摘要（配置启用时）与 read 分页提示，衔接
     read 工具的 offset/limit 按需加载。
     """
     preview, has_more = _preview_first_chars(content, _PERSISTED_OUTPUT_PREVIEW_CHARS)

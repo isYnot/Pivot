@@ -22,10 +22,10 @@
  * 通过独立平台 variant 使用真实 Window Controls Overlay 安全区；普通 Web 不继承该规则。 */
 @custom-variant platform-windows-desktop (&:where(.platform-windows-desktop, .platform-windows-desktop *));
 
-/* EvoFlow 主题修复：Tailwind v4 的 dark: 变体默认跟随系统 prefers-color-scheme，
+/* Pivot 主题修复：Tailwind v4 的 dark: 变体默认跟随系统 prefers-color-scheme，
  * 与应用内手动切换的主题不同步 —— 手动切深色时 dark: 规则不生效，文字/图标停在
  * 浅色档位导致对比度不足。这里把 dark: 统一映射到应用的三套深色标识：.dark 类
- * （zcode 独立页 / 桥接容器）与 EvoFlow 壳的 [data-theme="dark"]。 */
+ * （zcode 独立页 / 桥接容器）与 Pivot 壳的 [data-theme="dark"]。 */
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 /*

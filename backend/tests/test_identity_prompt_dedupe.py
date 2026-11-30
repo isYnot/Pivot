@@ -11,7 +11,7 @@ from evoflow.agents.lead_agent.prompt import (
 def _base_kwargs(**overrides):
     kwargs = dict(
         scenario="ask",
-        agent_name="EvoFlow",
+        agent_name="Pivot",
         soul="",
         custom_system_prompt="",
         memory_context="",
@@ -42,14 +42,14 @@ def _base_kwargs(**overrides):
 
 
 def test_normalize_collapses_heading_and_bold_noise():
-    a = "# EvoFlow\n\n你是用户的**默认主智能体**：改代码。"
-    b = "EvoFlow\n你是用户的默认主智能体：改代码。"
+    a = "# Pivot\n\n你是用户的**默认主智能体**：改代码。"
+    b = "Pivot\n你是用户的默认主智能体：改代码。"
     assert _normalize_prompt_body_for_dedupe(a) == _normalize_prompt_body_for_dedupe(b)
 
 
 def test_near_duplicate_soul_and_system_prompt_inject_soul_once():
-    body_soul = "EvoFlow\n\n你是用户的**默认主智能体**：可直接完成问答、改代码。"
-    body_sp = "# EvoFlow\n\n你是用户的**默认主智能体**：可直接完成问答、改代码。"
+    body_soul = "Pivot\n\n你是用户的**默认主智能体**：可直接完成问答、改代码。"
+    body_sp = "# Pivot\n\n你是用户的**默认主智能体**：可直接完成问答、改代码。"
     prompt = _assemble_system_prompt(
         **_base_kwargs(soul=body_soul, custom_system_prompt=body_sp)
     )

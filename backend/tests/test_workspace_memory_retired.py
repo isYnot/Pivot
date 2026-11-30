@@ -13,16 +13,16 @@ from evoflow.agents.memory.workspace_memory import (
 
 
 def test_format_workspace_memory_context_always_empty():
-    assert format_workspace_memory_context(r"D:\dev\github\EvoFlow") == ""
+    assert format_workspace_memory_context(r"D:\dev\github\Pivot") == ""
     assert format_workspace_memory_context(None) == ""
 
 
 def test_bootstrap_seed_update_are_noops():
-    assert schedule_workspace_memory_bootstrap_if_needed(r"D:\dev\github\EvoFlow") is False
-    assert update_workspace_memory_from_conversation([], r"D:\dev\github\EvoFlow") is False
-    boot = bootstrap_workspace_memory(r"D:\dev\github\EvoFlow")
+    assert schedule_workspace_memory_bootstrap_if_needed(r"D:\dev\github\Pivot") is False
+    assert update_workspace_memory_from_conversation([], r"D:\dev\github\Pivot") is False
+    boot = bootstrap_workspace_memory(r"D:\dev\github\Pivot")
     assert boot["status"] == "disabled"
-    seed = seed_workspace_memory(r"D:\dev\github\EvoFlow")
+    seed = seed_workspace_memory(r"D:\dev\github\Pivot")
     assert seed["status"] == "disabled"
 
 

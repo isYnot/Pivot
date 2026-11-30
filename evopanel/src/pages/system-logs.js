@@ -215,7 +215,7 @@ async function loadViaTauriFallback() {
       error_source_count: withErrors.length,
     },
     events,
-    timelineMd: '### EvoFlow 异常时间线（本地兜底）\n',
+    timelineMd: '### Pivot 异常时间线（本地兜底）\n',
     logsDir: '~/.evoflow/logs',
     withErrors,
   }

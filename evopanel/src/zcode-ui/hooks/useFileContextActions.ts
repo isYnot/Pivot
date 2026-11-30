@@ -32,7 +32,7 @@ function resolveFileManagerOpenPath(target: FileContextActionTarget): string {
 }
 
 export function useFileContextActions(options: FileContextActionOptions = {}) {
-  // EvoFlow / Share 等无 Desktop PlatformProvider 的宿主：降级为仅剪贴板，勿抛错。
+  // Pivot / Share 等无 Desktop PlatformProvider 的宿主：降级为仅剪贴板，勿抛错。
   const platform = useOptionalPlatform();
   const { intl } = useZCodeIntl();
   const canOpenLocalFileManager = Boolean(options.canOpenLocalFileManager) && Boolean(platform);

@@ -1,6 +1,6 @@
-# EvoFlow Sandbox Provisioner
+# Pivot Sandbox Provisioner
 
-The **Sandbox Provisioner** is a FastAPI service that dynamically manages sandbox Pods in Kubernetes. It provides a REST API for the EvoFlow backend to create, monitor, and destroy isolated sandbox environments for code execution.
+The **Sandbox Provisioner** is a FastAPI service that dynamically manages sandbox Pods in Kubernetes. It provides a REST API for the Pivot backend to create, monitor, and destroy isolated sandbox environments for code execution.
 
 ## Architecture
 
@@ -143,7 +143,7 @@ The provisioner is configured via environment variables (set in [docker-compose-
 
 ### Important: K8S_API_SERVER Override
 
-If your kubeconfig uses `localhost`, `127.0.0.1`, or `0.0.0.0` as the API server address (common with OrbStack, minikube, kind), the provisioner **cannot** reach it from inside the Docker container. 
+If your kubeconfig uses `localhost`, `127.0.0.1`, or `0.0.0.0` as the API server address (common with OrbStack, minikube, kind), the provisioner **cannot** reach it from inside the Docker container.
 
 **Solution**: Set `K8S_API_SERVER` to use `host.docker.internal`:
 
@@ -163,7 +163,7 @@ kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}'
 
 ### Host Machine Requirements
 
-1. **Kubernetes Cluster**: 
+1. **Kubernetes Cluster**:
    - Docker Desktop with Kubernetes enabled, or
    - OrbStack (built-in K8s), or
    - minikube, kind, k3s, etc.
@@ -244,7 +244,7 @@ docker exec evo-flow-gateway curl -s $SANDBOX_URL/v1/sandbox
 
 **Cause**: The kubeconfig file doesn't exist at the mounted path.
 
-**Solution**: 
+**Solution**:
 - Ensure `~/.kube/config` exists on your host machine
 - Run `kubectl config view` to verify
 - Check the volume mount in docker-compose-dev.yaml
@@ -280,7 +280,7 @@ docker exec evo-flow-gateway curl -s $SANDBOX_URL/v1/sandbox
 
 **Cause**: HostPath volumes contain invalid paths (e.g., relative paths with `..`).
 
-**Solution**: 
+**Solution**:
 - Use absolute paths for `SKILLS_HOST_PATH` and `THREADS_HOST_PATH`
 - Verify the paths exist on your host machine:
   ```bash

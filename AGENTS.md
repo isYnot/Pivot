@@ -1,10 +1,10 @@
-# EvoFlow
+# Pivot
 
 ## Git 协作（默认）
 
 - 推送目标：`origin` **双公仓**（两条 push URL，一次 push 两边都更新）
-  - GitHub：`https://github.com/EvovexAI/EvoFlow.git`（HTTPS + `gh auth git-credential`）
-  - Gitee：`https://gitee.com/evovexai/EvoFlow.git`（HTTPS；私人令牌作密码，用户名可用 `oauth2`）
+  - GitHub：` + `gh auth git-credential`）
+  - Gitee：`https://gitee.com/evovexai/Pivot.git`（HTTPS；私人令牌作密码，用户名可用 `oauth2`）
 - fetch 默认仍走 GitHub；**remote URL 必须是 HTTPS**，不要切 SSH（否则落到本机其他账号 key）
 - **默认直推 / 合进 `main`，不要主动开 PR**；只有用户明确说「开 PR / 提 PR / create PR」时才 `gh pr create`
 - 已有 PR 且用户要合：`gh pr merge --admin`（分支保护时）

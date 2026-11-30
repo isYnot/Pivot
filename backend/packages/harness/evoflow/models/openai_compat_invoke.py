@@ -1,4 +1,4 @@
-"""OpenAI-compatible single-shot invoke over configured EvoFlow models.
+"""OpenAI-compatible single-shot invoke over configured Pivot models.
 
 Shared by ``POST /openai/v1/chat/completions``, ``POST /api/models/invoke``,
 and ``evoflow openai …`` CLI.

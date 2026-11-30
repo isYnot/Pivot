@@ -2,7 +2,7 @@
 // 覆盖 CodeViewerSource 全部 9 种：file / patch / code-review / text / image /
 // media / pdf / pptx / multi-file-diff——渲染与数据加载都在 ZCode 原实现里
 // （fileService.stat / mediaPreview / pdf / pptx 由 useWorkspaceServices 拉取），
-// 本文件只做宿主装配：Intl + Store + Platform + ServiceProvider（EvoFlow 沙箱文件服务）。
+// 本文件只做宿主装配：Intl + Store + Platform + ServiceProvider（Pivot 沙箱文件服务）。
 import { useMemo } from "react";
 import { PreviewPane } from "@zcode/ui/PreviewPane.js";
 import { ZCodeIntlProvider } from "@zcode/ui/i18n/IntlProvider.js";

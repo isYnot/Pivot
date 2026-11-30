@@ -1585,7 +1585,7 @@ export function createChatWsOnEventHandler(ctx: ChatWsOnEventCtx) {
               const t = tid ? next[tid] : null
               const hasTxt = !!String(t?.liveOutput || t?.progressHint || '').trim()
               const toolN = Array.isArray(t?.tools) ? t?.tools.length : 0
-               
+
               console.debug(
                 `[subtask-tooltip] type=${type} task_id=${tid} collab_subtask_id=${cid} has_text=${hasTxt} tools=${toolN}`,
               )
@@ -1598,7 +1598,7 @@ export function createChatWsOnEventHandler(ctx: ChatWsOnEventCtx) {
               const liveOutputText = shortLogText(t?.liveOutput || '')
               const progressHintText = shortLogText(t?.progressHint || '')
               const mergedOutputText = liveOutputText || progressHintText || ''
-               
+
               console.debug(
                 `[subtask-flow][custom][output] type=${type} task_id=${tid} collab_subtask_id=${cid} source=${liveOutputText ? 'liveOutput' : progressHintText ? 'progressHint' : ''} text="${mergedOutputText}"`,
               )
@@ -1623,14 +1623,14 @@ export function createChatWsOnEventHandler(ctx: ChatWsOnEventCtx) {
           if (collabSid && parsed?.parentTaskId) {
             parentTaskToSubtaskRef.current[parsed.parentTaskId] = collabSid
             if (debugSubtaskFlowEnabled()) {
-               
+
               console.debug(
                 `[subtask-flow][custom] parent-map task_id=${rawTaskId} parent_task_id=${parsed.parentTaskId} collab_subtask_id=${collabSid}`,
               )
             }
           }
           if (debugSubtaskFlowEnabled()) {
-             
+
             console.debug(
               `[subtask-flow][custom] status-map collab_subtask_id=${collabSid} ev_type=${String(evObj.type || '')} next_status=${nextStatus || ''}`,
             )
@@ -3179,7 +3179,7 @@ export function createChatWsOnEventHandler(ctx: ChatWsOnEventCtx) {
                 ))
           if (shouldMergeAssistant && dedupIndex >= 0) {
             if (debugAssistantDedupEnabled()) {
-               
+
               console.debug('[assistant-dedup] replace-prior', { runId, dedupIndex, continueIncomplete, mergeIntoMidTurn })
             }
             sfLog('applyRowsUpdate merge-prior', {
@@ -3234,7 +3234,7 @@ export function createChatWsOnEventHandler(ctx: ChatWsOnEventCtx) {
             assistantBodiesLooselySame(prevComparable, nextComparable)
           ) {
             if (debugAssistantDedupEnabled()) {
-               
+
               console.debug('[assistant-dedup] skip-duplicate', { runId })
             }
             sfWarn('applyRowsUpdate skip-duplicate', {
@@ -3245,7 +3245,7 @@ export function createChatWsOnEventHandler(ctx: ChatWsOnEventCtx) {
             return collapseSameTurnAssistantsInRows(base)
           }
           if (debugAssistantDedupEnabled() && dedupTarget?.role === 'assistant') {
-             
+
             console.debug('[assistant-dedup] append-new', { runId, reason: 'after_user_turn' })
           }
           sfLog('applyRowsUpdate append', {
@@ -3441,7 +3441,7 @@ export function createChatWsOnEventHandler(ctx: ChatWsOnEventCtx) {
         }
         const hp = extractGoalProposalFromTools(finalTools)
         const proposeMode = getGoalProposeActionMode()
-        // EvoFlow：v4 目标（goal 引擎）推进中，模型调用 propose_goal 不再触发
+        // Pivot：v4 目标（goal 引擎）推进中，模型调用 propose_goal 不再触发
         // hosted 目标面板/确认条——目标已在 v4 链路自动推进。
         const v4GoalActive = isV4GoalActive(
           String(wsClient.getSessionThreadId?.(finalSk) || ''),
@@ -3568,7 +3568,7 @@ export function createChatWsOnEventHandler(ctx: ChatWsOnEventCtx) {
         }
         if (!isBackground && skPersist) {
           void notifyDesktopCompletion({
-            title: 'EvoFlow · 对话完成',
+            title: 'Pivot · 对话完成',
             body: '本轮 AI 回复已完成',
             tag: `chat-final:${skPersist}`,
           })

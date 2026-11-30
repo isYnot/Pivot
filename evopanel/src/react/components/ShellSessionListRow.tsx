@@ -36,7 +36,7 @@ type SessionContextMenuState = {
   y: number
 }
 
-/** 侧栏会话行菜单动作（对齐 zcode task context menu + EvoFlow 原有项） */
+/** 侧栏会话行菜单动作（对齐 zcode task context menu + Pivot 原有项） */
 export type SessionMenuAction =
   | 'pin'
   | 'rename'

@@ -14,13 +14,13 @@
     "strict": true,
     "allowJs": true,
     "checkJs": false,
-    // vendored ZCode 树（~48 万行）不满足 no-unused 检查；EvoFlow 旧代码本就有存量违例。
+    // vendored ZCode 树（~48 万行）不满足 no-unused 检查；Pivot 旧代码本就有存量违例。
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "noFallthroughCasesInSwitch": true,
     "baseUrl": ".",
     "paths": {
-      // ZCode ui 包内别名 `@/...` 指向 vendored 树（EvoFlow 自有代码不使用 @/，无冲突）。
+      // ZCode ui 包内别名 `@/...` 指向 vendored 树（Pivot 自有代码不使用 @/，无冲突）。
       "@/*": ["src/zcode-ui/*"],
       // ZCode workspace 包 → vendored 源码树。
       "@zcode/ui": ["src/zcode-ui/index.ts"],

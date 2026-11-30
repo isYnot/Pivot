@@ -74,7 +74,7 @@ const ASSISTANT_PREVIEW_FILE_TYPES: readonly AssistantPreviewFileTypeDefinition[
 
 const FILE_URL_RE = /\bfile:\/\/[^\s<>()\]`"'*“”‘’，。！？；：、]+/gi;
 const MARKDOWN_LINK_RE = /\[([^\]\n]*)\]\(([^)\n]+)\)/g;
-/** Legacy EvoFlow cite wrappers — kept so old replies still get preview cards. */
+/** Legacy Pivot cite wrappers — kept so old replies still get preview cards. */
 const LEGACY_AT_PATH_RE = /@@([^@\r\n]+?)@@/g;
 const DELIMITED_FILE_PATH_RE =
   /([`"'“”‘’])([^`"'“”‘’\r\n]+?\.(?:md|html?|docx|xlsx|pptx|pdf|mp4|mov|webm|m4v|mp3|wav|m4a|ogg|opus|flac|weba)(?::\d+(?::\d+)?)?)([`"'“”‘’])/giu;

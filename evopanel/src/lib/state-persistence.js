@@ -1,13 +1,13 @@
 /**
  * 状态持久化管理
  * 文件：evopanel/src/lib/state-persistence.js
- * 
+ *
  * 实现三层状态恢复机制：
  * 1. localStorage 快速恢复 (<100ms)
  * 2. API 获取最新状态 (200-500ms)
  * 3. SSE 事件流实时更新 (即时)
- * 
- * 参考文档：EvoFlow 前端实现进度.md - Task 4.1
+ *
+ * 参考文档：Pivot 前端实现进度.md - Task 4.1
  */
 
 /**
@@ -69,17 +69,17 @@ export class StatePersistence {
         console.log('[StatePersistence] No cached tasks found')
         return null
       }
-      
+
       const cache = JSON.parse(cached)
       const age = Date.now() - cache.timestamp
-      
+
       // 缓存超过 TTL 则无效
       if (age > this.CACHE_TTL) {
         console.log('[StatePersistence] Cache expired, age:', Math.round(age / 1000), 's')
         localStorage.removeItem(this.STORAGE_KEYS.TASKS)
         return null
       }
-      
+
       console.log('[StatePersistence] Restored tasks from cache, age:', Math.round(age / 1000), 's')
       return cache.tasks
     } catch (error) {
@@ -119,7 +119,7 @@ export class StatePersistence {
         console.log('[StatePersistence] No cached panel state found')
         return null
       }
-      
+
       const state = JSON.parse(cached)
       console.log('[StatePersistence] Restored panel state')
       return state
@@ -164,7 +164,7 @@ export class StatePersistence {
         console.log('[StatePersistence] No cached conversation panels found')
         return null
       }
-      
+
       const panels = JSON.parse(cached)
       console.log('[StatePersistence] Restored conversation panels:', panels.length)
       return panels
@@ -234,7 +234,7 @@ export class StatePersistence {
    */
   getCacheStats() {
     const stats = {}
-    
+
     Object.entries(this.STORAGE_KEYS).forEach(([key, storageKey]) => {
       const cached = localStorage.getItem(storageKey)
       if (cached) {
@@ -254,7 +254,7 @@ export class StatePersistence {
         }
       }
     })
-    
+
     return stats
   }
 
@@ -302,7 +302,7 @@ export class StateRestorationManager {
       console.log('[StateRestorationManager] Layer 1: Restoring from localStorage...')
       const cachedTasks = await this.persistence.restoreTasks()
       const panelState = this.persistence.restorePanelState()
-      
+
       if (callbacks.onCacheRestore) {
         callbacks.onCacheRestore({
           tasks: cachedTasks,
@@ -313,11 +313,11 @@ export class StateRestorationManager {
       // Layer 2: 从 API 获取最新状态 (200-500ms)
       console.log('[StateRestorationManager] Layer 2: Fetching from API...')
       const freshTasks = await this.fetchFreshTasks()
-      
+
       if (freshTasks) {
         // 更新缓存
         await this.persistence.saveTasks(freshTasks)
-        
+
         if (callbacks.onAPIRestore) {
           callbacks.onAPIRestore({
             tasks: freshTasks
@@ -327,7 +327,7 @@ export class StateRestorationManager {
 
       // Layer 3: SSE 事件流会在外部连接
       console.log('[StateRestorationManager] Layer 3: SSE will connect separately')
-      
+
       if (callbacks.onSSEConnect) {
         callbacks.onSSEConnect()
       }

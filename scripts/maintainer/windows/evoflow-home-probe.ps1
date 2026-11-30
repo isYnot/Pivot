@@ -18,7 +18,7 @@ $ErrorActionPreference = 'Continue'
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
 if ([string]::IsNullOrWhiteSpace($CliExe)) {
     foreach ($c in @((Join-Path $RepoRoot 'backend\.venv\Scripts\evoflow.exe'),
-                     'D:\app\EvoFlow\binaries\evoflow-gateway\tools\evoflow\evoflow.exe')) {
+                     'D:\app\Pivot\binaries\evoflow-gateway\tools\evoflow\evoflow.exe')) {
         if (Test-Path -LiteralPath $c) { $CliExe = $c; break }
     }
 }

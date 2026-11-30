@@ -1,15 +1,15 @@
 ---
 name: diagnosing-hooks
-description: Use to diagnose and fix EvoFlow hook problems. Applies when a hook does not trigger, its matcher does not match, its script is not executable, it blocks unexpectedly, or a plugin's hooks are not enumerated. Explains EvoFlow's hook model (plugin manifest + code middlewares) and provides a step-by-step localization workflow.
+description: Use to diagnose and fix Pivot hook problems. Applies when a hook does not trigger, its matcher does not match, its script is not executable, it blocks unexpectedly, or a plugin's hooks are not enumerated. Explains Pivot's hook model (plugin manifest + code middlewares) and provides a step-by-step localization workflow.
 ---
 
 # Diagnosing Hooks Configuration
 
 Goal: determine whether a hook issue is plugin-level (configurable) or code-level (not user-configurable).
 
-## 1. EvoFlow hook model
+## 1. Pivot hook model
 
-EvoFlow hooks come from two layers:
+Pivot hooks come from two layers:
 
 ### A. Plugin hooks (declarative, from manifest)
 

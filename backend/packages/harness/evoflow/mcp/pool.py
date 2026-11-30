@@ -55,7 +55,7 @@ def call_timeout_sec() -> float:
 def server_timeout_sec_from_config(raw_cfg: dict[str, Any] | None) -> float | None:
     """从 server 原始配置读取 per-server 超时（对齐 Zcode ``timeoutMs``）。
 
-    同时接受 Zcode 风格 ``timeoutMs``（毫秒）与 EvoFlow 旧字段 ``timeout``
+    同时接受 Zcode 风格 ``timeoutMs``（毫秒）与 Pivot 旧字段 ``timeout``
     （秒）；两者并存时 ``timeoutMs`` 优先（与 Zcode 的 descriptor 覆盖语义
     一致）。未配置或值不可用时返回 ``None``，由调用方回退到各自的全局默认。
     """

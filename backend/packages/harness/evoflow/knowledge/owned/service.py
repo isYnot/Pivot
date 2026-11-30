@@ -227,7 +227,7 @@ def _write_kb_meta(kb_id: str, kb_dir: str | Path, *, name: str = "") -> None:
                 "name": name,
                 "schemaVersion": 1,
                 "layout": ".evoflow/kb",
-                "createdBy": "EvoFlow",
+                "createdBy": "Pivot",
             },
         )
     except Exception:

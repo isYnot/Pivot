@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-EvoFlow is under active development. Please use the latest release for security updates.
+Pivot is under active development. Please use the latest release for security updates.
 
 | Version | Supported          |
 |---------|--------------------|
@@ -15,8 +15,8 @@ We take security vulnerabilities seriously. If you discover a security issue, pl
 
 ### How to Report
 
-1. **Email**: Send details to [cloud@evovexai.com](mailto:cloud@evovexai.com)
-2. **GitHub Security Advisory**: Use [GitHub Private Vulnerability Reporting](https://github.com/EvovexAI/EvoFlow/security/advisories/new)
+1. Use the private security reporting channel.
+2. **GitHub Security Advisory**: Use GitHub Private Vulnerability Reporting
 
 ### What to Include
 
@@ -57,7 +57,7 @@ Report suspected license bypasses via the channels above.
 
 ## Security Best Practices for Local Installations
 
-Since EvoFlow runs as a local desktop application, users should be aware of the following:
+Since Pivot runs as a local desktop application, users should be aware of the following:
 
 - **API Keys**: Model API keys are stored in the local SQLite database. Ensure your machine is physically secured.
 - **Network Binding**: The desktop Gateway binds to `127.0.0.1` (localhost only) by default — not exposed to the network.

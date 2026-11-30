@@ -267,7 +267,7 @@ pub mod imp {
             | WS_EX_NOACTIVATE // 不抢焦点
             | WS_EX_TOPMOST;
 
-        let window_title = wide("EvoFlow CUA glow ring");
+        let window_title = wide("Pivot CUA glow ring");
         let hwnd = unsafe {
             CreateWindowExW(
                 ex_style,

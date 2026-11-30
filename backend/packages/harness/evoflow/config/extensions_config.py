@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 logger = logging.getLogger(__name__)
 
 # Zcode 风格 mcp.json oauth 块的字段别名（camelCase → 内部 snake_case）。
-# 对齐 Zcode-vs-EvoFlow MCP 分析 #4：oauth 配置块直接写在 server 配置里。
+# 对齐 Zcode-vs-Pivot MCP 分析 #4：oauth 配置块直接写在 server 配置里。
 _ZCODE_OAUTH_KEY_ALIASES: dict[str, str] = {
     "type": "grant_type",
     "clientId": "client_id",
@@ -29,7 +29,7 @@ def _normalize_oauth_block(oauth: Any) -> dict[str, Any] | None:
     - ``authorization_code`` 需要浏览器交互授权，服务端无法完成：带
       ``refresh_token`` 时降级为 ``refresh_token`` 刷新流，否则丢弃整个 oauth
       块（返回 ``None``，server 仍按 headers/env 认证加载，不整台拒载）。
-    - ``client_credentials`` 缺 ``token_url``（Zcode 靠 discovery，EvoFlow 无
+    - ``client_credentials`` 缺 ``token_url``（Zcode 靠 discovery，Pivot 无
       discovery 实现）时同样丢弃并告警。
     """
     if not isinstance(oauth, dict):
@@ -61,7 +61,7 @@ def _normalize_oauth_block(oauth: Any) -> dict[str, Any] | None:
     if not str(out.get("token_url") or "").strip():
         logger.warning(
             "Dropping MCP oauth block: token_url is required for machine token grants "
-            "(Zcode relies on discovery which EvoFlow does not implement)"
+            "(Zcode relies on discovery which Pivot does not implement)"
         )
         return None
     return out

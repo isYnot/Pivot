@@ -1,4 +1,4 @@
-**EvoFlow v1.0.9 — UI 扩展注册表、技能路由注册与 doctor 自检**
+**Pivot v1.0.9 — UI 扩展注册表、技能路由注册与 doctor 自检**
 
 ### 用户可见
 
@@ -31,7 +31,7 @@
 ### 版本与安装
 
 - 桌面端 / 面板 / 后端 / harness 统一 **1.0.9**
-- 安装包名：`EvoFlow_1.0.9_x64-setup.exe`（macOS 对应 DMG）
+- 安装包名：`Pivot_1.0.9_x64-setup.exe`（macOS 对应 DMG）
 
 ### 升级建议
 

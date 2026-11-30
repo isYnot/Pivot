@@ -34,7 +34,7 @@ def main(argv: list[str] | None = None) -> int:
         format="%(asctime)s %(levelname)s [embed-worker] %(message)s",
         stream=sys.stderr,
     )
-    parser = argparse.ArgumentParser(description="EvoFlow local embedding worker")
+    parser = argparse.ArgumentParser(description="Pivot local embedding worker")
     parser.add_argument(
         "--once",
         action="store_true",

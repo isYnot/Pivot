@@ -1,7 +1,7 @@
 // V4WorkspaceFileTreePane — 右侧 workspace-browse 面板的 ZCode 正式文件树。
 // 整棵 workspace-file-tree（虚拟化行 / 吸顶文件夹 / 搜索 / 只看已更改 / Git 着色 /
 // 空目录自动合并 / watcher 刷新）都是 vendored ZCode 原实现；本文件只做宿主装配：
-// Intl + Store + Platform + ServiceProvider（EvoFlow 沙箱数据通道，见
+// Intl + Store + Platform + ServiceProvider（Pivot 沙箱数据通道，见
 // createEvoflowPartialServices 的 readdir / gitService / 轮询 fileWatcherService）。
 import { useMemo } from "react";
 import { WorkspaceFileTree } from "@zcode/ui/workspace-file-tree/WorkspaceFileTree.js";

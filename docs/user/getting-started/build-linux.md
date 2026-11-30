@@ -16,8 +16,8 @@ sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential libxdo-dev \
 ## 构建步骤
 
 ```bash
-git clone https://github.com/EvovexAI/EvoFlow.git
-cd EvoFlow/evopanel
+git clone
+cd Pivot/evopanel
 pnpm install
 pnpm tauri build --bundles deb
 ```
@@ -27,7 +27,7 @@ pnpm tauri build --bundles deb
 | 产物 | 路径 | 说明 |
 |------|------|------|
 | 免安装二进制 | `src-tauri/target/release/evoflow` | 直接运行，前端已内置 |
-| deb 安装包 | `src-tauri/target/release/bundle/deb/EvoFlow_<版本>_amd64.deb` | `sudo dpkg -i` 安装 |
+| deb 安装包 | `src-tauri/target/release/bundle/deb/Pivot_<版本>_amd64.deb` | `sudo dpkg -i` 安装 |
 
 ## 两个实用说明
 

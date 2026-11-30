@@ -1,4 +1,4 @@
-// V4 双轨闸门 + 开关（EvoFlow 自有代码；渲染路径不依赖 zcode-ui 组件）。
+// V4 双轨闸门 + 开关（Pivot 自有代码；渲染路径不依赖 zcode-ui 组件）。
 // 协议语义是 ZCode v4 的（wire/seq/apply），协议客户端（无 UI 的 store 数据层）
 // 复用 vendor 树的 ConversationProjectionStore —— 它不是 UI 组件框架的一部分。
 //
@@ -23,7 +23,7 @@ export function isEvoflowChatV4Enabled(): boolean {
       if (!g.__efChatV4KillSwitchWarned) {
         g.__efChatV4KillSwitchWarned = true;
         console.warn(
-          "[EvoFlow] chatV4=0 / evoflow_chat_v4=0 已退役：主对话固定 V4（V4ZCodeTimeline）。" +
+          "[Pivot] chatV4=0 / evoflow_chat_v4=0 已退役：主对话固定 V4（V4ZCodeTimeline）。" +
             "旧 ToolCallList 对话面板不再挂载。请改 zcode-ui/v4/**。",
         );
       }

@@ -20,7 +20,7 @@ export { agentColor, avatarColor } from "@/components/workflow-timeline/Workflow
  * 名字 + 右侧状态标记。卡片的站下与侧栏的行都是它——同一个特性只有一枚药丸。
  *
  * 头像默认是瓦片脸（`WorkflowAgentFace`）：机身色按代理编号取九色环，表情读 status。
- * 宿主可通过 `WorkflowAgentFaceOverrideContext` 换成自家头像（EvoFlow → AssignedAgentAvatar）。
+ * 宿主可通过 `WorkflowAgentFaceOverrideContext` 换成自家头像（Pivot → AssignedAgentAvatar）。
  * 工作区没有身份，所以没有颜色，只有终端字形。`pending` 与无状态逐像素相同（不变式 3）：
  * 没有标记、名字用次淡色、脸睡着。
  *
@@ -141,7 +141,7 @@ export function WorkflowAgentPill({
   /** 已本地化的显示名（运行时名 > 车道显示名）。 */
   name: string;
   laneClass: LaneClass;
-  /** 车道 id（EvoFlow 常 ≡ assignedAgent code），传给头像覆盖。 */
+  /** 车道 id（Pivot 常 ≡ assignedAgent code），传给头像覆盖。 */
   laneId?: string;
   status: StepRunStatus | undefined;
   title?: string;

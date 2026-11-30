@@ -1,4 +1,4 @@
-"""EvoFlow CLI — manage models, skills, agents, MCP, assets, and more."""
+"""Pivot CLI — manage models, skills, agents, MCP, assets, and more."""
 
 from __future__ import annotations
 
@@ -73,7 +73,7 @@ def build_parser(commands: list[str] | None = None) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="evoflow",
         description=(
-            "EvoFlow admin CLI — models, skills, agents, employees, workflow, items, "
+            "Pivot admin CLI — models, skills, agents, employees, workflow, items, "
             "knowledge, assets, channels, plugins, extensions, media, verification, …"
         ),
     )

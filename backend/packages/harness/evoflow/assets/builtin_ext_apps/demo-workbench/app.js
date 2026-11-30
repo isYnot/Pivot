@@ -1,4 +1,4 @@
-/* 演示工作台 — 对接 EvoFlow 网关 API 的单页演示应用。
+/* 演示工作台 — 对接 Pivot 网关 API 的单页演示应用。
    数据全部来自本机网关（同源相对路径 /api/...，本机默认零鉴权）：
    - 员工体系：/api/proactive/roles*、/sessions/*、/api/agents（头像）
    - 工作流：  /api/apps*（列表 / 运行 / run 详情 2s 轮询 + soft-creep 进度 + 节点会话实时记录）
@@ -421,7 +421,7 @@
 
   function renderOverviewSkeleton() {
     var html =
-      '<div class="hero"><h1>EvoFlow 演示工作台</h1>' +
+      '<div class="hero"><h1>Pivot 演示工作台</h1>' +
       "<p>系统内置演示应用：左侧「员工体系」实时展示演示员工的花名册、忙碌状态、工作板与会话记录；「工作流」可一键运行演示工作流并观看每个节点的实时进度与输出。</p>" +
       '<div class="hero-actions"><button class="hero-btn" data-goto="employees">查看员工体系</button>' +
       '<button class="hero-btn" data-goto="workflows">运行演示工作流</button></div></div>' +
@@ -523,7 +523,7 @@
       }).join("");
 
     var html =
-      '<div class="hero"><h1>EvoFlow 演示工作台</h1>' +
+      '<div class="hero"><h1>Pivot 演示工作台</h1>' +
       "<p>系统内置演示应用：左侧「员工体系」实时展示演示员工的花名册、忙碌状态、工作板与会话记录；「工作流」可一键运行演示工作流并观看每个节点的实时进度与输出。</p>" +
       '<div class="hero-actions"><button class="hero-btn" data-goto="employees">查看员工体系</button>' +
       '<button class="hero-btn" data-goto="workflows">运行演示工作流</button></div></div>' +

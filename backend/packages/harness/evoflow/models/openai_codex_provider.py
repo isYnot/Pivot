@@ -1,4 +1,4 @@
-"""EvoFlow provider for authorized ChatGPT plan requests via the Responses API."""
+"""Pivot provider for authorized ChatGPT plan requests via the Responses API."""
 
 import json
 import logging

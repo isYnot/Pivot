@@ -1,4 +1,4 @@
-; EvoFlow: 安装后写入 ~/.evoflow/evopanel.json（默认用户目录）；卸载前不再弹窗、不自动删除用户数据。
+; Pivot: 安装后写入 ~/.evoflow/evopanel.json（默认用户目录）；卸载前不再弹窗、不自动删除用户数据。
 ; 许可协议由 Tauri `bundle.licenseFile` 的标准 MUI 许可页提供。
 ;
 ; 以下宏在 `!insertmacro MUI_PAGE_LICENSE` 之前生效（本文件在 Tauri 的 installer.nsi 里先于各 Page 插入）。
@@ -44,7 +44,7 @@
   !undef EVP_ORPHANS_UID
 !macroend
 
-; Sets $R6 = 1 if a core EvoFlow image is running, else 0.
+; Sets $R6 = 1 if a core Pivot image is running, else 0.
 ; Uses tasklist+findstr via nsExec (no FindProcess plugin; avoid false UI when idle).
 !macro EvpAnyCoreAppProcessRunning
   !define EVP_DET_UID ${__COUNTER__}
@@ -107,14 +107,14 @@ evp_det_done_${EVP_DET_UID}:
     Goto evp_prompt_done_${EVP_PROMPT_UID}
   ${EndIf}
 
-  DetailPrint "EvoFlow is running; confirm before close (${actionVerb})..."
+  DetailPrint "Pivot is running; confirm before close (${actionVerb})..."
   ${If} ${Silent}
   ${OrIf} $PassiveMode = 1
     Goto evp_prompt_done_${EVP_PROMPT_UID}
   ${EndIf}
 
   MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION \
-    "检测到 EvoFlow 正在运行。$\r$\n$\r$\n${actionVerb}需要关闭桌面程序及后台服务（含 Gateway），以便继续。正在进行的任务可能中断，未保存内容可能丢失。$\r$\n$\r$\n点击「确定」由安装程序关闭并继续${actionVerb}，或点击「取消」。" \
+    "检测到 Pivot 正在运行。$\r$\n$\r$\n${actionVerb}需要关闭桌面程序及后台服务（含 Gateway），以便继续。正在进行的任务可能中断，未保存内容可能丢失。$\r$\n$\r$\n点击「确定」由安装程序关闭并继续${actionVerb}，或点击「取消」。" \
     IDOK evp_prompt_done_${EVP_PROMPT_UID}
   Abort
 
@@ -125,7 +125,7 @@ evp_prompt_done_${EVP_PROMPT_UID}:
 ; Desktop owns one gateway child (stdio). Kill parent tree first so the
 ; sidecar exits with it; then sweep leftover gateway / legacy names / orphans.
 !macro EvpKillRunningAppProcesses
-  DetailPrint "Stopping EvoFlow (desktop parent tree + gateway sidecar)..."
+  DetailPrint "Stopping Pivot (desktop parent tree + gateway sidecar)..."
   ; Parent first (/T): takes stdio Gateway child with the desktop process tree.
   nsExec::Exec 'taskkill /IM "${MAINBINARYNAME}.exe" /F /T'
   Pop $0
@@ -196,7 +196,7 @@ evp_unlock_retry_${EVP_UNLOCK_UID}:
 
 evp_unlock_fail_${EVP_UNLOCK_UID}:
   MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION \
-    "无法写入安装目录中的文件（仍被占用）。$\r$\n$\r$\n请完全退出 EvoFlow（托盘右键「退出 EvoFlow」，不要只关窗口），并在任务管理器确认已结束：$\r$\n  · evoflow.exe$\r$\n  · evoflow-gateway.exe$\r$\n  · python.exe / bash.exe（Agent 后台任务残留）$\r$\n然后点击「重试」。$\r$\n$\r$\n若反复失败，请重启电脑后再安装。$\r$\n$\r$\n安装目录：$INSTDIR" \
+    "无法写入安装目录中的文件（仍被占用）。$\r$\n$\r$\n请完全退出 Pivot（托盘右键「退出 Pivot」，不要只关窗口），并在任务管理器确认已结束：$\r$\n  · evoflow.exe$\r$\n  · evoflow-gateway.exe$\r$\n  · python.exe / bash.exe（Agent 后台任务残留）$\r$\n然后点击「重试」。$\r$\n$\r$\n若反复失败，请重启电脑后再安装。$\r$\n$\r$\n安装目录：$INSTDIR" \
     IDRETRY evp_unlock_retry_kill_${EVP_UNLOCK_UID}
   Abort
 evp_unlock_retry_kill_${EVP_UNLOCK_UID}:

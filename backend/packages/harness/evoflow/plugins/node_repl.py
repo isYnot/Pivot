@@ -1,4 +1,4 @@
-"""EvoFlow host for the ZCode ``node_repl`` kernel (Browser Use / Computer Use).
+"""Pivot host for the ZCode ``node_repl`` kernel (Browser Use / Computer Use).
 
 The official plugins' skills (``control-browser`` / ``computer-use``) hard-require
 a ``mcp__node_repl__js`` tool that executes JavaScript inside the node-repl-host
@@ -50,14 +50,14 @@ _CALL_TIMEOUT_SEC = 130
 #   globalThis[Symbol.for("zcode.node-repl.browser-control-bridge")] =
 #     { list(): BrowserInfo[]; execute(browserId, generation, command): CommandResult;
 #       documentationRoot: string; assertAvailable(): void }
-# 命令词表 = ZCode browser command contract（EvoFlow browser_engine 原生支持）。
+# 命令词表 = ZCode browser command contract（Pivot browser_engine 原生支持）。
 # ---------------------------------------------------------------------------
 
 _BRIDGE_SETUP_JS = r"""
 const __evoflowBridgeSymbol = Symbol.for("zcode.node-repl.browser-control-bridge");
 {
   // 无条件覆盖：宿主自带的桥依赖 ZCode 桌面 broker（无桌面即不可用），
-  // EvoFlow 平台桥是本环境权威 provider，必须接管该全局。
+  // Pivot 平台桥是本环境权威 provider，必须接管该全局。
   // Prefer full Gateway URL (packaged desktop uses dynamic ports, not :8070).
   const __gwBaseExplicit = (process.env.EVOFLOW_GATEWAY_URL || "").replace(/\/+$/, "");
   const __gwPort = process.env.EVOFLOW_GATEWAY_PORT || "8070";
@@ -92,14 +92,14 @@ const __evoflowBridgeSymbol = Symbol.for("zcode.node-repl.browser-control-bridge
       req.end();
     });
     if (result.status < 200 || result.status >= 300) {
-      throw new Error(`EvoFlow browser bridge HTTP ${result.status}: ${result.text.slice(0, 300)}`);
+      throw new Error(`Pivot browser bridge HTTP ${result.status}: ${result.text.slice(0, 300)}`);
     }
     return JSON.parse(result.text);
   };
   const __docsRoot = process.env.EVOFLOW_BROWSER_DOCS_ROOT || "";
   const __unavailable = (detail) => {
     throw new Error(
-      "Browser runtime bridge is unavailable: EvoFlow Gateway browser service unreachable" +
+      "Browser runtime bridge is unavailable: Pivot Gateway browser service unreachable" +
       (detail ? ` (${detail})` : ""),
     );
   };
@@ -126,12 +126,12 @@ const __evoflowBridgeSymbol = Symbol.for("zcode.node-repl.browser-control-bridge
     // 用户要求：只驱动客户端内置浏览器面板（webview2）；系统 Edge 回退不可接受。
     if (transport !== "webview2") {
       throw new Error(
-        `EvoFlow 内置浏览器面板（WebView2）当前不可用，桌面端已回退到系统 Edge（transport=${transport}）。` +
-        "按平台要求不驱动 Edge——请在 EvoFlow 桌面端重启应用以恢复内置浏览器面板，然后重试。",
+        `Pivot 内置浏览器面板（WebView2）当前不可用，桌面端已回退到系统 Edge（transport=${transport}）。` +
+        "按平台要求不驱动 Edge——请在 Pivot 桌面端重启应用以恢复内置浏览器面板，然后重试。",
       );
     }
   };
-  // facade 命令 → EvoFlow engine 命令映射（显式白名单，未列出即结构化报错）
+  // facade 命令 → Pivot engine 命令映射（显式白名单，未列出即结构化报错）
   const __direct = new Set([
     "navigate", "back", "forward", "reload", "snapshot", "click", "fill", "type",
     "press", "scroll", "hover", "select", "check", "drag", "screenshot",
@@ -154,14 +154,14 @@ const __evoflowBridgeSymbol = Symbol.for("zcode.node-repl.browser-control-bridge
     claimTab: (command, browserId) => ({
       method: "getState",
       tabId: "primary",
-      __tab: { id: "primary", tabId: "primary", url: "", title: "EvoFlow WebView", viewport: { width: 1280, height: 720 }, active: true, lifecycle: "active" },
+      __tab: { id: "primary", tabId: "primary", url: "", title: "Pivot WebView", viewport: { width: 1280, height: 720 }, active: true, lifecycle: "active" },
     }),
     getDialog: () => ({ method: "getState", __dialog: null }),
     handleDialog: (command) => ({ method: "getState", __dialog: null }),
   };
   const __unsupported = (name, cmd) => ({
     ok: false,
-    error: { code: "unsupported", message: `EvoFlow browser bridge v1 不支持命令: ${name}（收到: ${JSON.stringify(cmd || {}).slice(0, 200)}；录屏/桌面控制属后续平台集成）`, sideEffect: "none" },
+    error: { code: "unsupported", message: `Pivot browser bridge v1 不支持命令: ${name}（收到: ${JSON.stringify(cmd || {}).slice(0, 200)}；录屏/桌面控制属后续平台集成）`, sideEffect: "none" },
   });
   // ZCode 运行时契约：每个浏览器命令结果都必须带 tab 摘要（BrowsersFacade 的
   // expectPayload(result.tab)），缺了直接抛 "Browser result missing tab"。
@@ -398,7 +398,7 @@ const __evoflowBridgeSymbol = Symbol.for("zcode.node-repl.browser-control-bridge
       // 以及 ">>" 串联选择器（locator().getByText() 编译出来的形状）。
       // 为什么：这三种都是插件把一个合法 Playwright 调用编译成的串，桥之前全落进
       // querySelectorAll 兜底 → 抛错被吞 → **静默 0 命中**。现网实测 count 恒 0
-      // （text=EvoFlow、h2:has-text('EvoFlow')、getByRole('link').filter({hasText}) 三条全 0），
+      // （text=Pivot、h2:has-text('Pivot')、getByRole('link').filter({hasText}) 三条全 0），
       // 模型只能怀疑自己写错了，然后换写法重试 —— 这就是"反复"。
       if (sel.startsWith("internal:has-text=") || sel.startsWith("internal:has-not-text=")) {
         const neg = sel.startsWith("internal:has-not-text=");
@@ -520,7 +520,7 @@ const __evoflowBridgeSymbol = Symbol.for("zcode.node-repl.browser-control-bridge
     // 读取类结果放在 .value（runValue），动作类只看 ok（runAction）。
     const __pwHandle = async (cmd) => {
       const act0 = cmd.action || {};
-      // 定位器操作形状：{ name:"locator", selector, operation, ...fields } —— 
+      // 定位器操作形状：{ name:"locator", selector, operation, ...fields } ——
       // 运行时把 locator 链的每个动作都发成 name:"locator"+operation。
       // 这里改写成 leaf 操作（fill/click/...）+ selector 再进入下方各分支。
       if (act0.name === "locator") {
@@ -808,11 +808,11 @@ ${lines.join(String.fromCharCode(10))}${more}`;
       const sel = rawSel();
       const needsSelector = ["click", "dblclick", "fill", "type", "selectOption", "textContent", "innerText", "allTextContents", "getAttribute", "isVisible", "isEnabled", "count", "waitFor"].includes(an);
       if (needsSelector && !sel) {
-        return { ok: false, error: { code: "unsupported", message: `EvoFlow 浏览器桥缺少 selector（${an}）。action=${JSON.stringify(act).slice(0, 200)}` } };
+        return { ok: false, error: { code: "unsupported", message: `Pivot 浏览器桥缺少 selector（${an}）。action=${JSON.stringify(act).slice(0, 200)}` } };
       }
       if (needsSelector && __locatorMode(sel) === "internal-other") {
         await __bridgeLog(`[browser-bridge] locator unsupported mode=internal-other op=${an} sel=${sel.slice(0, 160)}`);
-        return { ok: false, error: { code: "unsupported", message: `EvoFlow 浏览器桥暂未实现该 Playwright 定位器（${sel.slice(0, 80)}）。role/text/label/placeholder/testid/xpath/css 可用。` } };
+        return { ok: false, error: { code: "unsupported", message: `Pivot 浏览器桥暂未实现该 Playwright 定位器（${sel.slice(0, 80)}）。role/text/label/placeholder/testid/xpath/css 可用。` } };
       }
       // 【self-evolution-bot · 2026-11-18 · 第53轮 · 模型:deepseek-v4.1-flash-1017】
       // 改了什么：动作类操作统一走 __pickExpr（支持 `>> nth=N`）+ __STRICT 严格模式；
@@ -1295,7 +1295,7 @@ ${lines.join(String.fromCharCode(10))}${more}`;
         }
         return { ok: false, error: { code: "timeout", message: `locator.waitFor(${want}) 超时 ${budget}ms：${sel.slice(0, 120)}（命中 ${last.n} 个，可见=${last.vis}）` } };
       }
-      return { ok: false, error: { code: "unsupported", message: `EvoFlow v1 暂不支持 playwright.${an}；可用：domSnapshot/click/dblclick/fill/type/press/selectOption/textContent/innerText/getAttribute/isVisible/isEnabled/count/evaluate/waitForLoadState/waitForURL/waitForTimeout。action=${JSON.stringify(act).slice(0, 160)}` } };
+      return { ok: false, error: { code: "unsupported", message: `Pivot v1 暂不支持 playwright.${an}；可用：domSnapshot/click/dblclick/fill/type/press/selectOption/textContent/innerText/getAttribute/isVisible/isEnabled/count/evaluate/waitForLoadState/waitForURL/waitForTimeout。action=${JSON.stringify(act).slice(0, 160)}` } };
     };
 
   globalThis[__evoflowBridgeSymbol] = {
@@ -1316,7 +1316,7 @@ ${lines.join(String.fromCharCode(10))}${more}`;
     async execute(_browserId, _generation, command) {
       await __assert();
       // ZCode 运行时（browser-client.mjs 的 BrowsersFacade）用 { method, params: {...} }
-      // 嵌套形状；EvoFlow 引擎契约是平铺字段。这里统一解包 params 再透传，
+      // 嵌套形状；Pivot 引擎契约是平铺字段。这里统一解包 params 再透传，
       // 否则 navigate/screenshot 等全部报 "requires url"。
       const cmd = command && typeof command.params === "object" && command.params !== null
         ? { ...command, ...command.params }
@@ -1385,7 +1385,7 @@ ${lines.join(String.fromCharCode(10))}${more}`;
   // ── CUA 桥（computer-use 插件）──
   // 宿主自带的桥只在 ZCODE_CUA_PERMISSION_BROKER_SOCKET 存在时可用（此时它是
   // 权威 provider：14 个工具面 + UIA 无障碍树 + 应用图标 + 会话租约全部原生），
-  // 必须保留；缺失时回退 EvoFlow v1 视觉桥（网关 → cua_exec.ps1，截图 + SendInput）。
+  // 必须保留；缺失时回退 Pivot v1 视觉桥（网关 → cua_exec.ps1，截图 + SendInput）。
   const __cuaSymbol = Symbol.for("zcode.node-repl.computer-use-bridge");
   if (!process.env.ZCODE_CUA_PERMISSION_BROKER_SOCKET) {
     globalThis[__cuaSymbol] = {
@@ -1507,7 +1507,7 @@ await (async () => {
       }
       // 【self-evolution-bot · 2026-11-18 · 第59轮 · 模型:deepseek-v4.1-flash-1017】
       // 改了什么：预先把唯一的 tab 解析成 globalThis.tab（并同时挂 global.tab）。
-      // 为什么：EvoFlow 只有一个内置 WebView，但模型每个 js cell
+      // 为什么：Pivot 只有一个内置 WebView，但模型每个 js cell
       // 都要自己走 tabs.list() → tabs.get() 才能拿到 tab。实测这三步固定开销
       // getForUrl 12.5ms + tabs.list 13.7ms + tabs.get 25.0ms ≈ 51ms，且 308 次调用里
       // 107 次手写了整段 bootstrap 前言（每次 ~494 字符）。预先解析后复用为 0ms。
@@ -1576,7 +1576,7 @@ _kernel_gw_base: str | None = None
 def _meta_envelope(session_id: str | None = None) -> dict[str, Any]:
     # session_id：宿主 CUA broker 的 requestContext 依赖它（com.zcode/request-context，
     # desktop 版宿主为 .strict() schema；缺 session_id 时 broker 直接拒绝请求）。
-    # 真实会话（EvoFlow thread_id）传入后，broker 的控制器租约（CONTROLLER_BUSY）、
+    # 真实会话（Pivot thread_id）传入后，broker 的控制器租约（CONTROLLER_BUSY）、
     # 每会话状态（无障碍树基线、kill switch）都按会话隔离——多个对话同时操作桌面时
     # 只有持有租约的那个会成功，其余收到明确的忙错误而不是互相打断。
     sid = str(session_id or "").strip() or "evoflow-main"

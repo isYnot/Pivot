@@ -1,4 +1,4 @@
-"""Collab task → ZCode ``workflowRuns`` protocol projection (EvoFlow).
+"""Collab task → ZCode ``workflowRuns`` protocol projection (Pivot).
 
 Maps ``GET /tasks`` shaped main+subtasks into ``WorkflowRunState`` so the V4
 conversation snapshot / ``POST /api/v4/conversation/workflowRuns`` can feed the
@@ -456,5 +456,5 @@ def to_journal_summary(run: dict[str, Any]) -> dict[str, Any]:
 
 
 def strip_internal_keys(run: dict[str, Any]) -> dict[str, Any]:
-    """Drop EvoFlow-only keys before putting into snapshot.workflowRuns."""
+    """Drop Pivot-only keys before putting into snapshot.workflowRuns."""
     return {k: v for k, v in run.items() if not str(k).startswith("_")}

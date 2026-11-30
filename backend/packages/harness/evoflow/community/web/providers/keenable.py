@@ -45,7 +45,7 @@ class KeenableWebSearchProvider(WebSearchProvider):
         import httpx
 
         api_key = get_provider_env("KEENABLE_API_KEY")
-        headers = {"Content-Type": "application/json", "X-Keenable-Title": "EvoFlow"}
+        headers = {"Content-Type": "application/json", "X-Keenable-Title": "Pivot"}
         if api_key:
             headers["X-API-Key"] = api_key
         endpoint = _KEENABLE_KEYED_ENDPOINT if api_key else _KEENABLE_PUBLIC_ENDPOINT

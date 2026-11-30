@@ -1,4 +1,4 @@
-"""Browser bridge HTTP surface — exposes the EvoFlow browser engine to the
+"""Browser bridge HTTP surface — exposes the Pivot browser engine to the
 node-repl-host kernel bridge (browser-use plugin's ``control-browser`` skill).
 
 Commands use the ZCode browser command contract verbatim (``method`` + payload
@@ -44,7 +44,7 @@ router = APIRouter(prefix="/api/browser", tags=["browser-bridge"], dependencies=
 
 
 class BrowserExecuteRequest(BaseModel):
-    command: dict[str, Any] = Field(..., description="EvoFlow browser command (method + payload fields)")
+    command: dict[str, Any] = Field(..., description="Pivot browser command (method + payload fields)")
     threadId: str | None = Field(default=None, description="Optional engine session key")
 
 

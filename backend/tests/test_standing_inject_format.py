@@ -19,11 +19,11 @@ _DENSE = """v1
 
 ## What's in Memory
 
-### D:/dev/github/EvoFlow
+### D:/dev/github/Pivot
 
 #### 2026-11-04
 
-- EvoFlow 生图网关: media.credentials, openai-image, b64_json
+- Pivot 生图网关: media.credentials, openai-image, b64_json
   - desc: long prose that must not stay in inject
   - learnings: retry once on do_request_failed
 - craft/evopanel-page-redesign.md

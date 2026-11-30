@@ -37,7 +37,7 @@ PATTERNS = [
      re.compile(r"(C:\\\\Users\\\\|/Users/[a-z]+/|/home/[a-z]+/)", re.I)),
     ("P-002", "多重互不兼容的 identity", "L1", "HIGH", "_check_identity_conflict"),
     ("P-003", "虚构的 skill 工具调用语法", "L1", "HIGH",
-     # NOTE: read("skill:...") 是 EvoFlow 真实 skill URI，不误报。
+     # NOTE: read("skill:...") 是 Pivot 真实 skill URI，不误报。
      # <skill:.../> 是未实现的标签语法，应命中。
      re.compile(r"<skill:[a-z_-]+/>", re.I)),
     ("P-004", "未声明的裁决链", "L1", "HIGH", "_check_decision_chain"),
@@ -55,7 +55,7 @@ PATTERNS = [
 # identity 关键词聚类（任一层包含 ≥2 个不同聚类 → 命中 P-002）。
 # `IDENTITY_ANCHORS` 是显式身份锚点模板（如 ``{{agent_name}}``），它出现时
 # 强制视为单一身份，即使伴随公司/产品名称也不报警——这是 P-002 的安全带。
-# EvovexAI / EvoFlow助手 等只在没有 anchor 时才算冲突集群。
+# EvovexAI / Pivot助手 等只在没有 anchor 时才算冲突集群。
 IDENTITY_ANCHORS = [
     r"\{\s*agent_name\s*\}",
     r"\{\s*role_name\s*\}",
@@ -65,7 +65,7 @@ IDENTITY_ANCHORS = [
 IDENTITY_ANCHOR_RE = re.compile("|".join(IDENTITY_ANCHORS), re.IGNORECASE)
 IDENTITY_CLUSTERS = {
     "EvovexAI": ["EvovexAI", "evovex"],
-    "EvoFlow_Product": ["EvoFlow助手", "EvoFlow 产品", "EvoFlow 助手"],
+    "Pivot_Product": ["Pivot助手", "Pivot 产品", "Pivot 助手"],
     "Orchestrator": ["编排伙伴", "任务编排", "派岗"],
     "Generic_Assistant": ["超级助手", "通用 Agent", "编程助手"],
     "Cursor": ["Cursor", "Cursor IDE"],
@@ -276,7 +276,7 @@ def _check_length(text: str, file_path: str) -> Iterable[dict]:
 def _check_redundancy(text: str, file_path: str) -> Iterable[dict]:
     """检测 '我是谁' 类身份描述出现在 L2/L3（关键词命中而非路径命中）。
 
-    EvovexAI/EvoFlow 这种仓库名是合法 token，不该误报。
+    EvovexAI/Pivot 这种仓库名是合法 token，不该误报。
     """
     # 身份描述模式：我/你是 + 名词、隶属/属于 + 公司
     identity_pat = re.compile(

@@ -360,11 +360,11 @@ def create_app(*, defer_routers: bool = True) -> FastAPI:
     startup_set_meta(defer_routers=defer_routers, frozen=bool(getattr(sys, "frozen", False)))
 
     app = FastAPI(
-        title="EvoFlow API Gateway",
+        title="Pivot API Gateway",
         description="""
-## EvoFlow API Gateway
+## Pivot API Gateway
 
-Control-plane API for EvoFlow — a native Agent Runtime for long-running Agent Teams
+Control-plane API for Pivot — a native Agent Runtime for long-running Agent Teams
 (plan → execute → recover → deliver) with sandboxed tools and observability.
 
 ### Features
@@ -413,7 +413,7 @@ This gateway provides custom endpoints for models, MCP configuration, skills, ar
             },
             {
                 "name": "threads",
-                "description": "Manage EvoFlow thread-local filesystem data",
+                "description": "Manage Pivot thread-local filesystem data",
             },
             {
                 "name": "agents",

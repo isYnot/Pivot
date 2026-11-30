@@ -5,7 +5,7 @@
  * parentSessionId / sessionId），读取时按当前 scope 过滤；`git`、`developer-tools`
  * 这类是 workspace 全局，任何对话都能看见。
  *
- * EvoFlow 的 store 是"当前会话整表"，所以这里的 scope 决定两件事：
+ * Pivot 的 store 是"当前会话整表"，所以这里的 scope 决定两件事：
  * 1. 创建时是否自动冻结当前会话归属（避免"忘了传 sessionKey → 对所有会话可见"）；
  * 2. 切会话换表时是否保留（workspace 级面板不参与会话隔离）。
  *

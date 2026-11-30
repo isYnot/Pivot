@@ -91,9 +91,9 @@ def test_file_kind_translates_backslashes_like_frontend() -> None:
     """后端 id 必须与前端 normalizePathId 逐字一致：反斜杠一律转正斜杠。"""
     from evoflow.tools.builtins.stage_tool import apply_right_panel
 
-    out = apply_right_panel(action="show", kind="file", data={"path": r"D:\dev\github\EvoFlow\README.md"})
+    out = apply_right_panel(action="show", kind="file", data={"path": r"D:\dev\github\Pivot\README.md"})
     assert out.get("ok") is True
-    assert out["surface"]["id"] == "D:/dev/github/EvoFlow/README.md"
+    assert out["surface"]["id"] == "D:/dev/github/Pivot/README.md"
 
 
 def test_asset_kind_builds_entity_scoped_id() -> None:

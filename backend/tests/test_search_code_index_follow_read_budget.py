@@ -69,7 +69,7 @@ def test_卡住时按预算截断且文案诚实(monkeypatch: pytest.MonkeyPatch
     t = time.perf_counter()
     out = m._follow_read_with_timeout(
         data={"hits": [], "symbols": []},
-        read_root="D:/dev/github/EvoFlow",
+        read_root="D:/dev/github/Pivot",
         thread_id=None,
         read_offset=0,
         read_limit=2,
@@ -98,7 +98,7 @@ def test_正常路径不受影响() -> None:
         fr2.follow_read_after_search = _fast
         out = m._follow_read_with_timeout(
             data={"hits": [], "symbols": []},
-            read_root="D:/dev/github/EvoFlow",
+            read_root="D:/dev/github/Pivot",
             thread_id=None,
             read_offset=0,
             read_limit=2,

@@ -1,4 +1,4 @@
-"""Plugin management service — the EvoFlow port of ZCode's plugin management.
+"""Plugin management service — the Pivot port of ZCode's plugin management.
 
 Implements the same operation set as the ZCode CLI plugin adapters
 (marketplace add/remove/refresh, install with dependency closure,
@@ -119,7 +119,7 @@ class PluginManagementService:
                     id=EVOFLOW_OFFICIAL_PLUGIN_MARKETPLACE,
                     source={"source": "settings"},
                     name=EVOFLOW_OFFICIAL_PLUGIN_MARKETPLACE,
-                    description=str(manifest_raw.get("description") or "EvoFlow 官方插件市场"),
+                    description=str(manifest_raw.get("description") or "Pivot 官方插件市场"),
                     addedAt=now,
                     lastUpdated=now,
                     pluginCount=official_count,

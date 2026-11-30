@@ -1,8 +1,8 @@
 /**
- * EvoFlow 草稿首页问候（新对话空态）。
+ * Pivot 草稿首页问候（新对话空态）。
  *
  * 为什么不直接用 vendor 树的 `@zcode/ui/v4/ConversationDraftEmptyState`：
- * 那个组件自带 ZCode 的「Z」字 Logo 作为绝对定位背景层。EvoFlow 是独立产品，
+ * 那个组件自带 ZCode 的「Z」字 Logo 作为绝对定位背景层。Pivot 是独立产品，
  * 不该在自家平台上露出上游产品的品牌图形，因此这里只复刻「按时刻换档的时间问候语 +
  * 按可用宽度自适应字号」这两件真正需要的交互，背景层不渲染。
  *

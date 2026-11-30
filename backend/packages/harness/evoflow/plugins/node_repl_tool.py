@@ -54,15 +54,15 @@ _DISPLAY_MARKER_PREFIX = "{evoflow-cua-display:"
 _FRAME_INTEGRITY_META_KEY = "zcode.cua/official-frame-integrity-v1"
 
 # ZCode control-browser 要求首轮 dump browser.documentation()；上游全文常 30–40KB。
-# EvoFlow 单 WebView，完整 api.json/workflow 对模型是协议税。阈值以上替换为短指南；
+# Pivot 单 WebView，完整 api.json/workflow 对模型是协议税。阈值以上替换为短指南；
 # agent.documentation.get("screenshots"|"recording"|…) 小文档不触达此路径。
 _BROWSER_DOCS_DUMP_MIN_CHARS = 6000
 _EVOFLOW_COMPACT_BROWSER_DOCS = """# Selected Browser
-- Name: EvoFlow WebView
+- Name: Pivot WebView
 - Type: iab
 - ID: evoflow-webview
 
-EvoFlow compact API guide (full ZCode dump omitted — this is the complete host guide).
+Pivot compact API guide (full ZCode dump omitted — this is the complete host guide).
 
 ## Fast path (prefer one js cell)
 1. **`globalThis.browser` and `globalThis.tab` already exist — they are injected before your code
@@ -96,7 +96,7 @@ Do not call read on screenshots already staged into chat context.
 
 
 def _maybe_compact_browser_docs_dump(text: str) -> str:
-    """Replace oversized ``browser.documentation()`` dumps with the EvoFlow compact guide."""
+    """Replace oversized ``browser.documentation()`` dumps with the Pivot compact guide."""
     if len(text) < _BROWSER_DOCS_DUMP_MIN_CHARS:
         return text
     if "# Selected Browser" not in text:

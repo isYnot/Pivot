@@ -95,7 +95,7 @@ export function WorkflowRunDigest({
   const run = summary?.run;
   const [expanded, setExpanded] = useState(true);
 
-  // EvoFlow collab 投影常不带 CreateWorkflow 发起图：从 run.nodes/actors 反推站台，
+  // Pivot collab 投影常不带 CreateWorkflow 发起图：从 run.nodes/actors 反推站台，
   // 否则 hasRail=false → 点标题不展开、下面也没有时间线。
   const resolvedGraph = useMemo(() => {
     if (graph !== undefined && graph.steps.length > 0) return graph;

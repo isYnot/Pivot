@@ -13,7 +13,7 @@ export function usePluginStoreOrder(enabled = true) {
   const generation = useRef(0);
   const refresh = useCallback(
     async (forceRefresh = false) => {
-      // EvoFlow V4 只挂 partial Services（无 clientConfigService）；行内编辑 Mention 仍会挂到这里。
+      // Pivot V4 只挂 partial Services（无 clientConfigService）；行内编辑 Mention 仍会挂到这里。
       if (!service?.getSnapshot) {
         return;
       }

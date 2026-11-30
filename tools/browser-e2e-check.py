@@ -11,7 +11,7 @@
 3. 导航到百度首页（校验 url/title 回传）
 4. 二次导航到搜索页（校验嵌套 params 命令形状）
 5. 引擎截屏（base64 解码非空、非纯白，证明页面真实渲染）
-6. 窗口纪律：枚举 EvoFlow 窗口，统计可见的浏览器窗口数量
+6. 窗口纪律：枚举 Pivot 窗口，统计可见的浏览器窗口数量
 7. ANOMALY 检查：统一日志自上次标记后不得出现窗口违规
 
 全部通过打印 PASS，任何一步失败打印 FAIL 并指出证据行。
@@ -64,7 +64,7 @@ def anomalies_since(since_bytes: int) -> list[str]:
 
 
 def visible_browser_windows() -> list[str]:
-    """复用取证脚本的窗口枚举，数可见的 EvoFlow Browser。"""
+    """复用取证脚本的窗口枚举，数可见的 Pivot Browser。"""
     ps = subprocess.run(
         ["python", str(REPO / "tools" / "browser-window-diag.py"), "--tail", "0"],
         capture_output=True, text=True, timeout=120, encoding="utf-8", errors="replace",
@@ -72,7 +72,7 @@ def visible_browser_windows() -> list[str]:
     return [
         ln.strip()
         for ln in ps.stdout.splitlines()
-        if "EvoFlow Browser" in ln and "vis=True" in ln
+        if "Pivot Browser" in ln and "vis=True" in ln
     ]
 
 

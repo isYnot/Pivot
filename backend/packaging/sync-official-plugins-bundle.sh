@@ -176,7 +176,7 @@ for child in sorted(dest.iterdir()):
     plugins.append(meta)
 payload = {
     "name": "evoflow-plugins-official",
-    "description": "EvoFlow official plugins (packaged with the installer).",
+    "description": "Pivot official plugins (packaged with the installer).",
     "plugins": plugins,
 }
 (dest / "marketplace.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -1,8 +1,8 @@
-# EvoFlow Backend Architecture
+# Pivot Backend Architecture
 
 This document defines the backend's layering rules and the guardrails that keep
 it from regressing. It accompanies the review
-(`outputs/2026-09-13-EvoFlow架构评估与治理方案.md`, 2026-09-13).
+(`outputs/2026-09-13-Pivot架构评估与治理方案.md`, 2026-09-13).
 
 ## Layering
 
@@ -86,7 +86,7 @@ register_event_broadcaster(broadcaster)
 
 ## Remediation status
 
-Track progress against `outputs/2026-09-13-EvoFlow架构评估与治理方案.md`:
+Track progress against `outputs/2026-09-13-Pivot架构评估与治理方案.md`:
 
 - [x] Phase 0 — rules + CI guard (`scripts/arch_ban_app_imports.py` + baseline, 60 entries)
 - [ ] Phase 1 — port the 49 `app.gateway` + 11 `app.channels` imports to `evoflow/runtime/`

@@ -41,7 +41,7 @@ class ChatCompletionsRequest(BaseModel):
 
 @router.get("/models")
 async def list_models() -> dict[str, Any]:
-    """List EvoFlow-configured models in OpenAI ``/v1/models`` shape."""
+    """List Pivot-configured models in OpenAI ``/v1/models`` shape."""
     return list_configured_models_openai()
 
 

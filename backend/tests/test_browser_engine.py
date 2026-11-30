@@ -810,13 +810,13 @@ def test_screenshot_fullpage_sets_capture_beyond_viewport(bridge, monkeypatch, e
 
 
 # ---------------------------------------------------------------------------
-# E2E: real desktop bridge (opt-in — requires the EvoFlow desktop app running)
+# E2E: real desktop bridge (opt-in — requires the Pivot desktop app running)
 # ---------------------------------------------------------------------------
 
 
 @pytest.mark.skipif(
     not __import__("os").getenv("EVOFLOW_DESKTOP_E2E"),
-    reason="Requires the EvoFlow desktop app (set EVOFLOW_DESKTOP_E2E=1)",
+    reason="Requires the Pivot desktop app (set EVOFLOW_DESKTOP_E2E=1)",
 )
 def test_engine_end_to_end_navigate_snapshot_click():
     from evoflow.tools.builtins.browser_engine import get_browser_engine
@@ -824,7 +824,7 @@ def test_engine_end_to_end_navigate_snapshot_click():
     engine = get_browser_engine()
     tid = "pytest-engine-e2e"
     page = (
-        "data:text/html,<h1>Hello EvoFlow</h1>"
+        "data:text/html,<h1>Hello Pivot</h1>"
         '<button id="btn" onclick="document.getElementById(\'out\').textContent=\'clicked\'">Click me</button>'
         '<input id="in" placeholder="type here"/>'
         '<div id="out"></div>'

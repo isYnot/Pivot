@@ -206,19 +206,19 @@ def test_find_files_by_glob_pattern(tmp_path):
 def test_from_bash_posix_path_drive_forms():
     """Git Bash /d/... and WSL /mnt/d/... → D:/... on Windows; virtual mounts untouched."""
     if sys.platform != "win32":
-        assert from_bash_posix_path("/d/dev/github/EvoFlow") == "/d/dev/github/EvoFlow"
-        assert from_bash_posix_path("/mnt/d/dev/github/EvoFlow") == "/mnt/d/dev/github/EvoFlow"
+        assert from_bash_posix_path("/d/dev/github/Pivot") == "/d/dev/github/Pivot"
+        assert from_bash_posix_path("/mnt/d/dev/github/Pivot") == "/mnt/d/dev/github/Pivot"
         return
 
-    assert from_bash_posix_path("/d/dev/github/EvoFlow/outputs/a.txt") == "D:/dev/github/EvoFlow/outputs/a.txt"
+    assert from_bash_posix_path("/d/dev/github/Pivot/outputs/a.txt") == "D:/dev/github/Pivot/outputs/a.txt"
     assert from_bash_posix_path("/mnt/c/Users/admin/file.txt") == "C:/Users/admin/file.txt"
     # Must not rewrite virtual mounts or multi-letter POSIX roots
     assert from_bash_posix_path("/mnt/user-data/outputs/a.txt") == "/mnt/user-data/outputs/a.txt"
     assert from_bash_posix_path("/mnt/skills/public/x/SKILL.md") == "/mnt/skills/public/x/SKILL.md"
     assert from_bash_posix_path("/dev/null") == "/dev/null"
     # Round-trip with to_bash_posix_path preserves path component case
-    win = r"D:\dev\github\EvoFlow\outputs\a.txt"
-    assert from_bash_posix_path(to_bash_posix_path(win)).replace("\\", "/") == "D:/dev/github/EvoFlow/outputs/a.txt"
+    win = r"D:\dev\github\Pivot\outputs\a.txt"
+    assert from_bash_posix_path(to_bash_posix_path(win)).replace("\\", "/") == "D:/dev/github/Pivot/outputs/a.txt"
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Git Bash drive translation is Windows-only")

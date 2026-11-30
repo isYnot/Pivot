@@ -9,7 +9,7 @@ import net from 'node:net'
 
 const GW_PORT = 8012
 const VITE_PORT = 1521
-const REPO = 'D:/dev/github/EvoFlow'
+const REPO = 'D:/dev/github/Pivot'
 const PANEL = `${REPO}/evopanel`
 // Per-profile dev stack: when the user runs `node scripts/ensure-stack.mjs` we
 // pin the dev profile so the dev gateway's runtime state, EVOFLOW_HOME, and

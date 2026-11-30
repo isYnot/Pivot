@@ -51,7 +51,7 @@ async def stream_paint_status(on: int | None = Query(default=None)) -> dict[str,
     enabled_env = os.environ.get("EVOFLOW_STREAM_PAINT_TELEMETRY", "").strip().lower()
     if enabled_env in ("0", "false", "no", "off"):
         return {"on": False}
-    # default: enable for Tauri dev (EvoFlow default mode)
+    # default: enable for Tauri dev (Pivot default mode)
     return {"on": True}
 
 

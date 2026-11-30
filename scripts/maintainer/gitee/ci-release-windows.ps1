@@ -149,7 +149,7 @@ try {
     if ($py) {
         & python (Join-Path $RepoRoot "scripts\ci\build-release-body.py") $ver $notesPath
     }
-    $body = "EvoFlow $ver (Gitee independent Windows build)`n`nInstaller: $installerUrl"
+    $body = "Pivot $ver (Gitee independent Windows build)`n`nInstaller: $installerUrl"
     if ((Test-Path -LiteralPath $notesPath) -and ((Get-Item $notesPath).Length -gt 0)) {
         $body = [System.IO.File]::ReadAllText($notesPath, [System.Text.Encoding]::UTF8)
         $body = "$body`n`n---`nInstaller (CDN): $installerUrl`n"
@@ -173,4 +173,4 @@ finally {
 
 Write-Host "Done Gitee Windows release $tag" -ForegroundColor Green
 Write-Host "  CDN/setup: $installerUrl"
-Write-Host "  Manifest:  https://gitee.com/evovexai/EvoFlow/raw/main/update/latest.json"
+Write-Host "  Manifest:  https://gitee.com/evovexai/Pivot/raw/main/update/latest.json"

@@ -176,7 +176,7 @@ function InlineMediaContent({
 }
 
 function InlineImageContent({ preview }: { preview: ImageCodeViewerSource }) {
-  // EvoFlow V4 宿主无 ServiceProvider：不能 useServices()，否则展开图片工具卡会拖垮 timeline。
+  // Pivot V4 宿主无 ServiceProvider：不能 useServices()，否则展开图片工具卡会拖垮 timeline。
   const services = useOptionalServices();
   const fileService = services?.fileService ?? null;
   const { intl } = useZCodeIntl();

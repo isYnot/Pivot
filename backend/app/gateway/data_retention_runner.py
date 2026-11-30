@@ -182,7 +182,7 @@ def run_retention_once() -> dict[str, Any]:
 
 
 def _run_wal_checkpoint_all(*, truncate: bool = False) -> dict[str, Any]:
-    """Run ``PRAGMA wal_checkpoint`` on all EvoFlow SQLite databases.
+    """Run ``PRAGMA wal_checkpoint`` on all Pivot SQLite databases.
 
     常规整点用 PASSIVE（不阻塞写入方；LG 每 superstep put / telemetry 持续写时
     TRUNCATE 要么让写排队、要么自己失败形成「膨胀→TRUNCATE→挤压写」循环）。

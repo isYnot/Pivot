@@ -113,16 +113,16 @@ $tauriCliJs = Join-Path $EvoPanelDir 'node_modules/@tauri-apps/cli/tauri.js'
 if (-not (Test-Path -LiteralPath $tauriCliJs)) {
     if ($InstallEvoPanel) {
         Write-Host ""
-        Write-Host "[EvoFlow] EvoPanel node_modules missing; running npm ci in:" -ForegroundColor Cyan
+        Write-Host "[Pivot] EvoPanel node_modules missing; running npm ci in:" -ForegroundColor Cyan
         Write-Host "          $EvoPanelDir" -ForegroundColor DarkGray
         Push-Location -LiteralPath $EvoPanelDir
         try {
             $prevCi = $env:CI
             if ($prevCi) {
-                Write-Host "[EvoFlow] Temporarily unsetting CI=$prevCi so npm shows progress (restored after npm ci)." -ForegroundColor DarkYellow
+                Write-Host "[Pivot] Temporarily unsetting CI=$prevCi so npm shows progress (restored after npm ci)." -ForegroundColor DarkYellow
                 Remove-Item Env:CI -ErrorAction SilentlyContinue
             }
-            Write-Host "[EvoFlow] npm will print many lines (verbose). Spinner alone means extract/write is busy." -ForegroundColor DarkGray
+            Write-Host "[Pivot] npm will print many lines (verbose). Spinner alone means extract/write is busy." -ForegroundColor DarkGray
             try {
                 & npm ci --progress=true --loglevel verbose
                 if ($LASTEXITCODE -ne 0) {

@@ -1,5 +1,5 @@
 /**
- * WebSocket-backed ITerminalService for EvoFlow ChatApp.
+ * WebSocket-backed ITerminalService for Pivot ChatApp.
  * Talks to gateway `/api/workspaces/pty` (ZCode side-pane terminal parity).
  */
 import { Emitter } from '@zcode/rpc'

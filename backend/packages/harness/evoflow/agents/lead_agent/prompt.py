@@ -752,7 +752,7 @@ def _normalize_prompt_body_for_dedupe(text: str) -> str:
     """Normalize soul / system_prompt bodies so near-duplicates collapse.
 
     Production often stores the same duty text twice with tiny diffs
-    (``# EvoFlow`` vs ``EvoFlow``, bold markers, blank lines). Exact-string
+    (``# Pivot`` vs ``Pivot``, bold markers, blank lines). Exact-string
     equality then injects both ``<soul>`` and ``<agent_system_prompt>`` —
     the model hears the same identity three times with ``<role>``.
     """

@@ -215,12 +215,12 @@ def build_plugin_injection_block(
         return ""
     intro = (
         "<plugin_injection>\n"
-        "The following EvoFlow plugins are activated by the user. Component metadata\n"
+        "The following Pivot plugins are activated by the user. Component metadata\n"
         "(including skill descriptions) is listed below — read those descriptions when\n"
         "choosing how to operate. When you need the full steps, open the skill via\n"
         "\"skill:<name>\" (read/terminal). Command markdown bodies are inlined only for\n"
         "commands the user invokes via \"/name\" in this turn's message.\n"
-        "用户启用了以下 EvoFlow 插件。下方已给出组件元数据（含技能 description）："
+        "用户启用了以下 Pivot 插件。下方已给出组件元数据（含技能 description）："
         "需要判断怎么用时先看描述；需要完整步骤时再用 \"skill:<名称>\" 读取 SKILL.md。"
         "仅当用户本轮消息以 \"/命令名\" 调用某命令时，该命令正文才会内联给出。\n"
     )
@@ -228,7 +228,7 @@ def build_plugin_injection_block(
     if any(pid.startswith("browser-use") or "browser-use" in pid for pid, _ in resolved):
         browser_hint = (
             "\n<evoflow_browser_runtime>\n"
-            "EvoFlow ships a single in-app WebView (one tab). The host already injects "
+            "Pivot ships a single in-app WebView (one tab). The host already injects "
             "`globalThis.browser` and `globalThis.tab` into every js cell — "
             "do NOT write bootstrap boilerplate (pathToFileURL / setupBrowserRuntime / getForUrl / "
             "tabs.list / tabs.get): that block costs ~68ms and ~460 chars on every call and is the "
@@ -245,7 +245,7 @@ def build_plugin_injection_block(
             "`tabs.list()[0].id` (`tab-0`) differ and are NOT interchangeable; never feed a "
             "list() id back into tabs.get() as a check. Screenshots are already on the tool card "
             "and staged into context — do NOT call read on those images again.\n"
-            "EvoFlow 只有一个内置浏览器页。宿主已把 `globalThis.browser` 与 `globalThis.tab`"
+            "Pivot 只有一个内置浏览器页。宿主已把 `globalThis.browser` 与 `globalThis.tab`"
             "注入每个 js cell —— **不要写 bootstrap 前言**"
             "（pathToFileURL / setupBrowserRuntime / getForUrl / tabs.list / tabs.get），"
             "那段每调用要花约 68ms 与 460 字符，是本工具最大的一处重复浪费。"

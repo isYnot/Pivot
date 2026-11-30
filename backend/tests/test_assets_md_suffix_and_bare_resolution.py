@@ -9,7 +9,7 @@
         例：'系统优化清单-按可证伪性排序'（盘上有 memory/episodic/…md）
     类③ 探针 / 绝对路径 / 明确越界 ..................... 6 条
         例：'outputs/_perf_probe_w.md'、'memory/_inbox/probe_lat_r1.md'、
-            'D:/dev/github/EvoFlow/../检索效果AB的池规模口径.md'
+            'D:/dev/github/Pivot/../检索效果AB的池规模口径.md'
 
 两类真缺陷（类③ 拒得对，不动）：
 
@@ -168,7 +168,7 @@ def test_补上kind后同一条入参必须写成功(asset_home: Path) -> None:
     [
         "outputs/_perf_probe_w.md",
         "memory/_inbox/probe_lat_r1.md",
-        "D:/dev/github/EvoFlow/../检索效果AB的池规模口径.md",
+        "D:/dev/github/Pivot/../检索效果AB的池规模口径.md",
     ],
 )
 def test_反证_越界路径必须继续被拒(asset_home: Path, path: str) -> None:

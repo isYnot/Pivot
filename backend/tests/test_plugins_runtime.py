@@ -59,8 +59,8 @@ def test_build_plugin_injection_block_is_metadata_only(storage_root: Path) -> No
     assert block.startswith("<plugin_injection>")
     assert '<plugin id="hello-command@evoflow-plugins-official">' in block
     # Commands ship as metadata lines (name + description), not bodies.
-    assert '<command name="hello" description="打一声来自 EvoFlow 插件体系的招呼" />' in block
-    assert "你好，这是来自 EvoFlow 插件 hello-command 的问候" not in block
+    assert '<command name="hello" description="打一声来自 Pivot 插件体系的招呼" />' in block
+    assert "你好，这是来自 Pivot 插件 hello-command 的问候" not in block
     # Skills ship as name/location/description metadata — never SKILL.md bodies.
     assert '<skill name="greeting" location="skill:greeting"' in block
     assert "由插件体系在安装后自动发现" not in block
@@ -74,14 +74,14 @@ def test_invoked_command_body_is_inlined(storage_root: Path) -> None:
         user_message="/hello 打个招呼",
     )
     assert '<command name="hello" invoked="true">' in block
-    assert "你好，这是来自 EvoFlow 插件 hello-command 的问候" in block
+    assert "你好，这是来自 Pivot 插件 hello-command 的问候" in block
     # Skills stay metadata-only even when commands are invoked.
     assert "由插件体系在安装后自动发现" not in block
     # URLs and paths must not count as command invocations.
     block = build_plugin_injection_block(
         ["hello-command"], storage_root, user_message="see https://x/hello and D:\\a\\hello"
     )
-    assert "你好，这是来自 EvoFlow 插件 hello-command 的问候" not in block
+    assert "你好，这是来自 Pivot 插件 hello-command 的问候" not in block
 
 
 def test_build_plugin_injection_block_respects_disabled(storage_root: Path) -> None:

@@ -160,7 +160,7 @@ def _knowledge_tool_risk(args: dict[str, Any] | None) -> str:
 
 # ── MCP 工具风险分级（对齐 ZCode 权限类别）──────────────────
 # ZCode 把 node_repl（Browser Use / Computer Use 共用内核，任意 JS 全权执行）划为
-# high risk ≙ Bash、走 workspace 审批。EvoFlow 此前 MCP 工具落默认 RISK_AUTO 直接
+# high risk ≙ Bash、走 workspace 审批。Pivot 此前 MCP 工具落默认 RISK_AUTO 直接
 # 执行；这里补上分级：node_repl → confirm（每次确认），其余外部 MCP → session
 # （每会话首次使用确认，授权后复用），显式放行名单走环境变量。
 _MCP_TOOL_NAME_PREFIX = "mcp__"

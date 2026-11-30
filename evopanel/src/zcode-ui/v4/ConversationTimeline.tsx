@@ -111,7 +111,7 @@ const COMPOSER_MESSAGE_MASK_FADE_PX = 24;
 /** sticky bottomDock 叠在滚动视口内时，为 composer 预留的透明高度。 */
 const COMPOSER_MESSAGE_MASK_TRANSPARENT_HEIGHT_PX = 96;
 /**
- * EvoFlow 单栏把 composer 挂在 HostStack 外稳定槽时没有 sticky 叠层，
+ * Pivot 单栏把 composer 挂在 HostStack 外稳定槽时没有 sticky 叠层，
  * 只需很短的底边淡出；再用 96px 会在输入框上方留出一大块「空白阴影」。
  */
 const COMPOSER_MESSAGE_MASK_TRANSPARENT_HEIGHT_EXTERNAL_PX = 20;
@@ -358,7 +358,7 @@ interface ConversationTimelineProps {
   onSearchResultHighlightDone?: (requestId: number) => void;
   sessionPhase?: SessionPhase;
   /**
-   * 与右下角停止按钮同源（EvoFlow selectedTurnBusy）。
+   * 与右下角停止按钮同源（Pivot selectedTurnBusy）。
    * 末轮「工作中」齿轮跟此信号对齐，避免停按钮亮着而左下角齿轮熄灭。
    */
   sessionBusy?: boolean;
@@ -717,7 +717,7 @@ function ConversationTimelineImpl({
   }, [sessionKey]);
 
   useEffect(() => {
-    // EvoFlow：补拉不看 864 宽（主栏常更窄）；ZCode 原 helper 用宽门闸避免手机远控白拉。
+    // Pivot：补拉不看 864 宽（主栏常更窄）；ZCode 原 helper 用宽门闸避免手机远控白拉。
     if (
       hideTurnNavigator ||
       !canLoadOlder ||
@@ -1385,7 +1385,7 @@ function ConversationTimelineImpl({
         return;
       }
 
-      // 有 sticky bottomDock：按 composer 高度留透明带；无 dock（EvoFlow 外置稳定槽）
+      // 有 sticky bottomDock：按 composer 高度留透明带；无 dock（Pivot 外置稳定槽）
       // 只留很短底边淡出，避免输入框上方一大块空白阴影。
       const transparentHeightPx = bottomDock
         ? COMPOSER_MESSAGE_MASK_TRANSPARENT_HEIGHT_PX

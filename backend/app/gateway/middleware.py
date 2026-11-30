@@ -66,7 +66,7 @@ def _header_raw_pairs(headers: Any) -> list[tuple[bytes, bytes]]:
     ``starlette.datastructures.Headers`` keeps raw key bytes as-is. ``keys()``
     returns that original casing, but ``__getitem__`` lowercases the lookup and
     byte-compares against the stored key — so Title-Case stored keys make
-    ``dict(headers)`` raise ``KeyError`` (see EvovexAI/EvoFlow#93).
+    ``dict(headers)`` raise ``KeyError`` (see EvovexAI/Pivot#93).
     """
     if headers is None:
         return []

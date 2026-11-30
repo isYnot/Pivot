@@ -240,7 +240,7 @@ RIGHT_PANEL_KINDS: Final[tuple[dict[str, Any], ...]] = (
             "path 传绝对路径或相对工作区根的路径；媒体类型按扩展名自动分流。"
             "要看资产库里的资产请用 kind=asset；要指定语言着色/行级定位用 kind=codeViewer。"
         ),
-        example={"kind": "file", "data": {"path": "D:/dev/github/EvoFlow/README.md"}},
+        example={"kind": "file", "data": {"path": "D:/dev/github/Pivot/README.md"}},
     ),
     _kind(
         kind="asset",

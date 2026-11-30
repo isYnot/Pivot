@@ -213,7 +213,7 @@ def test_schema_enforcement_defaults_to_strict():
 
 
 def test_input_schema_coerces_numeric_param_strings():
-    resolved = {"target_count": "4", "topic": "EvoFlow"}
+    resolved = {"target_count": "4", "topic": "Pivot"}
     schema = {
         "type": "object",
         "properties": {
@@ -224,4 +224,4 @@ def test_input_schema_coerces_numeric_param_strings():
     _coerce_resolved_to_input_schema(resolved, schema)
     assert resolved["target_count"] == 4
     assert isinstance(resolved["target_count"], int)
-    assert resolved["topic"] == "EvoFlow"
+    assert resolved["topic"] == "Pivot"

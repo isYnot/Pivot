@@ -1,4 +1,4 @@
-"""Regression for EvovexAI/EvoFlow#93: Title-Case ASGI header keys.
+"""Regression for EvovexAI/Pivot#93: Title-Case ASGI header keys.
 
 ``dict(Headers(...))`` / ``Headers.__getitem__`` KeyError when raw keys are
 Title-Case (e.g. ``Content-Type``), which crashed every ``/runs/stream``.

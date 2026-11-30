@@ -237,7 +237,7 @@ def test_oauth_authorization_code_without_refresh_token_dropped():
 
 
 def test_oauth_missing_token_url_dropped():
-    # Zcode 靠 discovery 拿 token endpoint；EvoFlow 无 discovery → 丢弃而非拒载
+    # Zcode 靠 discovery 拿 token endpoint；Pivot 无 discovery → 丢弃而非拒载
     cfg = McpServerConfig.model_validate(
         {
             "url": "https://x/mcp",

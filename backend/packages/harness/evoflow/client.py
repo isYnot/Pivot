@@ -1,6 +1,6 @@
-"""EvoFlowClient — Embedded Python client for EvoFlow agent system.
+"""EvoFlowClient — Embedded Python client for Pivot agent system.
 
-Provides direct programmatic access to EvoFlow's agent capabilities
+Provides direct programmatic access to Pivot's agent capabilities
 without requiring LangGraph Server or Gateway API processes.
 
 Usage:
@@ -77,9 +77,9 @@ class StreamEvent:
 
 
 class EvoFlowClient:
-    """Embedded Python client for EvoFlow agent system.
+    """Embedded Python client for Pivot agent system.
 
-    Provides direct programmatic access to EvoFlow's agent capabilities
+    Provides direct programmatic access to Pivot's agent capabilities
     without requiring LangGraph Server or Gateway API processes.
 
     Note:

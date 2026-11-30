@@ -1,7 +1,7 @@
 "use strict";
 
 // Official node-repl-host sets process.title to "zcode-node-repl-mcp".
-// That string is the Windows console caption. Keep claiming an EvoFlow title
+// That string is the Windows console caption. Keep claiming an Pivot title
 // because the host assigns its own title after this preload runs.
 const TITLE = "evoflow-node-repl";
 

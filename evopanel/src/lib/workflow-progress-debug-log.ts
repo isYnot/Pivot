@@ -1,13 +1,13 @@
 /**
  * 对话内工作流进度卡 vs 底部「运行中工作流」图标不同步排查。
  *
- * - 控制台过滤：`EvoFlow:workflow-progress`
+ * - 控制台过滤：`Pivot:workflow-progress`
  * - 桌面端落盘：`~/.evoflow/logs/frontend-YYYY-MM-DD.log`（`append_frontend_log`）
  * - 默认关（长会话每帧 join 会打爆主线程 + 14MB/日日志）；开启：
  *   `localStorage.setItem('ef.debug.workflowProgress','1')`
  */
 
-const TAG = '[EvoFlow:workflow-progress]'
+const TAG = '[Pivot:workflow-progress]'
 const LS_KEY = 'ef.debug.workflowProgress'
 
 let seq = 0

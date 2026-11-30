@@ -30,7 +30,7 @@ def main(argv: list[str] | None = None) -> int:
         format="%(asctime)s %(levelname)s [code-index-worker] %(message)s",
         stream=sys.stderr,
     )
-    parser = argparse.ArgumentParser(description="EvoFlow code-index build worker")
+    parser = argparse.ArgumentParser(description="Pivot code-index build worker")
     parser.add_argument("--workspace-root", default=None)
     parser.add_argument("--thread-id", default=None)
     parser.add_argument("--force", action="store_true")

@@ -154,7 +154,7 @@ export function toolCallRowToLegacyNode(row: ToolCallRow): TaskChatToolCallTreeN
       // Agent/Task 行显式桥接，避免失败详情虽已投影却仍只显示一张空卡。
       ...((row.toolName === "Agent" ||
         row.toolName === "Task" ||
-        // EvoFlow 引擎的子代理工具名（大小写不敏感地讲就是 subagent 这一族）。
+        // Pivot 引擎的子代理工具名（大小写不敏感地讲就是 subagent 这一族）。
         String(row.toolName || "").trim().toLowerCase() === "subagent") &&
       row.output?.text
         ? { content: row.output.text }

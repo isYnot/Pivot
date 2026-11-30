@@ -1,6 +1,6 @@
 //! Windows CUA 顶部操作提示 — 对齐 ZCode `windowsCuaOperationIndicator`。
 //!
-//! 当前鼠标所在显示器顶部居中：「EvoFlow 正在操作电脑」。
+//! 当前鼠标所在显示器顶部居中：「Pivot 正在操作电脑」。
 //! 加载 ``cua-glow-overlay.html``（自包含）；显示后强制 HWND_TOPMOST。
 //!
 //! 与 browser_embed 相同：``WebviewWindow::build()`` 返回时 HWND 往往尚未就绪，
@@ -51,7 +51,7 @@ const OVERLAY_LABEL: &str = "cua-glow-0";
 /// 原来是 ZCode 的 250x56（只有一句固定文案，够用）。本轮卡片里多了
 /// 「当前步骤」+「第 N 步」+「解除控制」按钮，按 13px 实测排版需要约 420px：
 ///   主文案 134 + 步骤 104 + 步数 40 + 按钮 62 + 呼吸点 18 + 间隙 36 + 内边距 26
-/// 250px 会把主文案压成「EvoFlow 正在…」，等于没解决用户的问题。
+/// 250px 会把主文案压成「Pivot 正在…」，等于没解决用户的问题。
 /// 高度同理：56 - 上下 padding 18 = 38px，装不下 44px 卡片，会被 overflow 裁掉。
 // 圆形胶囊 HUD：dots + 步骤标题 + 「第 N 步」+ 秒数 + 「解除控制」。
 // 标题要看得见，窗口不能再缩到 280；560 给步骤段约 180px 富余。
@@ -173,7 +173,7 @@ fn overlay_logical_position(app: &tauri::AppHandle) -> Result<LogicalPosition<f6
 /// application is pid Y. action_sent=false`。
 ///
 /// 实测拿到的那句里的 pid Y 就是**面板自己**：`evoflow` 进程，窗口标题
-/// "EvoFlow Computer Use" —— 也就是本文件这个提示条。每次 `cua_glow_overlay_show`
+/// "Pivot Computer Use" —— 也就是本文件这个提示条。每次 `cua_glow_overlay_show`
 /// 里的 `window.show()` 都会把它推成前台（`ShowWindow(SW_SHOW)` 带激活语义），
 /// 于是紧随其后的拖拽/点击全部被判定「目标不在前台」，动作根本没发出去。
 /// 表现就是用户看到的「工具坏了、画图没反应、一直重试」。
@@ -510,7 +510,7 @@ fn foreground_window() -> isize {
 /// node-repl-host 拒绝坐标动作时只回一句 `frontmost application is pid N`，
 /// 光凭 pid 分不清到底是**面板主窗**还是**本提示条**抢的前台，于是前面几轮
 /// 一直在猜。这里把 前台 hwnd / pid / 窗口标题 打进日志，下一次看日志就能定位：
-/// 如果 pid 是本进程且标题是 "EvoFlow Computer Use"，就是本文件这条提示条。
+/// 如果 pid 是本进程且标题是 "Pivot Computer Use"，就是本文件这条提示条。
 #[cfg(target_os = "windows")]
 fn log_foreground(phase: &str) {
     use windows::Win32::Foundation::HWND;
@@ -714,7 +714,7 @@ fn build_glow_window(
         WebviewUrl::App("cua-glow-overlay.html".into()),
     )
     .data_directory(data_dir)
-    .title("EvoFlow Computer Use")
+    .title("Pivot Computer Use")
     .inner_size(OVERLAY_WIDTH, OVERLAY_HEIGHT)
     .position(pos.x, pos.y)
     .decorations(false)

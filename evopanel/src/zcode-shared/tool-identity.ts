@@ -34,7 +34,7 @@ export const ZCODE_KNOWN_TOOL_NAMES = [
   // wire 名就是 snake_case 的 submit_result（仓库里唯一一个），下划线必须字面在场：
   // 未登记时 UI identity 退回 unknown，动态工作流 actor 的提交会落到 raw fallback renderer。
   "submit_result",
-  // EvoFlow 资产工具：统一 read/search/list/profile/note 操作。
+  // Pivot 资产工具：统一 read/search/list/profile/note 操作。
   "assets",
 ] as const;
 
@@ -92,7 +92,7 @@ const TOOL_FAMILY_BY_NAME: Record<ZCodeKnownToolName, ZCodeToolFamily> = {
   CreateWorkflow: "workflow",
   AmendWorkflow: "workflow",
   submit_result: "workflow",
-  // EvoFlow 资产工具：read/search/list/profile/note 以读为主，归 file-read family。
+  // Pivot 资产工具：read/search/list/profile/note 以读为主，归 file-read family。
   assets: "file-read",
 };
 

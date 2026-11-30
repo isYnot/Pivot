@@ -188,7 +188,7 @@ def _main_agent_to_response(include_soul: bool = False) -> AgentResponse:
         _skills = sorted(set(_skills or []) | _plugin_skills)
     return AgentResponse(
         agent_code="main",
-        agent_name=_main_display or "EvoFlow",
+        agent_name=_main_display or "Pivot",
         description=agent_cfg.description if agent_cfg else "",
         model=model,
         tools=_normalize_agent_tools_for_api(agent_cfg.tools if agent_cfg else None),
@@ -440,7 +440,7 @@ def _normalize_agent_name(name: str) -> str:
 
 
 def _agent_requires_external_cli(agent_cfg: AgentConfig) -> bool:
-    """True when capability is delegated to a host CLI/SDK (e.g. Claude Code), not EvoFlow tool/MCP/skills."""
+    """True when capability is delegated to a host CLI/SDK (e.g. Claude Code), not Pivot tool/MCP/skills."""
     code = (agent_cfg.agent_code or "").strip().lower()
     if code == "claude-code":
         return True

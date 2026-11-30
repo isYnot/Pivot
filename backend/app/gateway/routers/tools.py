@@ -369,9 +369,9 @@ async def openapi_spec(
     return {
         "openapi": "3.1.0",
         "info": {
-            "title": "EvoFlow Remote Capability API",
+            "title": "Pivot Remote Capability API",
             "version": "v1",
-            "description": ("External access to EvoFlow platform capabilities. All operations require Authorization: Bearer <access token>."),
+            "description": ("External access to Pivot platform capabilities. All operations require Authorization: Bearer <access token>."),
         },
         "paths": paths,
         "components": {

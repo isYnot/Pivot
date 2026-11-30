@@ -40,7 +40,7 @@ def _api_key() -> str:
     key = dashscope_api_key()
     if not key:
         raise ValueError(
-            "通义万相凭据未配置。请在 EvoFlow → 设置 → 模型 → 生图生视频 → 通义万相 填写并启用。"
+            "通义万相凭据未配置。请在 Pivot → 设置 → 模型 → 生图生视频 → 通义万相 填写并启用。"
         )
     return key
 

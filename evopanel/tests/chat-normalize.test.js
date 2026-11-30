@@ -794,7 +794,7 @@ describe('resolvePrimaryToolCallArgs (via normalizeChatToolPayloadToEntries / ex
       })
       acc += c?.text || ''
     }
-    expect(acc).toBe('EvoFlow 是什么\n\n**EvoFlow**')
+    expect(acc).toBe('Pivot 是什么\n\n**Pivot**')
     expect(stripThinkingTags('\n\n**')).toBe('**')
     expect(stripThinkingTagsPreserveNewlines('\n\n**')).toBe('\n\n**')
   })
@@ -1053,9 +1053,9 @@ describe('extractPathFromToolOutput', () => {
     expect(
       extractPathFromToolOutput(
         'write',
-        'OK: wrote 78 bytes to D:/example/EvoFlow/backend/smoke_test_temp.txt',
+        'OK: wrote 78 bytes to D:/example/Pivot/backend/smoke_test_temp.txt',
       ),
-    ).toBe('D:/example/EvoFlow/backend/smoke_test_temp.txt')
+    ).toBe('D:/example/Pivot/backend/smoke_test_temp.txt')
   })
   it('parses replace and delete OK lines', () => {
     expect(extractPathFromToolOutput('replace', 'OK: Replaced 2 occurrence(s) in src/foo.ts')).toBe(
@@ -1599,7 +1599,7 @@ Read catalog:
       '---',
       'path: skills/public/evoflow-admin/references/product-intro.md',
       'status: draft',
-      'core: EvoFlow 自介绍技能',
+      'core: Pivot 自介绍技能',
       '---',
       '',
       '## 简介',
@@ -1903,8 +1903,8 @@ describe('reasoning timeline history', () => {
 describe('chat image path normalization', () => {
   it('normalizeLocalImagePath converts Windows backslashes', async () => {
     const { normalizeLocalImagePath } = await import('../src/lib/chat-image-src.js')
-    expect(normalizeLocalImagePath('D:\\github\\EvoFlow\\outputs\\cat.png')).toBe(
-      'D:/github/EvoFlow/outputs/cat.png',
+    expect(normalizeLocalImagePath('D:\\github\\Pivot\\outputs\\cat.png')).toBe(
+      'D:/github/Pivot/outputs/cat.png',
     )
   })
 
@@ -1918,10 +1918,10 @@ describe('chat image path normalization', () => {
   it('resolveMediaAssetSrc infers workspace root from absolute path without binding', async () => {
     const { setChatWorkspaceRoot } = await import('../src/lib/chat-workspace-context.js')
     setChatWorkspaceRoot('')
-    const src = resolveMediaAssetSrc('D:/github/EvoFlow/outputs/cat.png')
+    const src = resolveMediaAssetSrc('D:/github/Pivot/outputs/cat.png')
     expect(src).toContain('/api/workspaces/serve-file')
-    expect(src).toContain(encodeURIComponent('D:/github/EvoFlow'))
-    expect(src).toContain(encodeURIComponent('D:/github/EvoFlow/outputs/cat.png'))
+    expect(src).toContain(encodeURIComponent('D:/github/Pivot'))
+    expect(src).toContain(encodeURIComponent('D:/github/Pivot/outputs/cat.png'))
   })
 
   it('resolveChatImageSrc serves abs path under images/ without outputs marker', async () => {
@@ -2026,14 +2026,14 @@ describe('linkifyWorkspaceAtMentions absolute paths', () => {
     const { setChatWorkspaceRoot } = await import('../src/lib/chat-workspace-context.js')
     const { linkifyWorkspaceAtMentions } = await import('../src/lib/workspace-file-mention-display.js')
     const { renderMarkdown } = await import('../src/lib/markdown.js')
-    setChatWorkspaceRoot('D:/dev/github/EvoFlow')
-    const stored = '`@@D:/dev/github/EvoFlow/outputs/smart-employee-test/@@`'
+    setChatWorkspaceRoot('D:/dev/github/Pivot')
+    const stored = '`@@D:/dev/github/Pivot/outputs/smart-employee-test/@@`'
     const linked = linkifyWorkspaceAtMentions(stored)
     expect(linked).toContain('evoflow-file:')
     expect(linked).not.toMatch(/`\[📄/)
     const html = renderMarkdown(`### 交付物位置\n${stored}\n`)
     expect(html).toContain('msg-workspace-file-mention')
-    expect(html).toContain('data-evf-file-path="D:/dev/github/EvoFlow/outputs/smart-employee-test/"')
+    expect(html).toContain('data-evf-file-path="D:/dev/github/Pivot/outputs/smart-employee-test/"')
     expect(html).not.toMatch(/<code>[^<]*evoflow-file/)
     setChatWorkspaceRoot('')
   })
@@ -2260,7 +2260,7 @@ describe('relaxMarkdownLineBreaks', () => {
 
   it('merges split separator chunks and renders partial streaming table', async () => {
     const { renderMarkdownStreaming } = await import('../src/lib/markdown.js')
-    const raw = '**标题：EvoFlow 自动化计划**\n\n| 问题 | 现状 | 改造方向 |\n|------\n|---------|'
+    const raw = '**标题：Pivot 自动化计划**\n\n| 问题 | 现状 | 改造方向 |\n|------\n|---------|'
     const html = renderMarkdownStreaming(raw)
     expect(html).toContain('msg-streaming-table-partial')
     expect(html).toContain('<th>问题</th>')
@@ -2282,9 +2282,9 @@ describe('relaxMarkdownLineBreaks', () => {
     // 这里锁定现行为：`#` 守卫放行 → h1 升级；若后续实现切分器，再回来改此断言。
     const { relaxMarkdownLineBreaks, renderMarkdownStreaming } = await import('../src/lib/markdown.js')
     const raw =
-      '#EvoFlow产品能力全景介绍你好，我是**Evo Assistant**，由 **EvovexAI**开发。'
+      '#Pivot产品能力全景介绍你好，我是**Evo Assistant**，由 **EvovexAI**开发。'
     const relaxed = relaxMarkdownLineBreaks(raw)
-    expect(relaxed).toMatch(/^# EvoFlow产品能力全景介绍/)
+    expect(relaxed).toMatch(/^# Pivot产品能力全景介绍/)
     const html = renderMarkdownStreaming(raw)
     expect(html).toContain('<h1>')
     expect(html).toContain('<strong>Evo Assistant</strong>')
@@ -2485,7 +2485,7 @@ describe('browser-panel-agui', () => {
 describe('zz-debug5 temporary', () => {
   it('probes h1 split behavior', async () => {
     const { relaxMarkdownLineBreaks, renderMarkdownStreaming, renderMarkdown } = await import('../src/lib/markdown.js')
-    const raw = '#EvoFlow产品能力全景介绍你好，我是**Evo Assistant**，由 **EvovexAI**开发。'
+    const raw = '#Pivot产品能力全景介绍你好，我是**Evo Assistant**，由 **EvovexAI**开发。'
     console.log('RELAX:', JSON.stringify(relaxMarkdownLineBreaks(raw)))
     console.log('STREAM:', JSON.stringify(renderMarkdownStreaming(raw)).slice(0, 400))
     console.log('MD:', JSON.stringify(renderMarkdown(raw)).slice(0, 400))

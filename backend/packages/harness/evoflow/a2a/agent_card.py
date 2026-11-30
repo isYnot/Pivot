@@ -86,7 +86,7 @@ def role_to_agent_card(role: ProactiveRole) -> dict[str, Any]:
         "defaultInputModes": ["text/plain"],
         "defaultOutputModes": ["text/plain", "application/json"],
         "skills": skills,
-        # EvoFlow extensions
+        # Pivot extensions
         "department": role.department,
         "workspace": cfg.workspace_path,
         "model": cfg.model_name or "",

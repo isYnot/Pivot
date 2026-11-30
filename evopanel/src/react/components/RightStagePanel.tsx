@@ -171,7 +171,7 @@ function tabTitleOf(tab: RightStageSurface): string {
  * class 对齐 vendored SidePaneTabTrigger chip（等宽收缩 / text-ui-base / bg-hover /
  * data-active:bg-selected / mask 渐隐 / hover 关闭钮 / 中键关闭）。
  * 默认宽于上游 9.75rem：多签 ~12rem、单签 ~16rem（中文标题可读），仍不 grow 满栏。
- * 未直接复用该组件：它强绑 WorkspaceSidePaneTab 判别联合；数据管道保持 EvoFlow 自有。
+ * 未直接复用该组件：它强绑 WorkspaceSidePaneTab 判别联合；数据管道保持 Pivot 自有。
  * 根节点用 div：关闭钮是 button，避免嵌套 button 被生产包改 DOM。
  */
 function StageTabChip({

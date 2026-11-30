@@ -1,22 +1,22 @@
 ---
 name: evoflow-configuration-guide
-description: Use when configuring EvoFlow's extension resources (MCP servers, slash commands, skills, hooks, and plugins) or instruction files such as AGENTS.md. Explains where each resource is configured, the discovery order, precedence, and merge rules, plus guidance on which location to choose. Use when someone asks how to add an MCP server, command, skill, hook, plugin, or AGENTS.md instructions, where a configuration file lives, why a configuration is not taking effect, or needs routing to a specific diagnostic skill.
+description: Use when configuring Pivot's extension resources (MCP servers, slash commands, skills, hooks, and plugins) or instruction files such as AGENTS.md. Explains where each resource is configured, the discovery order, precedence, and merge rules, plus guidance on which location to choose. Use when someone asks how to add an MCP server, command, skill, hook, plugin, or AGENTS.md instructions, where a configuration file lives, why a configuration is not taking effect, or needs routing to a specific diagnostic skill.
 ---
 
-# EvoFlow Configuration Guide
+# Pivot Configuration Guide
 
-EvoFlow supports five types of extension resources, plus AGENTS.md instruction files. This skill is the **map**: it tells you where each resource is configured and how conflicts are resolved. For "something is not working, how do I fix it," follow the routing to the `diagnosing-*` skills at the end.
+Pivot supports five types of extension resources, plus AGENTS.md instruction files. This skill is the **map**: it tells you where each resource is configured and how conflicts are resolved. For "something is not working, how do I fix it," follow the routing to the `diagnosing-*` skills at the end.
 
 ## How things are configured
 
-EvoFlow is a Tauri desktop app with a Python backend (FastAPI gateway). Configuration works at two levels:
+Pivot is a Tauri desktop app with a Python backend (FastAPI gateway). Configuration works at two levels:
 
-- **A person** manages resources through the EvoFlow UI — Settings panels, the `+` menu, and the `/` slash menu in the input box.
+- **A person** manages resources through the Pivot UI — Settings panels, the `+` menu, and the `/` slash menu in the input box.
 - **An agent** repairs configuration by reading and editing the underlying files and SQLite tables directly. The locations and rules below are what an agent uses to find the right file and field.
 
 ## Data root: EVOFLOW_HOME
 
-All EvoFlow data lives under a base directory resolved by `config/data_paths.py`:
+All Pivot data lives under a base directory resolved by `config/data_paths.py`:
 
 1. `EVOFLOW_HOME` environment variable (normalized: if it points to a `data` subdir, ascend one level)
 2. `~/.evoflow` if it exists
@@ -80,7 +80,7 @@ Within each root, `public/` is synced from system source (never overwritten by u
 
 ## Commands: plugin-only
 
-EvoFlow slash commands come from **plugins only** — there is no standalone user command config file. Each plugin's `commands/*.md` files are commands; the filename (without `.md`) is the command name. When a user message starts with `/name`, the command's markdown body is inlined (max 4000 chars).
+Pivot slash commands come from **plugins only** — there is no standalone user command config file. Each plugin's `commands/*.md` files are commands; the filename (without `.md`) is the command name. When a user message starts with `/name`, the command's markdown body is inlined (max 4000 chars).
 
 ## Hooks: plugin manifest + code middlewares
 

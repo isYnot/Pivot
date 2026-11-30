@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# start.sh - Start all EvoFlow development services
+# start.sh - Start all Pivot development services
 #
 # Must be run from the repo root directory.
 
@@ -65,7 +65,7 @@ mkdir -p logs
 
 echo ""
 echo "=========================================="
-echo "  Starting EvoFlow Development Server"
+echo "  Starting Pivot Development Server"
 echo "=========================================="
 echo ""
 if $DEV_MODE; then
@@ -87,7 +87,7 @@ if ! { \
         [ -f backend/config.yaml ] || \
         [ -f config.yaml ]; \
     }; then
-    echo "✗ No EvoFlow config file found."
+    echo "✗ No Pivot config file found."
     echo "  Checked these locations:"
     echo "    - $EVOFLOW_CONFIG_PATH (when EVOFLOW_CONFIG_PATH is set)"
     echo "    - backend/config.yaml"
@@ -175,9 +175,9 @@ echo "✓ Gateway API started on localhost:$GATEWAY_PORT"
 echo ""
 echo "=========================================="
 if $DEV_MODE; then
-    echo "  ✓ EvoFlow development server is running!"
+    echo "  ✓ Pivot development server is running!"
 else
-    echo "  ✓ EvoFlow production server is running!"
+    echo "  ✓ Pivot production server is running!"
 fi
 echo "=========================================="
 echo ""

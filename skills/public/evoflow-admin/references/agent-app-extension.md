@@ -26,7 +26,7 @@
 
 ### 步骤一：建目录 + 写 `evoflow.extension.json`
 
-目录里必须有 `evoflow.extension.json`（这是 EvoFlow 识别应用的**唯一**依据）。
+目录里必须有 `evoflow.extension.json`（这是 Pivot 识别应用的**唯一**依据）。
 页面可以是任何 http 服务（静态页 / dev server / 已在跑的外部服务）。
 
 ```json
@@ -51,9 +51,9 @@
 
 | mode | 含义 | 何时用 |
 |------|------|--------|
-| `none` | 纯远程页面，EvoFlow 不管进程 | 已部署的远程站、公网 URL |
-| `managed` | **EvoFlow 负责启动 + 健康检查** | 本地项目（`npm run dev`、`python -m http.server`）← **本地示例应该用这个** |
-| `external` | 服务由外部自己跑，EvoFlow 只连不管 | 服务已在别处常驻 |
+| `none` | 纯远程页面，Pivot 不管进程 | 已部署的远程站、公网 URL |
+| `managed` | **Pivot 负责启动 + 健康检查** | 本地项目（`npm run dev`、`python -m http.server`）← **本地示例应该用这个** |
+| `external` | 服务由外部自己跑，Pivot 只连不管 | 服务已在别处常驻 |
 
 > **踩坑**：给本地页面演示时图快用 `external`，页面依赖你手工起的后台进程——进程一停应用就白屏，
 > 用户装完得到一个「关机即坏」的应用。本地一律优先 `managed`。
@@ -76,7 +76,7 @@
 
 `stop` 缺省 `process`；按端口收尾可用 `port`。
 
-**任何 mode 下 `ui.entry` 都必须可访问**——`none` / `external` 时 EvoFlow 不替你起服务，地址打不开就是白屏。
+**任何 mode 下 `ui.entry` 都必须可访问**——`none` / `external` 时 Pivot 不替你起服务，地址打不开就是白屏。
 
 ### 步骤三：安装
 

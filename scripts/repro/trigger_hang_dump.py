@@ -3,7 +3,7 @@
 
 Usage (from PowerShell, after gateway is running on default port 8070):
 
-    cd D:\\dev\\github\\EvoFlow\\backend
+    cd D:\\dev\\github\\Pivot\\backend
     $env:PYTHONPATH = '.'
     python ..\\scripts\\repro\\trigger_hang_dump.py
         # Or to inject latency on /api/chat/sessions:

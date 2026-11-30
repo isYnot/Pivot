@@ -33,7 +33,7 @@ export function useChatViewActiveTaskProvider(
   workspacePath: string,
   workspaceIdentity?: string,
 ) {
-  // EvoFlow V4 时间线（含行内编辑 ChatPromptEditor）无 TabStoreProvider；
+  // Pivot V4 时间线（含行内编辑 ChatPromptEditor）无 TabStoreProvider；
   // 硬用 useTabStore 会在点编辑时炸掉。有 Root 时仍可读 active tab identity。
   const activeTabWorkspaceIdentity = useOptionalTabStore((state) => {
     if (!state.activeTabId) {

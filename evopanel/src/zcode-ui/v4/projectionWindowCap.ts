@@ -33,7 +33,7 @@ export const PROJECTION_WINDOW_SOFT_CAP = 100_000;
  * 旧 soft-cap 诊断别名（220）。
  *
  * ZCode 问题导航日常 **无行顶**：`loadAllOlder` 分页到 `!hasMore`。
- * EvoFlow 跟底也不裁窗；本常量仅供历史对照 / 探针，勿再当日常目录停手条件。
+ * Pivot 跟底也不裁窗；本常量仅供历史对照 / 探针，勿再当日常目录停手条件。
  */
 export const PROJECTION_WINDOW_LEGACY_SOFT_CAP = 220;
 

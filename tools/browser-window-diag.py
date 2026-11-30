@@ -4,7 +4,7 @@
     python tools/browser-window-diag.py [--tail 120]
 
 输出三段：
-1. 窗口枚举 —— EvoFlow 进程所有可见窗口的实时矩形（悬浮窗无所遁形）
+1. 窗口枚举 —— Pivot 进程所有可见窗口的实时矩形（悬浮窗无所遁形）
 2. 异常记录 —— logs/plugin-control.log 里全部 ANOMALY 行（含 last_writer 凶手）
 3. 最近时间线 —— 统一日志最后 N 行（三端时间线对齐）
 """
@@ -120,7 +120,7 @@ def main() -> int:
     print("── 1. 窗口枚举 ──")
     pids = evoflow_pids()
     if not pids:
-        print("  EvoFlow 客户端未运行")
+        print("  Pivot 客户端未运行")
     for pid in pids:
         print(f"  进程 {pid}:")
         for line in enumerate_windows(pid):

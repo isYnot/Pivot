@@ -245,7 +245,7 @@ def _make_run_event_sequence(*, with_reasoning: bool = True, with_tool: bool = T
     if with_tool:
         seq += [
             {"type": "TOOL_CALL_START", "toolCallId": f"tc-{run_id}", "toolCallName": "web_search"},
-            {"type": "TOOL_CALL_ARGS", "toolCallId": f"tc-{run_id}", "delta": '{"q":"EvoFlow"}'},
+            {"type": "TOOL_CALL_ARGS", "toolCallId": f"tc-{run_id}", "delta": '{"q":"Pivot"}'},
             {"type": "TOOL_CALL_END", "toolCallId": f"tc-{run_id}"},
             {"type": "TOOL_CALL_RESULT", "toolCallId": f"tc-{run_id}", "content": "hit 3 docs", "status": "success"},
         ]
@@ -287,7 +287,7 @@ def test_bridge_e2e_one_run_full_event_sequence():
     # tool: inputText 累积 + 终态 success
     tool = next(r for r in rows.values() if r["kind"] == "toolCall")
     assert tool["toolName"] == "web_search"
-    assert tool["inputText"] == '{"q":"EvoFlow"}'
+    assert tool["inputText"] == '{"q":"Pivot"}'
     assert tool["status"] == "success", tool
     assert tool.get("endedAt")
     # tool.output 是结构化

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { isBridgeDark, hostResolvedTheme } from '../src/zcode-ui/lib/bridgeTheme.js'
 
 /**
- * 回归：EvoFlow 用 <html data-theme> 管明暗，从不往 <html> 写 dark 类。
+ * 回归：Pivot 用 <html data-theme> 管明暗，从不往 <html> 写 dark 类。
  * 桥接容器（.zcode-bridge-root）同理只有 class，没有 data-theme。
  * 以前 isBridgeDark() 只看 classList，于是恒判 light：
  * shiki 输出 github-light 配色，容器背景却是暗色 token → 代码发白看不清。

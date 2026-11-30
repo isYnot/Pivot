@@ -128,7 +128,7 @@ export function resolveWorkflowTurnDigests(
       });
       continue;
     }
-    // EvoFlow platform workflow.run：toolCallId 对不上时，用 openStage.mainTaskId ≡ runId 回落。
+    // Pivot platform workflow.run：toolCallId 对不上时，用 openStage.mainTaskId ≡ runId 回落。
     if (String(row.toolName || "").trim().toLowerCase() !== "platform") continue;
     const display = row.display ?? row.output?.display;
     if (!display || display.kind !== "platform_ui" || !Array.isArray(display.actions)) continue;

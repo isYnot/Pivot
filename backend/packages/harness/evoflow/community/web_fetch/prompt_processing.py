@@ -2,7 +2,7 @@
 
 zcode's WebFetch answers ``prompt`` against the fetched markdown using a small
 fast model instead of stuffing the whole page back into the main conversation.
-This module provides the same processing step for EvoFlow tools:
+This module provides the same processing step for Pivot tools:
 
 - fetch a page → markdown (caller's job)
 - ``process_fetched_content_with_prompt(content, prompt, model_name)`` → the

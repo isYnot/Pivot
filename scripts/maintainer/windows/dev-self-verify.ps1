@@ -31,7 +31,7 @@ param(
   [switch] $Build,
   [switch] $InstallNpmDeps,
   [string] $SetupExe = "",
-  [string] $InstallDir = "D:\app\EvoFlow",
+  [string] $InstallDir = "D:\app\Pivot",
   # 【fullstack-dev · 2026-11-15 · 第15轮】本岗 agent_code 已于 16:01 改名（见
   # craft/soul与系统提示词的四处存储与生效时机.md），旧码在名册里查无此岗；默认值不跟着改，
   # 每轮闭环都会在第 4 步 wake 静默失败 —— 第13轮六连败就是这个原因。
@@ -84,7 +84,7 @@ $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..\..")).Path
 $OutDir    = Join-Path $RepoRoot "outputs\selfverify"
 $StateFile = Join-Path $OutDir "state.json"
 $Watchdog  = Join-Path $PSScriptRoot "selfverify-watchdog.ps1"
-$TaskName  = "EvoFlow-SelfVerify-Watchdog"
+$TaskName  = "Pivot-SelfVerify-Watchdog"
 $NsisDir   = Join-Path $RepoRoot "evopanel\src-tauri\target\release\bundle\nsis"
 
 function Say([string] $m, [string] $c = "Cyan") { Write-Host "[self-verify] $m" -ForegroundColor $c }
@@ -348,7 +348,7 @@ Say "计划任务已注册: $TaskName（$DelaySec 秒后触发，任务宿主=sv
 Say ""
 Say "===== 接下来会发生什么（重要）=====" "Yellow"
 Say "1) $DelaySec 秒后看门狗启动，静默安装 $SetupExe"
-Say "2) 安装器会强制结束 EvoFlow 桌面 + Gateway + 本仓相关 python/bash/node —— 也就是**我会当场断线**，本轮回复到此为止"
+Say "2) 安装器会强制结束 Pivot 桌面 + Gateway + 本仓相关 python/bash/node —— 也就是**我会当场断线**，本轮回复到此为止"
 Say "3) 装完自动拉起 $(Join-Path $InstallDir 'evoflow.exe')，等 backend-runtime.json 换代且 /health 通过"
 # 【self-evolution-bot · 2026-11-20 · 第99轮 · 模型:deepseek-v4.1-flash-1017】第4步原来无条件
 # 声称「把我叫醒」，可 -SkipWake / 未传 -TaskId 时根本不 wake —— 文案与行为不一致会让下一轮的

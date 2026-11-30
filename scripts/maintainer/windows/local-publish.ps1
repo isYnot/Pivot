@@ -1,7 +1,7 @@
-﻿# Local Windows desktop release helper for THIS public repo (EvovexAI/EvoFlow).
+﻿# Local Windows desktop release helper for THIS public repo (EvovexAI/Pivot).
 # Mirrors (approximately):
 #   .github/workflows/release-windows-public.yml (build + checksums) -> -BuildDesktopInstaller
-#   then attach installer to a NEW GitHub Release on EvovexAI/EvoFlow -> -CreatePublicGhRelease
+#   then attach installer to a NEW GitHub Release on EvovexAI/Pivot -> -CreatePublicGhRelease
 #
 # Config: copy scripts/maintainer/windows/local-publish.env.example -> scripts/maintainer/windows/local-publish.env (gitignored).
 #         Optional: set env EVOFLOW_LOCAL_PUBLISH_ENV to an absolute path to use another file.
@@ -15,7 +15,7 @@
 # Prerequisites:
 #   Copy local-publish.env.example -> local-publish.env next to this script
 #   -BuildDesktopInstaller: Node, Rust, uv; uses existing evopanel/node_modules (no npm ci unless -InstallNpmDeps). After NSIS build, only keeps installer/checksums for evopanel/package.json version (removes stale other-version files in bundle/nsis).
-#   -CreatePublicGhRelease: GitHub CLI gh or GITHUB_TOKEN; uses version from evopanel/package.json. Only creates a NEW Release for that tag — never deletes assets or overwrites body/title on an existing Release (bump version for each upload). After upload, prune-public-github-releases.ps1 keeps only the newest 2 semver releases on EvovexAI/EvoFlow (env EVOFLOW_PUBLIC_RELEASE_KEEP_COUNT, default 2). Optional -PublicReleaseBodyPath (UTF-8 Markdown) overrides scripts/maintainer/windows/public-release-body.txt for the release body; env EVOFLOW_PUBLIC_RELEASE_BODY (path) also works.
+#   -CreatePublicGhRelease: GitHub CLI gh or GITHUB_TOKEN; uses version from evopanel/package.json. Only creates a NEW Release for that tag — never deletes assets or overwrites body/title on an existing Release (bump version for each upload). After upload, prune-public-github-releases.ps1 keeps only the newest 2 semver releases on EvovexAI/Pivot (env EVOFLOW_PUBLIC_RELEASE_KEEP_COUNT, default 2). Optional -PublicReleaseBodyPath (UTF-8 Markdown) overrides scripts/maintainer/windows/public-release-body.txt for the release body; env EVOFLOW_PUBLIC_RELEASE_BODY (path) also works.
 
 param(
     [switch] $BuildDesktopInstaller,
@@ -91,7 +91,7 @@ if (-not ($BuildDesktopInstaller -or $CreatePublicGhRelease)) {
 No action selected. Pick one or more:
 
   -BuildDesktopInstaller  evopanel build:desktop:win + SHA256SUMS (skips npm ci if node_modules already OK; use -InstallNpmDeps to run npm ci)
-  -CreatePublicGhRelease  Create a NEW GitHub Release on EvovexAI/EvoFlow for evopanel/package.json version only (fails if that tag/release already exists; bump version then rebuild)
+  -CreatePublicGhRelease  Create a NEW GitHub Release on EvovexAI/Pivot for evopanel/package.json version only (fails if that tag/release already exists; bump version then rebuild)
   -All                     BuildDesktopInstaller, then CreatePublicGhRelease (new Release tag only)
 
   -InstallNpmDeps         With -BuildDesktopInstaller: run npm ci in evopanel first (clean install; slow on Windows)
@@ -337,13 +337,13 @@ function Invoke-CreatePublicGhReleaseViaToken {
     $fps = @($FilePaths | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
     if ($fps.Count -eq 0) { throw "FilePaths is empty after filtering null/whitespace entries" }
     $owner = "EvovexAI"
-    $repo = "EvoFlow"
+    $repo = "Pivot"
     $api = "https://api.github.com/repos/$owner/$repo"
     $headers = @{
         Authorization          = "Bearer $Token"
         Accept                 = "application/vnd.github+json"
         "X-GitHub-Api-Version" = "2022-11-28"
-        "User-Agent"           = "EvoFlow-local-publish"
+        "User-Agent"           = "Pivot-local-publish"
     }
     $notes = Get-PublicEvoPanelReleaseMarkdown
     $rel = $null
@@ -364,7 +364,7 @@ function Invoke-CreatePublicGhReleaseViaToken {
     }
     $body = @{
         tag_name   = $Tag
-        name       = ("EvoFlow " + $Tag)
+        name       = ("Pivot " + $Tag)
         body       = $notes
         draft      = $false
         prerelease = $false
@@ -426,7 +426,7 @@ function Invoke-CreatePublicGhReleaseViaToken {
 }
 
 function Invoke-CreatePublicGhRelease {
-    Write-Host "`n=== CreatePublicGhRelease (EvovexAI/EvoFlow) ===" -ForegroundColor Cyan
+    Write-Host "`n=== CreatePublicGhRelease (EvovexAI/Pivot) ===" -ForegroundColor Cyan
     $pkg = Get-Content (Join-Path $RepoRoot "evopanel/package.json") -Raw | ConvertFrom-Json
     $ver = "v$($pkg.version)"
     $pv = ([string]$pkg.version).Trim()
@@ -455,14 +455,14 @@ function Invoke-CreatePublicGhRelease {
     $ghExe = Get-GhExecutable
     if ($ghExe) {
         Write-Host "[CreatePublicGhRelease] Using: $ghExe" -ForegroundColor DarkGray
-        $argList = @("release", "create", $ver, "--repo", "EvovexAI/EvoFlow", "--notes-file", $nf) + @($paths.ToArray())
+        $argList = @("release", "create", $ver, "--repo", "EvovexAI/Pivot", "--notes-file", $nf) + @($paths.ToArray())
         & $ghExe @argList
         if ($LASTEXITCODE -ne 0) {
             throw @"
 gh release create failed (exit $LASTEXITCODE). If the release already exists for $ver, bump evopanel/package.json version, rebuild, and publish a new tag only — same-tag uploads are not supported.
 "@
         }
-        Write-Host "Release $ver created on EvovexAI/EvoFlow (new tag only)." -ForegroundColor Green
+        Write-Host "Release $ver created on EvovexAI/Pivot (new tag only)." -ForegroundColor Green
         Invoke-PrunePublicGhReleasesAfterPublish -ProtectTags @($ver)
         return
     }
@@ -481,7 +481,7 @@ gh release create failed (exit $LASTEXITCODE). If the release already exists for
     throw @"
 Neither GitHub CLI (gh) nor GITHUB_TOKEN/GH_TOKEN available.
   Install gh: https://cli.github.com/ (or add GitHub CLI to PATH), then: gh auth login
-  Or set GITHUB_TOKEN in scripts/maintainer/windows/local-publish.env (classic PAT: repo scope; fine-grained: Contents + Releases read/write for EvovexAI/EvoFlow).
+  Or set GITHUB_TOKEN in scripts/maintainer/windows/local-publish.env (classic PAT: repo scope; fine-grained: Contents + Releases read/write for EvovexAI/Pivot).
 "@
 }
 

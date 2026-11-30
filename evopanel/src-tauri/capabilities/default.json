@@ -1,6 +1,6 @@
 {
   "identifier": "default",
-  "description": "EvoFlow 默认权限",
+  "description": "Pivot 默认权限",
   "windows": [
     "main"
   ],

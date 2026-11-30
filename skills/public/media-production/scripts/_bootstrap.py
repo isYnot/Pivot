@@ -1,4 +1,4 @@
-"""Bootstrap EvoFlow imports for media-production skill scripts."""
+"""Bootstrap Pivot imports for media-production skill scripts."""
 
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ def ensure_evoflow_importable() -> None:
             import evoflow  # noqa: F401
         except ImportError as e:
             raise SystemExit(
-                "Cannot import evoflow. Run from EvoFlow workspace with PYTHONPATH including "
+                "Cannot import evoflow. Run from Pivot workspace with PYTHONPATH including "
                 "backend/packages/harness, or set EVOFLOW_HOME."
             ) from e
 

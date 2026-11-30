@@ -327,7 +327,7 @@ def _main_agent_row(
     if agent_cfg is None:
         row_fallback: dict[str, Any] = {
             "agent_code": "main",
-            "agent_name": "EvoFlow",
+            "agent_name": "Pivot",
             "description": "",
             "model": None,
             "tools": ["platform"],
@@ -365,7 +365,7 @@ def _main_agent_row(
     row = _agent_row(agent_cfg, include_soul=include_soul, extras_by_code=extras_by_code)
     row["agent_code"] = "main"
     if not row.get("agent_name"):
-        row["agent_name"] = "EvoFlow"
+        row["agent_name"] = "Pivot"
     # ``main`` is the lead session agent; it carries no tags.
     row["tags"] = []
     return row

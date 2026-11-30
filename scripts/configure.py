@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cross-platform config bootstrap script for EvoFlow."""
+"""Cross-platform config bootstrap script for Pivot."""
 
 from __future__ import annotations
 

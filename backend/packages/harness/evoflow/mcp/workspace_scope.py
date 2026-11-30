@@ -1,6 +1,6 @@
 """Workspace（项目）级 MCP 配置与信任门（对齐 Zcode 项目 scope）.
 
-对齐 Zcode-vs-EvoFlow MCP 分析 #3：
+对齐 Zcode-vs-Pivot MCP 分析 #3：
 
 - **项目级配置**：项目根（默认进程 cwd，``EVOFLOW_MCP_PROJECT_DIR`` 可覆盖）下的
   ``.evoflow/mcp.json`` 或 ``.mcp.json``（Cursor 风格，IDE 兼容格式）作为

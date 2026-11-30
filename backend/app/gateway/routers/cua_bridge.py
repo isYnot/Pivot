@@ -5,7 +5,7 @@ The node-repl-host kernel's ``computer-use-bridge`` global (overridden by
 Each method executes on the REAL Windows desktop via PowerShell
 (``plugins/cua_exec.ps1``): screen capture (System.Drawing), mouse/keyboard
 injection (user32 SendInput). ZCode's own build ships this closed; this is
-EvoFlow's platform implementation.
+Pivot's platform implementation.
 """
 
 from __future__ import annotations
@@ -176,7 +176,7 @@ def _to_call_tool_result(method: str, raw: dict[str, Any]) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 # 应用图标解析（target-app-display 徽标）
 #
-# ZCode 桌面端在 main 进程原生解析 iconLocators；EvoFlow 面板是 Tauri WebView，
+# ZCode 桌面端在 main 进程原生解析 iconLocators；Pivot 面板是 Tauri WebView，
 # 直接走网关：PowerShell 提取（win32 exe 用 ExtractAssociatedIcon；AUMID 尽力
 # 解析 Appx 清单 logo），结果按 locator 值做进程内 LRU 缓存。
 # ---------------------------------------------------------------------------

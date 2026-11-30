@@ -1,5 +1,5 @@
 /**
- * EvoFlow 等宿主可注入自家 Agent 头像，替换默认瓦片脸（WorkflowAgentFace）。
+ * Pivot 等宿主可注入自家 Agent 头像，替换默认瓦片脸（WorkflowAgentFace）。
  * 缺席时 LaneGlyph 仍画瓦片脸——ZCode 原生路径不变。
  */
 import { createContext, useContext, type ReactNode } from "react";
@@ -10,7 +10,7 @@ export type WorkflowAgentFaceOverrideProps = {
   className?: string;
   name: string;
   status: StepRunStatus | undefined;
-  /** 车道 id；EvoFlow 投影里常是 assignedAgent code */
+  /** 车道 id；Pivot 投影里常是 assignedAgent code */
   laneId?: string;
 };
 

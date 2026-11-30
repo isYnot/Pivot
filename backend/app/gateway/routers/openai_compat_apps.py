@@ -55,7 +55,7 @@ class ChatCompletionsRequest(BaseModel):
     model: str | None = None
     stream: bool = False
     temperature: float | None = None
-    # FastGPT / EvoFlow extensions
+    # FastGPT / Pivot extensions
     appId: str | None = None
     variables: dict[str, Any] | None = None
     detail: bool = False

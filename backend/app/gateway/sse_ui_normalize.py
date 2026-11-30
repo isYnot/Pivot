@@ -1,4 +1,4 @@
-"""Normalize LangGraph SSE into ordered EvoFlow UI events (``event: evf``).
+"""Normalize LangGraph SSE into ordered Pivot UI events (``event: evf``).
 
 Single channel for the browser: delta / tool_call / tool_call_chunk / tool_result / thread_state / activity / usage / custom / run_end.
 Server-side anchoring prevents previous-turn text/tools from leaking; assistant text and tool chunks are passthrough.
@@ -642,7 +642,7 @@ def _slim_tool_result_message(msg: dict[str, Any]) -> dict[str, Any]:
         out["role"] = "tool"
     tcid = str(out.get("tool_call_id") or out.get("id") or "").strip()
     tool_name = str(out.get("name") or out.get("tool_name") or "tool")
-    # EvoFlow CUA display：node_repl js 结果尾部的展示标记 → 结构化 cua_display。
+    # Pivot CUA display：node_repl js 结果尾部的展示标记 → 结构化 cua_display。
     # 必须在 slim 之前提取——AX 树正文未来若进入 offload/preview 名单，标记
     # 也不能被截掉。
     if "content" in out and isinstance(out.get("content"), str):

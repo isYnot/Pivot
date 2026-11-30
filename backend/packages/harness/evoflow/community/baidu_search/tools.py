@@ -1,5 +1,5 @@
 """
-Web Search Tool — Hermes-style pluggable backends + EvoFlow AI modes.
+Web Search Tool — Hermes-style pluggable backends + Pivot AI modes.
 
 设计约定：
 - 泛搜走 Hermes 同款 provider 注册表（Tavily / InfoQuest / Firecrawl / SearXNG / Brave / DDGS）。
@@ -163,7 +163,7 @@ def filter_results_by_domains(
     """Local domain filter for web_search results (zcode WebSearch alignment).
 
     zcode delegates domain filtering to the Anthropic server-side ``web_search``
-    tool; EvoFlow's provider registry contract has no domain parameter, so the
+    tool; Pivot's provider registry contract has no domain parameter, so the
     equivalent semantics (suffix match incl. subdomains) are applied locally
     after the provider search returns.
 

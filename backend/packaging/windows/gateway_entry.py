@@ -1,4 +1,4 @@
-"""Windows executable entrypoint for EvoFlow Gateway (dual-mode: gateway / langgraph)."""
+"""Windows executable entrypoint for Pivot Gateway (dual-mode: gateway / langgraph)."""
 
 from __future__ import annotations
 
@@ -299,7 +299,7 @@ def _ensure_runtime_env() -> None:
 
 
 def _parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="EvoFlow Gateway executable (dual-mode)")
+    parser = argparse.ArgumentParser(description="Pivot Gateway executable (dual-mode)")
     parser.add_argument(
         "--mode",
         default="gateway",
@@ -350,7 +350,7 @@ def _run_langgraph(port: int) -> None:
 
     kwargs = run_server_kwargs()
     kwargs["port"] = port
-    logging.info("Starting EvoFlow LangGraph server on port %s", port)
+    logging.info("Starting Pivot LangGraph server on port %s", port)
     # Issue #106: Gateway MCP warmup is another process — kick this process's
     # dedicated MCP init loop immediately so sessions don't mount 0 tools.
     try:
@@ -506,7 +506,7 @@ def main() -> None:
 
     configure_gateway_file_logging(log_name="gateway.log", force=True)
 
-    logging.info("Starting EvoFlow Gateway on %s:%s (LangGraph in-process)", bind_host, args.port)
+    logging.info("Starting Pivot Gateway on %s:%s (LangGraph in-process)", bind_host, args.port)
 
     _reset_logging_before_server()
     configure_gateway_file_logging(log_name="gateway.log", force=True)

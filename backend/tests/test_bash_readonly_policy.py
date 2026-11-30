@@ -38,8 +38,8 @@ from PIL import Image
         "FOO=1 rg foo",
         "find . -name '*.py'",
         # 现网主流：cd … && 只读（此前 && 一刀切导致误弹授权）
-        "cd /d/dev/github/EvoFlow && git log --oneline -4",
-        'cd "D:/dev/github/EvoFlow" && git log --oneline -4 -- backend/x.py',
+        "cd /d/dev/github/Pivot && git log --oneline -4",
+        'cd "D:/dev/github/Pivot" && git log --oneline -4 -- backend/x.py',
         "cd /d/repo && git status",
         "cd /d/repo && rg pattern src/ | head -5",
         "cd /d/repo && cat a && cat b",
@@ -104,7 +104,7 @@ def test_tool_risk_level_readonly_bypass() -> None:
     assert tool_risk_level("bash", {"command": ""}) == RISK_CONFIRM
     # 复现现场：cd && git log 不应再 confirm
     incident = (
-        "cd D:/dev/github/EvoFlow && git log --oneline -4 -- "
+        "cd D:/dev/github/Pivot && git log --oneline -4 -- "
         "backend/packages/harness/evoflow/tools/builtins/browser_debug_log.py"
     )
     assert tool_risk_level("bash", {"command": incident}) == RISK_AUTO

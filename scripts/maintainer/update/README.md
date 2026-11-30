@@ -15,9 +15,9 @@ Gitee Releases **挂不下** ~380MB 安装包（附件约 100MB 上限）。不�
 
 ## 客户端怎么拉清单（国内优先）
 
-1. `https://gitee.com/evovexai/EvoFlow/raw/main/update/latest.json` ← **优先**
-2. `https://cdn.jsdelivr.net/gh/EvovexAI/EvoFlow@main/update/latest.json`
-3. `https://raw.githubusercontent.com/EvovexAI/EvoFlow/main/update/latest.json`
+1. `https://gitee.com/evovexai/Pivot/raw/main/update/latest.json` ← **优先**
+2. `https://cdn.jsdelivr.net/gh/EvovexAI/Pivot@main/update/latest.json`
+3. `https://raw.githubusercontent.com/EvovexAI/Pivot/main/update/latest.json`
 
 ## 维护者怎么推清单
 

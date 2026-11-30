@@ -333,7 +333,7 @@ Write-Host @"
   cd 技能目录
   python scripts\check_env.py
 
-若 PATH 未刷新：重开终端 / 重启 EvoFlow，或继续用上面全路径。
+若 PATH 未刷新：重开终端 / 重启 Pivot，或继续用上面全路径。
 
 国内踩坑说明:
   - 默认 Auto：Google 不通就自动改用 腾讯云 AndroidSDK + 清华 Adoptium

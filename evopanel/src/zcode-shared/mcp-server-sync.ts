@@ -1,5 +1,5 @@
 // =============================================================================
-// ZCode Plugin Sync Types - Ported to EvoFlow MCP Server Management
+// ZCode Plugin Sync Types - Ported to Pivot MCP Server Management
 // Source: ZCode/packages/shared/src/plugin-sync.ts
 // Changes: Plugin → MCP Server, plugin → mcp-server
 // =============================================================================

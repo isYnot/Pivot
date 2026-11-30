@@ -34,7 +34,7 @@ def test_background_task_output_gets_actionable_hint() -> None:
 
 
 def test_ordinary_file_gets_no_hint() -> None:
-    assert _background_task_output_hint(Path(r"D:/dev/github/EvoFlow/README.md")) == ""
+    assert _background_task_output_hint(Path(r"D:/dev/github/Pivot/README.md")) == ""
 
 
 def test_lookalike_filename_is_not_a_directory_segment() -> None:

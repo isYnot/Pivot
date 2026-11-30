@@ -1,4 +1,4 @@
-/** GLSL sources for EvoFlow liquid glass */
+/** GLSL sources for Pivot liquid glass */
 export const VS_SRC = `
   attribute vec2 a_pos;
   void main() {
@@ -13,7 +13,7 @@ export const FS_SRC = `
   uniform sampler2D u_blurred_texture;
   uniform int u_has_blurred;
   uniform vec2 u_resolution;
-  
+
   // Layer 1: 侧边栏、模态弹窗与气泡弹出菜单几何材质
   uniform float u_sidebar_width_px;
   uniform vec4 u_modal_rect; // xy: centerPx, zw: halfPx
@@ -122,7 +122,7 @@ export const FS_SRC = `
       return sampleTex(u_texture, baseUv);
     }
     vec2 step = vec2((blurPx * 3.5) / u_resolution.x, (blurPx * 3.5) / u_resolution.y);
-    
+
     // 微表面毛玻璃微观漫散射微扰 (Micro-Roughness Diffusion)
     vec2 noise = hash22(fragCoord * 0.8) * step * 0.50;
     vec2 centerUv = baseUv + noise;

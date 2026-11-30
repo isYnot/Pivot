@@ -9,7 +9,7 @@ import type { ConversationRow } from "../src/zcode-shared/zcode-protocol-v4/inde
 
 describe("V4 reasoning visibility", () => {
   it("unset messageStreamShowReasoning only keeps firstReasoningRowId", () => {
-    // EvoFlow 旧宿主漏传该字段时的真实行为：后续思考全部被滤掉。
+    // Pivot 旧宿主漏传该字段时的真实行为：后续思考全部被滤掉。
     expect(
       isConversationReasoningRowVisible(10, { messageStreamFirstReasoningRowId: 10 }),
     ).toBe(true);

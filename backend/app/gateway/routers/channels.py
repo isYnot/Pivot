@@ -1026,7 +1026,7 @@ async def delete_weixin_account(request: Request, account_id: str) -> WeixinAcco
 
     Stops the ``weixin:<account_id>`` instance, deletes the binding row and the
     local credential file. The WeChat-side bot itself must be removed in the
-    WeChat app — this only stops EvoFlow from answering it.
+    WeChat app — this only stops Pivot from answering it.
     """
     require_org_admin(request)
     from evoflow.persistence.config_repositories import get_bot_binding

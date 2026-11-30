@@ -13,7 +13,7 @@
   ``duplicate``，其余终态重放时标记 ``duplicate``。
 - **query**：批量幂等查询（对齐 ``POST /command/query``）；查不到 → ``unknown``。
 
-EvoFlow 简化（本阶段）：持久化事实回源（transcript/timeline/child/discarded lookup）不接——
+Pivot 简化（本阶段）：持久化事实回源（transcript/timeline/child/discarded lookup）不接——
 hub 是进程内权威，进程重启即丢，与 queue「不持久化」裁决一致。
 """
 

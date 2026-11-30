@@ -1,4 +1,4 @@
-//! UI Extension registry + managed sidecar (EvoFlow UI Extension Standard v1).
+//! UI Extension registry + managed sidecar (Pivot UI Extension Standard v1).
 use crate::commands::evoflow_dir;
 use serde_json::{json, Value};
 use std::collections::HashMap;
@@ -452,7 +452,7 @@ fn resolve_builtin_content_creator_suite() -> Option<PathBuf> {
         }
     }
     // 常见：仓库根旁
-    seeds.push(PathBuf::from(r"D:\dev\github\EvoFlow"));
+    seeds.push(PathBuf::from(r"D:\dev\github\Pivot"));
     for seed in seeds {
         let mut cur = Some(seed);
         for _ in 0..8 {

@@ -1,5 +1,5 @@
 /**
- * EvoFlow collab 任务 → ZCode workflowRuns 协议投影。
+ * Pivot collab 任务 → ZCode workflowRuns 协议投影。
  * 让 ConversationWorkflowDigests / WorkflowRunDigest 走同一套 join，不必另画一套卡。
  */
 import type { WorkflowRunState } from "@zcode/shared/zcode-protocol-v4";

@@ -1,6 +1,6 @@
 """Builtin official marketplace seeding.
 
-The store lists only plugins shipped with EvoFlow:
+The store lists only plugins shipped with Pivot:
 
 1. **Packaged bundle** — ``EVOFLOW_BUNDLED_PLUGINS_ROOT``,
    ``evoflow/plugins/bundled_official``, or the gateway sidecar
@@ -30,7 +30,7 @@ BUILTIN_DIR = Path(__file__).parent / "builtin"
 
 SEED_MANIFEST_VERSION = 15  # v15: reseed after stub-bundle releases so real packaged plugins appear
 
-# 面向用户展示的 listing 文案统一使用 EvoFlow 品牌（这是 EvoFlow 平台的市场）。
+# 面向用户展示的 listing 文案统一使用 Pivot 品牌（这是 Pivot 平台的市场）。
 # 仅替换文本字段；插件 name slug、icon URL 等标识保持原样。
 _LISTING_TEXT_FIELDS = ("displayName", "description")
 _LISTING_I18N_FIELDS = ("displayName_i18n", "description_i18n", "examplePrompts_i18n")
@@ -38,7 +38,7 @@ _LISTING_LIST_FIELDS = ("examplePrompts",)
 
 
 def _rebrand_listing_text(value: str) -> str:
-    return value.replace("ZCode", "EvoFlow").replace("zcode", "evoflow")
+    return value.replace("ZCode", "Pivot").replace("zcode", "evoflow")
 
 
 def _rebrand_entry_text(entry: dict[str, Any]) -> None:
@@ -144,7 +144,7 @@ def _bundled_official_cache_candidates() -> list[Path]:
 
 
 def discover_bundled_official_cache() -> Path | None:
-    """Official plugins shipped with the EvoFlow installer / packaging tree."""
+    """Official plugins shipped with the Pivot installer / packaging tree."""
     for candidate in _bundled_official_cache_candidates():
         if _path_nonempty_dir(candidate):
             return candidate
@@ -152,7 +152,7 @@ def discover_bundled_official_cache() -> Path | None:
 
 
 def discover_official_plugin_cache() -> Path | None:
-    """Plugins shipped inside this EvoFlow build."""
+    """Plugins shipped inside this Pivot build."""
     return discover_bundled_official_cache()
 
 
@@ -209,17 +209,17 @@ def _demo_marketplace_manifest() -> dict[str, Any]:
     candidates: list[dict[str, Any]] = [
         {
             "name": "evoflow-guide",
-            "displayName": "EvoFlow Guide",
-            "displayName_i18n": {"zh-CN": "EvoFlow 使用与诊断指南"},
+            "displayName": "Pivot Guide",
+            "displayName_i18n": {"zh-CN": "Pivot 使用与诊断指南"},
             "description": (
-                "EvoFlow usage and self-diagnosis guide: teaches agents and users how to "
+                "Pivot usage and self-diagnosis guide: teaches agents and users how to "
                 "configure MCP servers, commands, skills, hooks, and plugins, and how to "
                 "locate and fix configuration problems for each."
             ),
             "version": "1.0.0",
             "category": "guides",
             "tags": ["guide", "diagnostics", "configuration"],
-            "author": {"name": "EvoFlow"},
+            "author": {"name": "Pivot"},
             "source": "filesystem",
             "cachePath": str(builtin_plugin_dir("evoflow-guide")),
             "icon": "/api/plugins/icon/evoflow-guide",
@@ -228,22 +228,22 @@ def _demo_marketplace_manifest() -> dict[str, Any]:
             "name": "hello-command",
             "displayName": "Hello Command",
             "displayName_i18n": {"zh-CN": "Hello 命令示例"},
-            "description": "Demo slash-command plugin shipped with EvoFlow.",
+            "description": "Demo slash-command plugin shipped with Pivot.",
             "version": "1.0.0",
             "category": "demos",
-            "author": {"name": "EvoFlow"},
+            "author": {"name": "Pivot"},
             "source": "filesystem",
             "cachePath": str(builtin_plugin_dir("hello-command")),
             "icon": "/api/plugins/icon/hello-command",
         },
         {
             "name": "evoflow-skill-kit",
-            "displayName": "EvoFlow Skill Kit",
-            "displayName_i18n": {"zh-CN": "EvoFlow 技能示例包"},
-            "description": "Demo skill plugin shipped with EvoFlow.",
+            "displayName": "Pivot Skill Kit",
+            "displayName_i18n": {"zh-CN": "Pivot 技能示例包"},
+            "description": "Demo skill plugin shipped with Pivot.",
             "version": "1.0.0",
             "category": "demos",
-            "author": {"name": "EvoFlow"},
+            "author": {"name": "Pivot"},
             "source": "filesystem",
             "cachePath": str(builtin_plugin_dir("evoflow-skill-kit")),
             "icon": "/api/plugins/icon/evoflow-skill-kit",
@@ -256,7 +256,7 @@ def _demo_marketplace_manifest() -> dict[str, Any]:
     ]
     return {
         "name": EVOFLOW_OFFICIAL_PLUGIN_MARKETPLACE,
-        "description": "EvoFlow 官方插件市场（内置示例，离线可用）。",
+        "description": "Pivot 官方插件市场（内置示例，离线可用）。",
         "plugins": plugins,
     }
 
@@ -357,9 +357,9 @@ def build_official_marketplace_manifest() -> dict[str, Any]:
         return _demo_marketplace_manifest()
 
     if cache_roots:
-        description = "EvoFlow 官方插件市场（安装包内置插件）。"
+        description = "Pivot 官方插件市场（安装包内置插件）。"
     else:
-        description = "EvoFlow 官方插件市场（内置示例）。"
+        description = "Pivot 官方插件市场（内置示例）。"
 
     return {
         "name": EVOFLOW_OFFICIAL_PLUGIN_MARKETPLACE,

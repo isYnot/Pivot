@@ -44,7 +44,7 @@ _RESOLVE_TARGET_HEAL_MAX_SCAN = 1_500
 _RESOLVE_TARGET_HEAL_MAX_KEYS = 2
 _RESOLVE_TARGET_HEAL_BUDGET_S = 2.5
 
-# Settings code-index search (2026-11-23): q=class against EvoFlow + personal roots sat
+# Settings code-index search (2026-11-23): q=class against Pivot + personal roots sat
 # on DATA for 100s+ (SQLite busy + semantic import). Isolate like resolve-target.
 _CODE_INDEX_SEARCH_EXECUTOR = concurrent.futures.ThreadPoolExecutor(
     max_workers=2, thread_name_prefix="evoflow-code-index-search"
@@ -2315,7 +2315,7 @@ async def resolve_workspace(request: Request, req: ResolveWorkspaceRequest) -> R
 
 @router.get("", response_model=ListWorkspacesResponse)
 async def list_workspaces() -> ListWorkspacesResponse:
-    """List thread-bound workspace directories managed by EvoFlow."""
+    """List thread-bound workspace directories managed by Pivot."""
     import asyncio
 
     def _list_sync() -> ListWorkspacesResponse:

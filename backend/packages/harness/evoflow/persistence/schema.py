@@ -371,9 +371,9 @@ CREATE TABLE IF NOT EXISTS "evoflow_channel_configs" (
 );
 
 -- Bot-per-agent bindings (1:1). Replaces the old channels.<platform>.accounts JSON blob.
--- Each row = one IM bot bound to one EvoFlow agent (agent_code).
+-- Each row = one IM bot bound to one Pivot agent (agent_code).
 -- platform: 'wecom', 'feishu', ...
--- agent_code: EvoFlow smart-employee code (e.g. 'customer-service')
+-- agent_code: Pivot smart-employee code (e.g. 'customer-service')
 -- bot_id: platform-assigned bot ID
 -- bot_secret: encrypted credentials
 -- session_config: JSON snapshot of the agent's runtime session overrides

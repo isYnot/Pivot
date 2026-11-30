@@ -20,7 +20,7 @@ def _clear_url_env(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
     # ``resolve_gateway_base_url`` also reads the runtime-state file the running
     # Gateway writes (``$EVOFLOW_HOME/backend-runtime.json``). Clearing only env
     # vars left that file visible, so the two "legacy default" assertions failed
-    # on every machine where EvoFlow is actually running. Point the profile dirs
+    # on every machine where Pivot is actually running. Point the profile dirs
     # at an empty tmp dir to keep the resolution chain hermetic.
     monkeypatch.setenv("EVOFLOW_HOME", str(tmp_path / "home"))
     monkeypatch.setenv("EVOFLOW_CONFIG_DIR", str(tmp_path / "config"))

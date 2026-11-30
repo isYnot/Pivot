@@ -147,7 +147,7 @@ def _unavailable(detail: str) -> dict[str, Any]:
         "error": detail,
         "code": "backend_unavailable",
         "hint": (
-            "Start the EvoFlow desktop app and wait until it finishes booting. "
+            "Start the Pivot desktop app and wait until it finishes booting. "
             "Port file: ~/.evoflow/browser-cdp-http-port (or ~/.evoflow-dev/…)."
         ),
     }

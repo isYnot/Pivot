@@ -33,7 +33,7 @@ describe('toUserFacingError', () => {
   })
 
   it('maps gateway errors', () => {
-    const out = toUserFacingError('请重启 EvoFlow Gateway 后重试')
+    const out = toUserFacingError('请重启 Pivot Gateway 后重试')
     // DEV appends a raw snippet so toast is not a black box; prod keeps the short tip.
     expect(out === '服务连接异常，请确认服务已启动后重试' || out.startsWith('服务连接异常：')).toBe(
       true,

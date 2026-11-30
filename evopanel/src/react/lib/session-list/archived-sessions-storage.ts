@@ -4,7 +4,7 @@ export const SS_ARCHIVED_SESSIONS = 'evopanel_shell_session_archived'
 
 /**
  * 侧栏会话归档标记（对齐 zcode taskList.archive）。
- * zcode 的归档持久在 task meta；EvoFlow 会话行无对应后端字段，
+ * zcode 的归档持久在 task meta；Pivot 会话行无对应后端字段，
  * 这里落到 localStorage（本机本 profile 生效）。
  */
 export function loadArchivedSessionKeys(): Set<string> {

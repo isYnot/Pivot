@@ -21,10 +21,10 @@
  * 通过独立平台 variant 使用真实 Window Controls Overlay 安全区；普通 Web 不继承该规则。 */
 @custom-variant platform-windows-desktop (&:where(.platform-windows-desktop, .platform-windows-desktop *));
 
-/* EvoFlow 主题修复：Tailwind v4 的 dark: 变体默认跟随系统 prefers-color-scheme，
+/* Pivot 主题修复：Tailwind v4 的 dark: 变体默认跟随系统 prefers-color-scheme，
  * 与应用内手动切换的主题不同步 —— 手动切深色时 dark: 规则不生效，文字/图标停在
  * 浅色档位导致对比度不足。这里把 dark: 统一映射到应用的三套深色标识：.dark 类
- * （zcode 独立页 / 桥接容器 .zcode-bridge-root.dark）与 EvoFlow 壳的
+ * （zcode 独立页 / 桥接容器 .zcode-bridge-root.dark）与 Pivot 壳的
  * [data-theme="dark"]。 */
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
@@ -47,15 +47,15 @@
  */
 @source "./**/*.{ts,tsx}";
 /* 右栏 chrome 换装：RightStagePanel / V4 挂载件用 ZCode token 工具类
- * （text-ui-base / bg-selected / bg-hover 等），必须把 EvoFlow react 树纳入扫描，
+ * （text-ui-base / bg-selected / bg-hover 等），必须把 Pivot react 树纳入扫描，
  * 否则这些 utility 不会产出、类名在效果不在。 */
 @source "../react/**/*.{ts,tsx}";
 /* 云端模板常用样式的构建保障，不是运行时 class 白名单。 */
 @source inline("text-center text-ui-base/relaxed text-foreground-subtle font-semibold font-normal text-foreground whitespace-nowrap underline decoration-foreground-subtle decoration-dashed underline-offset-4");
 
 /*
- * EvoFlow 桥接专用样式（由 ZCode styles.css 派生，保持 zcode 原样式）。
- * 与原版的差异只有一处原则：所有会泄漏到 EvoFlow 宿主页面的全局选择器
+ * Pivot 桥接专用样式（由 ZCode styles.css 派生，保持 zcode 原样式）。
+ * 与原版的差异只有一处原则：所有会泄漏到 Pivot 宿主页面的全局选择器
  * （html/body/#root、*:focus、* 滚动条）都收窄到 .zcode-bridge-root 容器内，
  * 其余主题 token、@theme、组件样式与原版逐行一致。
  */
@@ -67,7 +67,7 @@
 }
 
 /*
- * EvoFlow 宿主：强化「一轮一块」视觉隔离。
+ * Pivot 宿主：强化「一轮一块」视觉隔离。
  * ZCode ConversationTurnGroup 已是 section[data-turn-id]；在桥接里给相邻轮加分隔线，
  * 用户气泡 / 助手区各自成块，避免长历史与本轮糊成一条流水账。
  */
@@ -80,7 +80,7 @@
   --ui-font-size: 14px;
 }
 
-/* EvoFlow V4 面板字号：对齐 ZCode 默认（14px）。曾压到 12px 追侧栏密度，
+/* Pivot V4 面板字号：对齐 ZCode 默认（14px）。曾压到 12px 追侧栏密度，
  * 2026-11-21 用户实测「正文视觉差点意思」——助手正文是主阅读内容，
  * 12px 是辅助 UI 规格；恢复 14px 后 text-ui-* 刻度整体上移、层级不变。
  * 调整大小只改 --ui-font-size；下方 --text-ui-* 必须在本作用域重声明，
@@ -234,7 +234,7 @@
  * 这里在全局层同时清掉 outline 和 focus ring 对应的 box-shadow，避免系统高亮和组件局部 ring 混用。
  */
 /*
- * focus ring 清理只作用于桥接容器内部，避免杀掉 EvoFlow 宿主的全局 box-shadow。
+ * focus ring 清理只作用于桥接容器内部，避免杀掉 Pivot 宿主的全局 box-shadow。
  */
 .zcode-bridge-root :focus,
 .zcode-bridge-root :focus-visible {
@@ -428,9 +428,9 @@
   --color-plugin-paid-plan-badge-foreground: #4b280f;
 }
 
-/* EvoFlow 桥接：dark 类挂在 .zcode-bridge-root 容器上（不写 html，避免激活宿主
+/* Pivot 桥接：dark 类挂在 .zcode-bridge-root 容器上（不写 html，避免激活宿主
    html.dark 规则把整站切暗）。这里让两套作用域共用同一组暗色 token。
-   额外并入 [data-theme="dark"]：这是 EvoFlow 壳真正写入 <html> 的深色标识（lib/theme.js），
+   额外并入 [data-theme="dark"]：这是 Pivot 壳真正写入 <html> 的深色标识（lib/theme.js），
    之前只认 .dark 就会让 V4 正文的 text-foreground / 表格 / 引用 / 列表 marker 等
    zcode token 元素落回浅色档（深灰字压深底 → 看不清），且完全依赖 JS 补 .dark 类的时序。 */
 .dark,

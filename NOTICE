@@ -1,4 +1,4 @@
-EvoFlow
+Pivot
 =======
 
 Primary License
@@ -10,7 +10,7 @@ repository root.
 
 Copyright (c) 2026 景银泰 (EvovexAI). All rights reserved.
 
-Commercial licensing: cloud@evovexai.com
+Commercial licensing is handled by the project owner.
 
 Third-Party and Upstream Components
 -----------------------------------
@@ -82,20 +82,20 @@ in addition to this project's primary license):
 * evopanel/src/zcode-model-option-map/ (model option map)
 * evopanel/vendor/zcode-cua/         (Computer-Use API-compatible placeholder)
 
-Per Apache-2.0 §4(b), files in those paths are EvoFlow-modified copies of
-upstream ZCode sources; significant edits are tracked in the EvoFlow git
+Per Apache-2.0 §4(b), files in those paths are Pivot-modified copies of
+upstream ZCode sources; significant edits are tracked in the Pivot git
 history. A generated vendor manifest is kept at
 evopanel/scripts/zcode-vendor-manifest.json (source revision pinned).
 
 The Apache-2.0 license applies only to those ZCode-derived portions
 identified above. It does **not** change this repository's primary
-PolyForm Noncommercial 1.0.0 license for the rest of EvoFlow, and it does
+PolyForm Noncommercial 1.0.0 license for the rest of Pivot, and it does
 not grant any party the right to use the Z.AI trademarks.
 
 Z.ai / ZCode official plugins (installer bundle)
 ------------------------------------------------
 
-EvoFlow desktop installers may ship a curated set of official plugins under
+Pivot desktop installers may ship a curated set of official plugins under
 ``evoflow/plugins/bundled_official`` (built from
 ``backend/packaging/official-plugins-bundle``, which is populated at build time
 and is not committed as binary blobs). Those plugins are Z.ai (ZCode) product
@@ -109,9 +109,9 @@ verify against the packaged copy):
 * documents, pdf, presentations, spreadsheets, image-search — Apache-2.0
 
 Publisher metadata in those manifests identifies Z.ai. Redistribution here is
-for EvoFlow product packaging only; it does **not** grant trademark rights in
+for Pivot product packaging only; it does **not** grant trademark rights in
 Z.AI / ZCode names or logos, and it does not change this repository's primary
-license for non-plugin portions of EvoFlow. If you redistribute installers,
+license for non-plugin portions of Pivot. If you redistribute installers,
 retain this notice and the license texts shipped inside each plugin package.
 
 Bundled document skills note
@@ -143,7 +143,7 @@ Optional runtime animation library (not vendored)
 Some video skills (talking-head-recut, music-to-video) may instruct users or
 templates to load GSAP (GreenSock) from a CDN or a locally fetched copy.
 GSAP is subject to GreenSock's own license (https://gsap.com/standard-license)
-and is **not** redistributed as part of EvoFlow. Obtain and use it under terms
+and is **not** redistributed as part of Pivot. Obtain and use it under terms
 that apply to you.
 
 CDPR / Cyberpunk fan-kit materials previously referenced by embedded-captions
@@ -154,7 +154,7 @@ Liquid glass theme (MIT)
 
 `evopanel/vendor/liquid-glass-theme/` contains build-input sources adapted from
 https://github.com/Rainpomelo/deepseek-harness-liquid-glass-theme (MIT).
-See that folder’s LICENSE. Runtime UI uses EvoFlow’s `evopanel/src/lib/liquid-glass/`
+See that folder’s LICENSE. Runtime UI uses Pivot’s `evopanel/src/lib/liquid-glass/`
 modules generated/adapted from those sources — not the upstream DeepSeek/DSH package
 identity.
 
@@ -162,17 +162,17 @@ identity.
 Projects referenced for design / architecture inspiration
 ---------------------------------------------------------
 
-EvoFlow is an independent product. During development we also studied (and in
+Pivot is an independent product. During development we also studied (and in
 places adapted ideas from) the following open-source agent projects. Linking
-them here is attribution and thanks — it does **not** mean EvoFlow is a fork
+them here is attribution and thanks — it does **not** mean Pivot is a fork
 of any of them, and it does **not** change this repository's primary license.
 
 * ZCode (Z.AI Co., Ltd.)
   https://github.com/zai-org/ZCode
-  Areas that were vendored or substantially adapted into EvoFlow are listed
+  Areas that were vendored or substantially adapted into Pivot are listed
   in the "ZCode (Apache License 2.0)" section above. Beyond those vendored
-  portions, EvoFlow also reused ZCode's design notes (e.g. DESIGN.md) and
-  the v4 protocol / projection layout as starting points for EvoFlow's own
+  portions, Pivot also reused ZCode's design notes (e.g. DESIGN.md) and
+  the v4 protocol / projection layout as starting points for Pivot's own
   shell task board and chat panes. Some paths retain upstream-oriented
   naming (the `zcode-*` workspace folders) for traceability; see file
   headers and scripts/zcode-vendor-manifest.json where present.
@@ -201,19 +201,18 @@ of any of them, and it does **not** change this repository's primary license.
 * Pipecat (Daily)
   https://github.com/pipecat-ai/pipecat
   BSD 2-Clause License — see licenses/pipecat-BSD-2-Clause.txt.
-  EvoFlow's Xiaomi (小V) realtime voice path depends on ``pipecat-ai``
+  Pivot's Xiaomi (小V) realtime voice path depends on ``pipecat-ai``
   (Pipeline / VAD / UserTurn / TTSService / AudioContextManager, etc.)
   under ``backend/app/gateway/speech/``. We also studied Pipecat's frame
   pipeline, interruption, and latency-observer patterns when designing
   that voice session. Attribution here is thanks and license notice; it
   does **not** change this repository's primary PolyForm Noncommercial
-  license for EvoFlow-authored code.
+  license for Pivot-authored code.
 
 Other runtime / UI foundations are listed in the README acknowledgements
 (LangGraph, LangChain, MCP, Tauri, etc.).
 
-If an attribution is missing or a similarity needs a clearer notice, contact
-cloud@evovexai.com or open a GitHub Issue; we will review and update this file.
+If an attribution is missing or a similarity needs a clearer notice, contact the project owner or open a GitHub Issue; we will review and update this file.
 
 Optional Runtime Dependencies (npm, not vendored)
 -------------------------------------------------
@@ -240,12 +239,12 @@ SiliconCloud, …) are adapted from ``@lobehub/icons-static-svg``
     The above copyright notice and this permission notice shall be included in all
     copies or substantial portions of the Software.
 
-Brand names and logos remain trademarks of their respective owners; EvoFlow
+Brand names and logos remain trademarks of their respective owners; Pivot
 uses them only for product identification in the UI.
 
 Trademarks
 ----------
 
-The names "EvoFlow", "EvoPanel", and "EvovexAI", and associated logos are
+The names "Pivot", "EvoPanel", and "EvovexAI", and associated logos are
 brand names of the copyright holder (景银泰 / EvovexAI); they are not
 registered trademarks. Use of these names requires separate permission.

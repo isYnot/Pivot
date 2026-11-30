@@ -16,7 +16,7 @@ export function useSubagents(
 ) {
   const { subagentsService } = useServices();
   const explicitIdentity = explicitWorkspaceIdentity?.trim() || undefined;
-  // EvoFlow V4 行内编辑挂 LexicalChatInput/SlashCommandPlugin，无 TabStoreProvider。
+  // Pivot V4 行内编辑挂 LexicalChatInput/SlashCommandPlugin，无 TabStoreProvider。
   const workspaceRpcTarget = useOptionalTabStore(
     useShallow((state) => {
       if (!workspacePath) {

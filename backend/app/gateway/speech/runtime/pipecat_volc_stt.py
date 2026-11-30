@@ -1,4 +1,4 @@
-"""EvoFlow ASR providers as a Pipecat STTService.
+"""Pivot ASR providers as a Pipecat STTService.
 
 Wraps ``create_asr_session`` (volcengine / dashscope / whisper) so recognition, mute, and
 TTFB metrics reuse Pipecat's STT base class instead of a hand-rolled processor.
@@ -60,7 +60,7 @@ _MUTE_PCM_MAX_BYTES = 16000 * 2 * 2  # ≈2s
 
 
 class EvoSTTService(STTService):
-    """Streaming STT backed by EvoFlow ``asr_registry.create_asr_session``."""
+    """Streaming STT backed by Pivot ``asr_registry.create_asr_session``."""
 
     def __init__(
         self,

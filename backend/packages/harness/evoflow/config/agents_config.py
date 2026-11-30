@@ -844,7 +844,7 @@ def xiaomi_front_desk_capability_defaults() -> dict[str, list[str] | None]:
     - ``tools``：角色可配置白名单含 bash；前台 ``xiaomi_*`` / ``platform`` 运行时强制挂载。
     - ``mcp_servers``：默认 ``[]``（不挂任何 MCP）。侧栏可按需加；**不再**默认全量。
     - ``skills``：写入 browser-use / computer-use 插件技能名（插件开关仍是总闸）。
-    - ``knowledge_vault_ids``：默认挂内置「EvoFlow 用户指南」。
+    - ``knowledge_vault_ids``：默认挂内置「Pivot 用户指南」。
     """
     skills: list[str] = []
     try:
@@ -993,7 +993,7 @@ _BUILTIN_SUBAGENT_UI_NAMES: dict[str, str] = {
 
 # Default image avatars for built-in agents (and main).
 # Format: "image" — file under agents/{code}/avatar.* seeded from packaged cutouts.
-# EvoFlow ``main`` 使用平台 logo（builtin_agent_avatars/main.png），非商务卡通人像。
+# Pivot ``main`` 使用平台 logo（builtin_agent_avatars/main.png），非商务卡通人像。
 # 小V uses a female gallery preset (not the shared ``main`` cutout).
 _XIAOMI_DEFAULT_AVATAR = "preset:analyst"
 _BUILTIN_AGENT_AVATARS: dict[str, str] = {
@@ -1337,7 +1337,7 @@ def ensure_builtin_agents_materialized() -> None:
             "main",
             {
                 "agent_type": "custom",
-                "agent_name": "EvoFlow",
+                "agent_name": "Pivot",
                 "description": "默认主智能体：问答、改代码、直接办事。",
                 "skills": list(main_skill_bundle),
                 "avatar": _BUILTIN_AGENT_AVATARS.get("main"),
@@ -1371,7 +1371,7 @@ def ensure_builtin_agents_materialized() -> None:
                     changed = True
             old_name = str(main_cfg.agent_name or "").strip()
             if old_name in {"", "小蜜", "Xiaomi", "main", "超级助手", "Evo Assistant"}:
-                main_full["agent_name"] = "EvoFlow"
+                main_full["agent_name"] = "Pivot"
                 changed = True
             old_desc = str(main_cfg.description or "").strip()
             if (

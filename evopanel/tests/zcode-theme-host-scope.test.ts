@@ -11,7 +11,7 @@ function resetDom(): void {
 beforeEach(resetDom)
 afterEach(resetDom)
 
-describe('zcode 主题在 EvoFlow 宿主里不得污染文档根', () => {
+describe('zcode 主题在 Pivot 宿主里不得污染文档根', () => {
   it('bridge host: 只写 .zcode-bridge-root，不写 html.dark', () => {
     const shell = document.createElement('div')
     shell.className = 'chat-react-full'

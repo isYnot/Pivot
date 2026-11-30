@@ -114,7 +114,7 @@ export function useChatLayoutResize(opts: {
         document.getElementById('shell-aside-overlay')?.classList.remove('visible')
         const title = aside?.querySelector('.react-chat-aside-toolbar-title') as HTMLElement | null
         if (title && !title.dataset.desktopTitle) {
-          title.dataset.desktopTitle = title.textContent || 'EvoFlow'
+          title.dataset.desktopTitle = title.textContent || 'Pivot'
           title.textContent = '对话'
         }
       } else {

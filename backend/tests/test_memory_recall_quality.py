@@ -46,7 +46,7 @@ def test_get_core_excludes_knowledge_encyclopedia(owned_memory_root: Path, monke
     )
     remember(
         ns,
-        "FastGPT 存架构：ContentOS 与 EvoFlow 记忆无关的百科长文",
+        "FastGPT 存架构：ContentOS 与 Pivot 记忆无关的百科长文",
         kind="knowledge",
         confidence=0.95,
         importance=0.95,
@@ -123,7 +123,7 @@ def test_weak_query_skips_archival(owned_memory_root: Path, monkeypatch: pytest.
     ns = agent_ns("main")
     remember(
         ns,
-        "EvoFlow 记忆与 ContentOS 无关噪声",
+        "Pivot 记忆与 ContentOS 无关噪声",
         layer="semantic",
         kind="knowledge",
         confidence=0.9,

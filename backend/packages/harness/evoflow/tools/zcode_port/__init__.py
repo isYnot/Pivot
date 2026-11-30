@@ -1,4 +1,4 @@
-"""ZCode search + shell tools, reimplemented for the EvoFlow Python harness.
+"""ZCode search + shell tools, reimplemented for the Pivot Python harness.
 
 Grep 仍可注册；Glob 已撤除（按名查找走 Bash）。embedded search 开启时
 也不再挂 Grep，由 Bash find/grep 接管。

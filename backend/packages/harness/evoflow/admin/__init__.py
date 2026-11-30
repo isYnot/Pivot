@@ -1,4 +1,4 @@
-"""EvoFlow admin services — config/persistence operations without tools coupling."""
+"""Pivot admin services — config/persistence operations without tools coupling."""
 
 # 修复依据：此前本包 __init__ 模块级全量 import 13 个 admin 子模块，导致仅 import
 # evoflow.admin.errors（如 evoflow/cli/common.py）也会经 admin.agents →

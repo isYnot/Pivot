@@ -136,7 +136,7 @@ def _apply_multi_session_concurrency_env() -> None:
 def apply_langgraph_file_persistence_policy() -> str:
     """Decide whether LangGraph API may keep ``.langgraph_api/*.pckl`` on disk.
 
-    EvoFlow already persists graph state via ``checkpointer`` (sqlite/postgres).
+    Pivot already persists graph state via ``checkpointer`` (sqlite/postgres).
     The LG inmem file store is a *second* dump of the same runs — multi-GB
     pickles that get mmap'd into RSS on every Agent Runtime start. When our
     durable checkpointer is configured, turn that store off unless the operator
@@ -175,7 +175,7 @@ def apply_langgraph_server_env(*, home: Path | None = None) -> dict[str, str]:
     """Point LangGraph API at a sqlite file under ``EVOFLOW_HOME`` (not ``:memory:``).
 
     Tauri / ``gateway_entry --mode langgraph`` call this before ``run_server`` so
-    thread registry survives process restarts when paired with EvoFlow checkpointer config.
+    thread registry survives process restarts when paired with Pivot checkpointer config.
     """
     from evoflow.desktop_stdio import apply_windows_stdio_fixes
 
@@ -188,7 +188,7 @@ def apply_langgraph_server_env(*, home: Path | None = None) -> dict[str, str]:
     data_dir = langgraph_api_data_dir(home)
     db_file = data_dir / "langgraph.db"
     db_uri = f"sqlite:///{db_file.as_posix()}"
-    # Default false, then policy may flip to true when EvoFlow sqlite/postgres
+    # Default false, then policy may flip to true when Pivot sqlite/postgres
     # checkpointer already owns durable state (split ``--mode langgraph`` used
     # to skip that flip and reload multi-GB ``*.pckl`` every start).
     env_patch = {

@@ -1,6 +1,6 @@
 ---
 name: diagnosing-mcp
-description: Use to diagnose and fix EvoFlow MCP (Model Context Protocol) server configuration problems. Applies when an MCP server will not connect, its tools (mcp__server__tool) do not appear, it shows as disabled or failed, connections time out, a command cannot be found, template variables are not expanded, or a server defined in a configuration file has no effect. Provides configuration locations, how to inspect status, common pitfalls, and a step-by-step localization and repair workflow.
+description: Use to diagnose and fix Pivot MCP (Model Context Protocol) server configuration problems. Applies when an MCP server will not connect, its tools (mcp__server__tool) do not appear, it shows as disabled or failed, connections time out, a command cannot be found, template variables are not expanded, or a server defined in a configuration file has no effect. Provides configuration locations, how to inspect status, common pitfalls, and a step-by-step localization and repair workflow.
 ---
 
 # Diagnosing MCP Configuration
@@ -51,12 +51,12 @@ Each server entry supports:
 
 ### Tools appear but with wrong names
 
-- EvoFlow names tools as `mcp__{server}__{tool}`. If you see `mcp__github__create_issue`, the server name is `github` and the tool is `create_issue`.
+- Pivot names tools as `mcp__{server}__{tool}`. If you see `mcp__github__create_issue`, the server name is `github` and the tool is `create_issue`.
 - If the server name contains special characters, they are sanitized. Check the server name in your config.
 
 ### Environment variables not expanded
 
-- EvoFlow supports `$VAR` and `${VAR}` syntax in `env`, `headers`, and `args`.
+- Pivot supports `$VAR` and `${VAR}` syntax in `env`, `headers`, and `args`.
 - If a variable is not set in the backend's environment, it expands to empty string.
 - Fix: set the variable in the backend's environment, or hardcode the value.
 
@@ -71,7 +71,7 @@ Each server entry supports:
 - **SQLite is authoritative**: editing `mcp.json` after initial seed does NOT update running config. You must either:
   - Restart the backend (re-seeds from file if SQLite is empty), or
   - Update SQLite directly, or
-  - Use the EvoFlow UI (Settings → MCP) which writes to SQLite.
+  - Use the Pivot UI (Settings → MCP) which writes to SQLite.
 
 ## 4. Step-by-step diagnosis workflow
 

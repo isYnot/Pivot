@@ -558,7 +558,7 @@ class PostStreamUiTransform:
                     and str(data_json.get("type") or "").strip() in ("RUN_ERROR", "model_error")
                 )
             ):
-                # EvoFlow：模型失败以 custom/model_error 事件出现（429 配额等）；
+                # Pivot：模型失败以 custom/model_error 事件出现（429 配额等）；
                 # RUN_ERROR wire 帧由 normalizer 在 finish 合成，另由
                 # _mark_run_error_if_emitted 扫描产出帧兜底。
                 self._saw_run_error = True

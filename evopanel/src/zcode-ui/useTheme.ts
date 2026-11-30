@@ -7,13 +7,13 @@ const STORAGE_KEY = "zcode-theme";
 const BROWSER_THEME_SURFACE_ATTRIBUTE = "data-zcode-browser-theme-surface";
 
 /**
- * EvoFlow 桥接宿主标记。
+ * Pivot 桥接宿主标记。
  *
- * zcode-ui 在 EvoFlow 里只作为组件库（V4 时间线 / 右侧预览面板 / 代码查看器），
+ * zcode-ui 在 Pivot 里只作为组件库（V4 时间线 / 右侧预览面板 / 代码查看器），
  * 从不独立挂载整个 App。但 ``store/index.ts`` 在模块加载时就会执行 ``applyTheme()``，
  * 把 ``dark`` / ``theme-zai-*`` 写到 ``<html>`` 上。
  *
- * EvoFlow 自身用 ``data-theme`` 管理明暗，同时又有 300+ 条 ``html.dark`` 规则，
+ * Pivot 自身用 ``data-theme`` 管理明暗，同时又有 300+ 条 ``html.dark`` 规则，
  * 于是只要第一次渲染 zcode-ui 组件（例如点开代码查看器），整站就被切成暗色 ——
  * 表现为「打开文件后右侧面板发黑，连知识库都变黑」。
  *
@@ -21,7 +21,7 @@ const BROWSER_THEME_SURFACE_ATTRIBUTE = "data-zcode-browser-theme-surface";
  */
 const BRIDGE_ROOT_CLASS = "zcode-bridge-root";
 
-/** EvoFlow 宿主实际明暗（data-theme），桥接场景据此决定 zcode token 明暗。 */
+/** Pivot 宿主实际明暗（data-theme），桥接场景据此决定 zcode token 明暗。 */
 function hostResolvedTheme(): ResolvedTheme {
   if (typeof document === "undefined") return "light";
   const root = document.documentElement;
@@ -30,11 +30,11 @@ function hostResolvedTheme(): ResolvedTheme {
 }
 
 /**
- * 是否运行在 EvoFlow 宿主页（而非独立 ZCode 页面）。
+ * 是否运行在 Pivot 宿主页（而非独立 ZCode 页面）。
  *
  * 注意时序：``store/index.ts`` 在模块加载时就 applyTheme，此时桥接容器可能尚未挂载，
  * 所以不能只靠 querySelector 判空 —— 那样会退回改 ``<html>``，整站变暗。
- * EvoFlow 壳层固定渲染 ``.chat-react-full`` / ``.shell-react-root`` 等宿主类，
+ * Pivot 壳层固定渲染 ``.chat-react-full`` / ``.shell-react-root`` 等宿主类，
  * 任一命中即视为桥接宿主。
  */
 const HOST_MARKERS = [
@@ -66,9 +66,9 @@ function getSystemTheme(): ResolvedTheme {
 /**
  * 解析主题偏好为实际明暗。
  *
- * 桥接宿主（EvoFlow）里必须跟随宿主 ``data-theme``，不能信 store 里的
+ * 桥接宿主（Pivot）里必须跟随宿主 ``data-theme``，不能信 store 里的
  * ``zcode-theme``：那份值是 zcode 独立应用自己的偏好（默认 ``zai-dark``），
- * 与 EvoFlow 当前明暗无关。以前只看 store 值，导致右侧预览件在浅色站里
+ * 与 Pivot 当前明暗无关。以前只看 store 值，导致右侧预览件在浅色站里
  * 用暗色代码主题 —— 代码块底色和面板配色对不上，表现为「看得见但看不清」。
  */
 export function resolveTheme(theme: Theme, hostResolved?: ResolvedTheme): ResolvedTheme {
@@ -137,7 +137,7 @@ export function replayThemeIntoBridgeRoots(theme: Theme = "zai-dark"): void {
 
 export function applyTheme(theme: Theme) {
   const bridge = isBridgeHost();
-  // 桥接宿主跟随 EvoFlow 自己的 data-theme：zcode 默认 zai-dark 会让右侧
+  // 桥接宿主跟随 Pivot 自己的 data-theme：zcode 默认 zai-dark 会让右侧
   // 代码面板 / 预览件在浅色站里突兀发黑。
   const resolved: ResolvedTheme = bridge ? hostResolvedTheme() : resolveTheme(theme);
   const appliedTheme: Theme = bridge
@@ -158,7 +158,7 @@ export function applyTheme(theme: Theme) {
   }
   // 容器尚未挂载时不缓存 lastAppliedTheme 的成功状态，便于挂载后重放。
   if (targets.length === 0) lastAppliedTheme = null;
-  // 浏览器原生主题面（工具栏 / overscroll）只属于独立页，桥接宿主由 EvoFlow 自己管。
+  // 浏览器原生主题面（工具栏 / overscroll）只属于独立页，桥接宿主由 Pivot 自己管。
   if (targets[0] === document.documentElement) syncBrowserThemeSurface(resolved);
   return targets.length > 0;
 }
@@ -205,7 +205,7 @@ export function useTheme() {
 /**
  * 跟随宿主 ``data-theme`` 的明暗值（桥接场景）。
  *
- * 独立的 zcode store 只在自己 setTheme 时重渲染；EvoFlow 切主题是改
+ * 独立的 zcode store 只在自己 setTheme 时重渲染；Pivot 切主题是改
  * ``document.documentElement.dataset.theme``，zcode 组件收不到通知，
  * 已挂载的代码块会停在旧配色。这里用 MutationObserver 监听宿主属性，
  * 把变化转成一个可订阅的 hook，避免每个消费点各自观察。
@@ -220,7 +220,7 @@ export function useHostResolvedTheme(): ResolvedTheme {
     sync();
     if (typeof MutationObserver === "undefined") return;
     const observer = new MutationObserver(sync);
-    // 只关心明暗相关属性：class（兼容 html.dark）与 data-theme（EvoFlow 主用）。
+    // 只关心明暗相关属性：class（兼容 html.dark）与 data-theme（Pivot 主用）。
     observer.observe(root, { attributes: true, attributeFilter: ["class", "data-theme"] });
     return () => observer.disconnect();
   }, []);

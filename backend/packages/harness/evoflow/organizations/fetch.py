@@ -52,14 +52,14 @@ def parse_github_raw_repo(catalog_url: str) -> dict[str, str] | None:
 
 
 def _download_bytes(url: str, *, timeout: int = 60) -> bytes:
-    req = Request(url, headers={"User-Agent": "EvoFlow-OrgPack/1.0"})
+    req = Request(url, headers={"User-Agent": "Pivot-OrgPack/1.0"})
     with urlopen(req, timeout=timeout) as resp:  # noqa: S310 — caller-controlled market/zip URL
         return resp.read()
 
 
 def _download_to_file(url: str, dest: Path, *, timeout: int = 1800) -> int:
     """Stream a URL to disk (LAN market zips can be multi-GB; avoid RAM soak)."""
-    req = Request(url, headers={"User-Agent": "EvoFlow-OrgPack/1.0"})
+    req = Request(url, headers={"User-Agent": "Pivot-OrgPack/1.0"})
     written = 0
     with urlopen(req, timeout=timeout) as resp:  # noqa: S310 — caller-controlled market/zip URL
         with dest.open("wb") as out:

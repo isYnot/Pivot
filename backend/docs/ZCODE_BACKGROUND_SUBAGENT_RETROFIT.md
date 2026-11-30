@@ -1,8 +1,8 @@
-# ZCode 后台子代理架构分析与 EvoFlow 改造方案
+# ZCode 后台子代理架构分析与 Pivot 改造方案
 
 > 分析对象:ZCode v3.18.2(全部结论经代码逐行验证,file:line 可查)
 > 目的:回答「对话中派了子代理 → 对话正常结束 → 子代理干完后对话自动继续回复」是怎么做到的,
-> 以及 EvoFlow 怎么把这套体系搬到自己的"员工派工 / 后台触发 / 工作流"场景。
+> 以及 Pivot 怎么把这套体系搬到自己的"员工派工 / 后台触发 / 工作流"场景。
 > 分析时间:2026-11-14
 
 ---
@@ -154,12 +154,12 @@ genuine user message in this conversation. …
    "至少有一次终态可见",不丢也不重;
 5. **代际 fencing**:rewind 分支代贯穿任务与通知,新分支永远干净。
 
-## 四、EvoFlow 现状对照
+## 四、Pivot 现状对照
 
-EvoFlow 已经有一次"第一代移植"(`tools/zcode_port/notify_continuation.py`,
+Pivot 已经有一次"第一代移植"(`tools/zcode_port/notify_continuation.py`,
 模块名就是从 ZCode 移植的):
 
-| 能力 | ZCode | EvoFlow 现状 |
+| 能力 | ZCode | Pivot 现状 |
 | --- | --- | --- |
 | 派发即返回 | ✅ async_launched,主 turn 自然结束 | ⚠️ **同步轮询仍是主路径**(task_tool 在 turn 内 poll,900s 超时,前面已修但语义仍是阻塞);detach 是可选项(普通聊天默认 detach) |
 | 完成唤醒 | ✅ 通知即 runtime command,空闲立即开新轮 | ✅ 已有 `schedule_task_notification_turn`(LangGraph 入队新 turn,busy 时 enqueue)——**骨架在** |
@@ -221,7 +221,7 @@ EvoFlow 已经有一次"第一代移植"(`tools/zcode_port/notify_continuation.p
 ZCode 这套体系的本质:**"派发"和"等待"是两个独立的状态机,靠一条持久化的
 通知命令队列缝合**。主对话的生命周期(talk)与子代理的生命周期(work)各自
 独立推进,汇合点只有一个——通知入队;而这条队列自带优先级、合批、CAS 认领、
-持久账本和分支 fencing。EvoFlow 已经把"缝合点"移植过来了
+持久账本和分支 fencing。Pivot 已经把"缝合点"移植过来了
 (`notify_continuation.py`),缺的是队列的可靠性层(账本/CAS/合批/fencing)和
 "派发默认不阻塞"的产品语义——这正是阶段 A/B 要补的,也是"员工派工"体验
 能否立起来的地基。

@@ -1,4 +1,4 @@
-"""ChannelManager — consumes inbound messages and dispatches them to the EvoFlow agent via LangGraph Server."""
+"""ChannelManager — consumes inbound messages and dispatches them to the Pivot agent via LangGraph Server."""
 
 from __future__ import annotations
 
@@ -896,7 +896,7 @@ def _is_thread_busy_error(exc: BaseException | None) -> bool:
 
 def _is_startup_gate_error(exc: BaseException | None) -> bool:
     """Detect transient 'Gateway starting up' errors that should be retried.
-    
+
     These are 503 errors from StartupGateMiddleware indicating the Gateway
     or LangGraph is still initializing. They're temporary and should retry.
     """
@@ -1942,7 +1942,7 @@ def _prepare_artifact_delivery(
 
 
 class ChannelManager:
-    """Core dispatcher that bridges IM channels to the EvoFlow agent.
+    """Core dispatcher that bridges IM channels to the Pivot agent.
 
     It reads from the MessageBus inbound queue, creates/reuses threads on
     the LangGraph Server, sends messages via ``runs.wait``, and publishes
@@ -2963,7 +2963,7 @@ class ChannelManager:
             except Exception:
                 logger.debug("[Manager] failed to set feishu bridge context", exc_info=True)
 
-        # Look up existing EvoFlow thread (Feishu: isolated per bot account_id).
+        # Look up existing Pivot thread (Feishu: isolated per bot account_id).
         thread_id = self._lookup_bound_thread_id(msg) or None
         if thread_id:
             logger.info(

@@ -1,7 +1,7 @@
-# EvoFlow Design System
+# Pivot Design System
 
 Portable design system for AI-assisted UI work in this repository.
-Heavily inspired by ZCode's DESIGN.md with adaptations for EvoFlow's product character.
+Heavily inspired by ZCode's DESIGN.md with adaptations for Pivot's product character.
 
 This file is meant for coding agents. When generating or editing UI in this repo, follow this file before inventing new visual rules.
 
@@ -9,7 +9,7 @@ This file is meant for coding agents. When generating or editing UI in this repo
 
 ## 最高优先级 UI 约束：字号令牌
 
-EvoFlow 当前处于**字号体系迁移期**，两套刻度并存：
+Pivot 当前处于**字号体系迁移期**，两套刻度并存：
 
 ### [新] `--ef-text-*`（推荐，新代码一律用这套）
 
@@ -61,7 +61,7 @@ EvoFlow 当前处于**字号体系迁移期**，两套刻度并存：
 
 ## 产品性格
 
-EvoFlow 是智能体驱动的企业工作空间。界面应当感觉**冷静、密集、可操作**，而非装饰性。
+Pivot 是智能体驱动的企业工作空间。界面应当感觉**冷静、密集、可操作**，而非装饰性。
 
 设计面向：
 - 长会话、高信息密度

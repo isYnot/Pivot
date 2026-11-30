@@ -6,8 +6,8 @@
 
 - 姓名：景银泰（自然人）
 - 对外名号：EvovexAI
-- 联系邮箱：[cloud@evovexai.com](mailto:cloud@evovexai.com)
-- 项目官网：[https://www.evovexai.com](https://www.evovexai.com)
+- 联系邮箱：
+- 项目官网：
 
 ## 版权标识
 
@@ -29,4 +29,4 @@ Copyright © 2026 景银泰（EvovexAI）. All rights reserved.
 
 ---
 
-如需确认授权、商用或署名相关事宜，请联系 [cloud@evovexai.com](mailto:cloud@evovexai.com)。
+如需确认授权、商用或署名相关事宜，请联系 。

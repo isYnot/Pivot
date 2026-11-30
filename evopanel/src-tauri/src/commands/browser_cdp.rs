@@ -508,7 +508,7 @@ fn call_cdp_locked(
             "targetInfos": [{
                 "targetId": format!("evoflow-embed-{label}"),
                 "type": "page",
-                "title": "EvoFlow Browser",
+                "title": "Pivot Browser",
                 "url": url,
                 "attached": true,
                 "canAccessOpener": false

@@ -100,7 +100,7 @@ def test_install_skill_plugin_and_describe(service: PluginManagementService) -> 
     assert "skill" in kinds
     skill_group = next(group for group in described["components"] if group["kind"] == "skill")
     assert skill_group["items"][0]["name"] == "greeting"
-    assert described.get("metadata", {}).get("author") == "EvoFlow"
+    assert described.get("metadata", {}).get("author") == "Pivot"
 
 
 def test_enable_state_persists(service: PluginManagementService) -> None:
@@ -242,7 +242,7 @@ def test_component_enumeration_on_bundled_plugin() -> None:
     groups = enumerate_plugin_components(root, manifest)
     kinds = [group["kind"] for group in groups]
     assert kinds == ["command"]
-    assert groups[0]["items"] == [{"name": "hello", "description": "打一声来自 EvoFlow 插件体系的招呼"}]
+    assert groups[0]["items"] == [{"name": "hello", "description": "打一声来自 Pivot 插件体系的招呼"}]
 
 
 def test_validate_source_reports_local_marketplace(service: PluginManagementService, tmp_path: Path) -> None:

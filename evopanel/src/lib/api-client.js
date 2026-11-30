@@ -1,9 +1,9 @@
 /**
  * 任务管理 API 客户端
  * 文件：evopanel/src/lib/api-client.js
- * 
+ *
  * 封装所有与任务管理相关的后端 API 调用
- * 参考文档：EvoFlow 前端实现进度.md - Task 1.1
+ * 参考文档：Pivot 前端实现进度.md - Task 1.1
  */
 
 /**
@@ -208,7 +208,7 @@ export const tasksAPI = {
       }
       const response = await fetch(apiUrl('/tasks'), {
         method: 'POST',
-        headers: { 
+        headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
@@ -238,7 +238,7 @@ export const tasksAPI = {
       }
       const response = await fetch(apiUrl(`/tasks/${taskId}/start`), {
         method: 'POST',
-        headers: { 
+        headers: {
           'Accept': 'application/json'
         }
       })
@@ -266,7 +266,7 @@ export const tasksAPI = {
       }
       const response = await fetch(apiUrl(`/tasks/${taskId}/stop`), {
         method: 'POST',
-        headers: { 
+        headers: {
           'Accept': 'application/json'
         }
       })
@@ -338,7 +338,7 @@ export const tasksAPI = {
     try {
       const response = await fetch(apiUrl(`/tasks/${taskId}/cancel`), {
         method: 'POST',
-        headers: { 
+        headers: {
           'Accept': 'application/json'
         }
       })
@@ -427,7 +427,7 @@ export const tasksAPI = {
     try {
       const response = await fetch(apiUrl(`/tasks/${taskId}/authorize-execution`), {
         method: 'POST',
-        headers: { 
+        headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
@@ -471,7 +471,7 @@ export const tasksAPI = {
       }
       const response = await fetch(apiUrl(`/tasks/${taskId}`), {
         method: 'PUT',
-        headers: { 
+        headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
@@ -614,13 +614,13 @@ export const tasksAPI = {
     try {
       const response = await fetch(apiUrl(`/tasks/${taskId}/conversation/message`), {
         method: 'POST',
-        headers: { 
+        headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
-        body: JSON.stringify({ 
-          content, 
-          thread_id: threadId 
+        body: JSON.stringify({
+          content,
+          thread_id: threadId
         })
       })
       if (!response.ok) {
@@ -647,7 +647,7 @@ export const tasksAPI = {
       }
       const response = await fetch(apiUrl(`/tasks/${taskId}`), {
         method: 'DELETE',
-        headers: { 
+        headers: {
           'Accept': 'application/json'
         }
       })
@@ -701,10 +701,10 @@ export const tasksAPI = {
     try {
       const params = new URLSearchParams()
       if (options.limit !== undefined) params.append('limit', options.limit)
-      
+
       const queryString = params.toString()
       const url = apiUrl(`/tasks/${taskId}/execution-history/${executionId}/output${queryString ? '?' + queryString : ''}`)
-      
+
       const response = await fetch(url)
       if (!response.ok) {
         if (response.status === 404) {
@@ -776,30 +776,30 @@ export class APIError extends Error {
  */
 export async function withRetry(fn, maxRetries = 3, delay = 1000) {
   let lastError
-  
+
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
       return await fn()
     } catch (error) {
       lastError = error
-      
+
       // 如果是 4xx 错误，不重试
       if (error.statusCode && error.statusCode >= 400 && error.statusCode < 500) {
         throw error
       }
-      
+
       // 最后一次尝试失败
       if (attempt === maxRetries) {
         break
       }
-      
+
       // 等待后重试（指数退避）
       const waitTime = delay * Math.pow(2, attempt - 1)
       console.warn(`Attempt ${attempt} failed, retrying in ${waitTime}ms...`, error)
       await new Promise(resolve => setTimeout(resolve, waitTime))
     }
   }
-  
+
   throw lastError
 }
 

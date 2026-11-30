@@ -249,7 +249,7 @@ _ALLOWED_INVOKE_OBS_KINDS = frozenset({"hosted_panel", "hosted_closure", "openai
 
 
 class ModelInvokeRequest(BaseModel):
-    """Invoke a configured EvoFlow model (same stack as main chat)."""
+    """Invoke a configured Pivot model (same stack as main chat)."""
 
     model_name: str | None = Field(
         default=None,
@@ -275,7 +275,7 @@ class ModelInvokeResponse(BaseModel):
     "/models/invoke",
     response_model=ModelInvokeResponse,
     summary="Invoke configured model",
-    description="Run one chat completion using EvoFlow DB-backed model config, same as the main agent stack. "
+    description="Run one chat completion using Pivot DB-backed model config, same as the main agent stack. "
     "content may be a string or OpenAI multimodal array (vision).",
 )
 async def invoke_configured_model(request: ModelInvokeRequest) -> ModelInvokeResponse:

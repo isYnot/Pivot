@@ -1,4 +1,4 @@
-"""Retention helpers for EvoFlow SQLite databases and logs."""
+"""Retention helpers for Pivot SQLite databases and logs."""
 
 from __future__ import annotations
 

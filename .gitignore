@@ -1,4 +1,4 @@
-# EvoFlow docker image cache
+# Pivot docker image cache
 docker/.cache/
 # Internal design/plan docs (not for version control)
 .internal-docs/
@@ -264,7 +264,7 @@ backend/debug.py
 # Per-thread harness runtime (mission state, local agent copies)
 backend/.evoflow/threads/
 
-# EvoFlow runtime data (SQLite DBs, state, etc.)
+# Pivot runtime data (SQLite DBs, state, etc.)
 backend/.evoflow/data/
 
 # Local one-off helper scripts
@@ -366,7 +366,7 @@ docs/roles/
 backend/docs/roles/
 tmp_media_analysis.txt
 
-# EvoFlow runtime caches (generated at runtime; never commit)
+# Pivot runtime caches (generated at runtime; never commit)
 **/.evoflow_user_guide_fingerprint
 docs/.evoflow_user_guide_fingerprint
 
@@ -388,7 +388,7 @@ skills/devops/commit-push-release/
 # Local editor / Cursor Agent state (maintainer skills live under scripts/maintainer/skills/)
 .cursor/
 plugins/trae/
-# Client updater channel lives on public EvovexAI/EvoFlow only (draft under scripts/maintainer/update/)
+# Client updater channel lives on public EvovexAI/Pivot only (draft under scripts/maintainer/update/)
 /update/
 # One-off workflow param samples (not product source)
 /workflows/

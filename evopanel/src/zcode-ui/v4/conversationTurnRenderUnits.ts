@@ -74,7 +74,7 @@ interface BuildConversationTurnRenderUnitsOptions {
   nowMs?: number;
   sessionPhase?: SessionPhase;
   /**
-   * 与右下角停止按钮同源（EvoFlow selectedTurnBusy / V4 control.canStop）。
+   * 与右下角停止按钮同源（Pivot selectedTurnBusy / V4 control.canStop）。
    * 旁观飞书时 turnHeader 可能已是 completed，但会话仍 busy——末轮须跟停止按钮一致亮齿轮。
    */
   sessionBusy?: boolean;
@@ -246,7 +246,7 @@ function splitTurnTailRows(rows: readonly AssistantWorkRow[]): {
 
 function readToolCallVisualDisplay(row: Extract<AssistantWorkRow, { kind: "toolCall" }>) {
   // 协议双通道：顶层 display（旧 Node REPL / browser_turn_end）与
-  // output.display（EvoFlow CUA / 文件 diff 等 canonical 位置）。
+  // output.display（Pivot CUA / 文件 diff 等 canonical 位置）。
   return row.display ?? row.output?.display;
 }
 
@@ -261,7 +261,7 @@ function isBrowserTurnEndRow(row: AssistantWorkRow): boolean {
   ) {
     return true;
   }
-  // EvoFlow CUA：带 media 的截图卡若留在「已工作」里，回合结束后折叠就看不见。
+  // Pivot CUA：带 media 的截图卡若留在「已工作」里，回合结束后折叠就看不见。
   // 提到轮尾（最终答复之后、操作栏之前），与 browser_turn_end 同理。
   // 绑渠道扫码不整卡上提：工具行留原位，仅由轮尾 BindChannelTurnCards 挂码。
   if (
@@ -803,7 +803,7 @@ function buildRenderUnits(
  * 3s 隐藏窗口）时，缓存键才额外带上对应输入。跨段规则在合并时处理：
  * - 尾轮 unit 被过滤掉时，历史末项按最后一轮重新归一化（tailDropped）；
  * - 尾轮给历史段提供 empty-run 撤销种子（stripStaleEmptyRunNotices 的 seed）。
- * EvoFlow 相对上游的语义差异（sessionBusy 末轮权威、隐藏 provider context、错挂行丢弃、
+ * Pivot 相对上游的语义差异（sessionBusy 末轮权威、隐藏 provider context、错挂行丢弃、
  * CUA/platform 媒体轮尾上提、empty-run 占位）都在 materializeDraftUnit/resolveTurnRunning/
  * strip 内部消化，选择器只负责「哪一段需要重算」。
  */

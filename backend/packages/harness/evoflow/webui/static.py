@@ -68,7 +68,7 @@ def resolve_evopanel_dist_dir() -> Path | None:
         # so LAN ``http://<ip>:8382/`` returned 404.
         if (ancestor / "evopanel").is_dir() and (ancestor / "backend").is_dir():
             break
-        if ancestor.name in {"EvoFlow", "github"}:
+        if ancestor.name in {"Pivot", "github"}:
             break
 
     return None

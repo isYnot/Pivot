@@ -221,7 +221,7 @@ export function ChatHeaderHelpMenu(): ReactNode {
 
   const openDocs = () => {
     close()
-    // 内置「EvoFlow 用户指南」owned 知识库（与 page-help.js USER_GUIDE_KB_ID 一致）
+    // 内置「Pivot 用户指南」owned 知识库（与 page-help.js USER_GUIDE_KB_ID 一致）
     window.location.hash = `/knowledge/owned/${encodeURIComponent('kb_builtin_user_guide')}`
   }
 
@@ -458,7 +458,7 @@ export function ChatHeaderHelpMenu(): ReactNode {
             </button>
             <button type="button" role="menuitem" className="react-chat-header-menu-item" onClick={openAbout}>
               <Info className="react-chat-header-icon" aria-hidden />
-              <span>关于 EvoFlow</span>
+              <span>关于 Pivot</span>
             </button>
           </div>
         </>

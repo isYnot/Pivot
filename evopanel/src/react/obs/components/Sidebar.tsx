@@ -30,7 +30,7 @@ export function Sidebar({ active, onChange }: { active: NavKey; onChange: (key: 
       <div className="brand">
         <div className="brand-mark">E</div>
         <div>
-          <strong>EvoFlow</strong>
+          <strong>Pivot</strong>
           <span>Observability</span>
         </div>
       </div>

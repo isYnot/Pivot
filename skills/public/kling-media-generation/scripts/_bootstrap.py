@@ -1,4 +1,4 @@
-"""Load EvoFlow 媒体 Key（SQLite）到环境变量，供 agnes_api.py 等脚本使用。"""
+"""Load Pivot 媒体 Key（SQLite）到环境变量，供 agnes_api.py 等脚本使用。"""
 
 from __future__ import annotations
 

@@ -10,7 +10,7 @@
 完整 v4 schema 见 ``ZCode/packages/shared/src/zcode-protocol-v4/``。
 
 H1 简化：frame.payload 直接是 ``dict[str, Any]``，由 dispatcher（前后端都从
-``payload[kind]`` 自查）分发到对应 row 类型。落地到 EvoFlow 时再升级为 zod/pydantic
+``payload[kind]`` 自查）分发到对应 row 类型。落地到 Pivot 时再升级为 zod/pydantic
 discriminator。
 """
 

@@ -1,6 +1,6 @@
 # 配置你的第一个模型
 
-> **没有模型，EvoFlow 什么都干不了。你得先接一个 AI 模型。**
+> **没有模型，Pivot 什么都干不了。你得先接一个 AI 模型。**
 >
 > 比如你用 DeepSeek：
 > 1. 去 DeepSeek 官网申请一个 API Key
@@ -11,7 +11,7 @@
 
 ## 你将学到什么
 
-- 在 EvoFlow 中添加对话模型（API Key 或 ChatGPT / Codex 账号登录）
+- 在 Pivot 中添加对话模型（API Key 或 ChatGPT / Codex 账号登录）
 - 配置 OpenAI 兼容服务商
 - 设置主模型；知道同页还有生图生视频 / 向量 / 语音 / 套餐
 
@@ -73,13 +73,13 @@
 
 ## 常见问题
 
-**回复写到一半停了、`output_tokens` 正好 8192？**  
+**回复写到一半停了、`output_tokens` 正好 8192？**
 把该模型的 **`max_tokens` 调大**（思考模式会占用输出预算）。
 
-**旧版 `config.yaml` 里还有 models 块？**  
+**旧版 `config.yaml` 里还有 models 块？**
 可删除；保留也会被启动逻辑忽略。一次性迁移可用 `sync_models_from_yaml_to_db`（见 `evoflow.persistence.bootstrap`）。
 
-**ChatGPT Plus 能不能当 API Key 用？**  
+**ChatGPT Plus 能不能当 API Key 用？**
 网页 Plus ≠ API。要用订阅额度走 **ChatGPT / Codex 账号登录**；要用按量 API 仍需 OpenAI API Key 或兼容网关。
 
 ## 下一步

@@ -36,7 +36,7 @@ def mirror_session(monkeypatch: pytest.MonkeyPatch) -> str:
 def test_empty_stream_retry_does_not_duplicate_user_input(mirror_session: str) -> None:
     """空流 auto-retry：同 message_id 再 note + RUN_STARTED 不得叠第二颗用户气泡。
 
-    用户日志（EvoFlow-logs-20261101-180035）：模型无 SSE → empty stream auto-retry
+    用户日志（Pivot-logs-20261101-180035）：模型无 SSE → empty stream auto-retry
     → RUN_STARTED while prior turn open → 界面出现两次「你好」。
     """
     tid = mirror_session + "-empty-retry"

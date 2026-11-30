@@ -1,4 +1,4 @@
-"""V4 conversation hub — ZCode v4 wire 协议的 EvoFlow 服务端实现。
+"""V4 conversation hub — ZCode v4 wire 协议的 Pivot 服务端实现。
 
 对齐 ``evopanel/src/zcode-shared/zcode-protocol-v4/`` 的 zod schema：
 
@@ -286,7 +286,7 @@ class _SessionState:
     """assistant 反馈（rowId/messageId → like|dislike）；v1 shell 只记录不持久化。"""
     _queue_admission_seq: int = 0
     """queue 项 admissionSeq 计数（与 command inbox 的 admission 序独立递增）。"""
-    # ZCode workflowRuns 投影（EvoFlow：由 collab 任务映射；进 snapshot / journal 查询）
+    # ZCode workflowRuns 投影（Pivot：由 collab 任务映射；进 snapshot / journal 查询）
     workflow_runs: list[dict[str, Any]] = field(default_factory=list)
     workflow_runs_revision: int = 0
     # 会话用量（快照路径从 DB rollup 建；mirror 轮末在此基础上累加并发 usage 增量）。
@@ -3499,8 +3499,8 @@ class V4ConversationHub:
         """echo 或真实 LLM（``EVOFLOW_V4_LLM=1`` + ``EVOFLOW_LLM_BASE_URL``）。"""
         if os.getenv("EVOFLOW_V4_LLM", "").strip() not in ("1", "true", "yes"):
             target = (
-                f"Echo from EvoFlow v4 shell: 我收到了「{text}」。"
-                "这是 EvoFlow v4 协议链路（wire v3 → topicWireDecoder → projection store）。"
+                f"Echo from Pivot v4 shell: 我收到了「{text}」。"
+                "这是 Pivot v4 协议链路（wire v3 → topicWireDecoder → projection store）。"
             )
             # chunk 64 字符 / 8ms = ~8KB/s，肉眼跟得上但不耗 CPU。
             for i in range(0, len(target), 64):

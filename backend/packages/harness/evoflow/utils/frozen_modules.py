@@ -1,7 +1,7 @@
 """Spawn argv for Python "worker modules" that must also work inside a frozen desktop EXE.
 
 【self-evolution-bot · 2026-11-24 · 模型:deepseek-v4.1-flash】
-问题（现网实证，安装版 D:/EvoFlow/binaries/evoflow-gateway/evoflow-gateway.exe）：
+问题（现网实证，安装版 D:/Pivot/binaries/evoflow-gateway/evoflow-gateway.exe）：
   `search_code_index` 永远只回 "Workspace index is not ready — open the project in
   EvoPanel (index build) or wait for background indexing"，`.evoflow/code_index/index.db`
   只有 `meta` 三行 + 空表（fts_content 0 行、symbols 0 行），用户装完新版本就再也搜不到代码。

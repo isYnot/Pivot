@@ -1,6 +1,6 @@
 """``supports_thinking=false`` 的模型，请求体里不得出现任何 thinking 参数。
 
-报障（员工 wrap-up 环节，EvoFlow frozen_exe_tree）：
+报障（员工 wrap-up 环节，Pivot frozen_exe_tree）：
 
   TypeError: AsyncCompletions.create() got an unexpected keyword argument 'confirm'
   → 修好后：

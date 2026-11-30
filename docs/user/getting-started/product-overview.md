@@ -6,7 +6,7 @@
 > 2. **员工能配什么**：加人时填名称、系统提示词、部门、上级、知识库；更多设置里有能力来源、工作空间、工作模型、交工审核（需要审核 / 无需审核；编辑还可选「有风险才审」）、自动巡检。编辑岗位还可配工作方式、模型思考、系统提示词注入、知识库检索和预算。工具、技能可在员工编辑里改；装新连接器仍去设置。
 > 3. **怎么操作**：侧栏「BOT」→「加人」→ 填名称与系统提示词 →「确认加人」→ 打开自动巡检，或点「现在开始工作」，急活用小V 派活；多人同屏用 [部门群聊](../guides/chat/dept-group-chat.md)。交工后到任务中心确认或打回。字段见 [智能体员工](../guides/configuration/smart-employees.md)。
 
-> **比如你刚知道 EvoFlow，想搞清"这玩意儿到底能帮我干嘛？"**：
+> **比如你刚知道 Pivot，想搞清"这玩意儿到底能帮我干嘛？"**：
 >
 > - **写代码**：你让 AI"重构飞书渠道的消息格式化模块，拆文件、补单测、跑通过"——AI 自己拆步骤、写代码、跑测试
 > - **盯服务器**：设个目标"每小时检查 gateway 和 langgraph 是否健康，异常就推飞书"——跑 7 天自动停，中间不用管
@@ -21,13 +21,13 @@
 
 ## 一、产品一句话
 
-EvoFlow 是让 **Agent 把事做完** 的桌面/Web 产品：不只聊天，还能规划、授权执行、看板观测、定时值班、沉淀成可再跑的应用，并可接到飞书等 IM。
+Pivot 是让 **Agent 把事做完** 的桌面/Web 产品：不只聊天，还能规划、授权执行、看板观测、定时值班、沉淀成可再跑的应用，并可接到飞书等 IM。
 
 特别适合两类用法：
-1. **个人固定业务** — 多节点工作流在工作流（旧名「应用中心」）产品化，填参再跑；  
+1. **个人固定业务** — 多节点工作流在工作流（旧名「应用中心」）产品化，填参再跑；
 2. **组织协作** — 多个 AI 员工并行，关键环节审批 / 验收。
 
-适合：**多步、要结果、要可恢复** 的工作。  
+适合：**多步、要结果、要可恢复** 的工作。
 不太适合：只想随口问一句就走的轻量问答（也能聊，但不是主战场）。
 
 ---
@@ -42,7 +42,7 @@ EvoFlow 是让 **Agent 把事做完** 的桌面/Web 产品：不只聊天，还�
 | **业务与综合岗** | 运营、项目、行政 | 日报汇总、整理资料；习惯在 IM 办事 | 自动化、目标、飞书渠道、自然语言下指令 |
 | **团队赋能者** | Founder、数字化接口人 | 要给同事开箱角色，又要可控可观测 | 智能体、预设角色、任务中心、智能体员工 |
 
-**主战场**：个人与小团队（约 1～30 人），没有专职 AI 平台组，但需要长任务 + 多角色 + 桌面/IM。  
+**主战场**：个人与小团队（约 1～30 人），没有专职 AI 平台组，但需要长任务 + 多角色 + 桌面/IM。
 **暂不主打**：仅单次问答；要重度企业权限/审计的大型组织（需商用与专项集成）。
 
 更细的人群表见 [项目介绍](introduction.md) [[introduction|项目介绍]]。
@@ -83,7 +83,7 @@ EvoFlow 是让 **Agent 把事做完** 的桌面/Web 产品：不只聊天，还�
 ├── BOT      ── 加人、自动巡检、交工审核、工作汇报；小V 可临时委派；部门群多人同屏（文档称智能体员工）
 ├── 智能体   ── 人设 / 技能 / 连接器（MCP 插件）
 ├── 资产中心 ── 总览 / 画像 / 情感 / 长期记忆·过程 / 经验 / 反思 / 管理（`#/assets`）
-├── 知识库   ── 自有文档库 + 内置「EvoFlow 用户指南」：选择本地文件夹同步、检索、问 AI（`#/knowledge`）
+├── 知识库   ── 自有文档库 + 内置「Pivot 用户指南」：选择本地文件夹同步、检索、问 AI（`#/knowledge`）
 ├── Agent应用 ── 统一列表承载业务网页/系统；平台内打开；可接工作流/员工/知识库（`#/extensions`）
 └── 设置
     ├── 模型 · IM（含渠道多账号）· 通用（默认工作空间）
@@ -107,7 +107,7 @@ EvoFlow 是让 **Agent 把事做完** 的桌面/Web 产品：不只聊天，还�
 | BOT / 智能体员工 | 编内值班岗 + 自动巡检 + 交工审核；小V 委派；部门群多人同屏 | [指南](../guides/configuration/smart-employees.md) [[guides/configuration/smart-employees|指南]] · [教程](../tutorials/hire-first-smart-employee.md) [[tutorials/hire-first-smart-employee|教程]] · [概念](../explanation/smart-employees.md) [[explanation/smart-employees|概念]] | [employees API · CLI](../guides/integration/api-cli-employees-knowledge-workflow-tasks.md#employees) — `employees.list` / `dispatch`；`evoflow employees …` |
 | 智能体 | 能力包配置 | [智能体管理](../guides/configuration/agent-management.md) [[guides/configuration/agent-management|智能体管理]] | — |
 | 资产中心 | 用户资产∥BOT 资产；画像可共享、记忆互不共享；含情感与管理 | [概念](../explanation/asset-center.md) [[explanation/asset-center|资产中心概念]] · [操作](../guides/configuration/asset-center.md) [[guides/configuration/asset-center|资产中心]] | — |
-| 知识库 | 本地文件夹同步后检索、问 AI；含内置「EvoFlow 用户指南」；可绑 BOT | [知识库](../guides/configuration/knowledge-base.md) | [knowledge API · CLI](../guides/integration/api-cli-employees-knowledge-workflow-tasks.md#knowledge) — `knowledge.search` / `evoflow knowledge recall`；面板 REST `/api/knowledge/owned` |
+| 知识库 | 本地文件夹同步后检索、问 AI；含内置「Pivot 用户指南」；可绑 BOT | [知识库](../guides/configuration/knowledge-base.md) | [knowledge API · CLI](../guides/integration/api-cli-employees-knowledge-workflow-tasks.md#knowledge) — `knowledge.search` / `evoflow knowledge recall`；面板 REST `/api/knowledge/owned` |
 | Agent 应用 | 多来源业务应用统一列表，平台内打开；可接工作流 / AI 员工 / 知识库 | [概念](../explanation/agent-applications.md) · [操作](../guides/configuration/settings-capabilities.md) | — |
 | 设置治理套件 | 安全中心 · 费用 · 代码索引 · 资源市场 · 多用户/SSO | [设置](../guides/configuration/settings.md) [[guides/configuration/settings|设置]] · [资源市场](../guides/configuration/resource-packs.md) [[guides/configuration/resource-packs|资源包与资源市场]] · [生态对照](../explanation/ecosystem-comparison.md) [[explanation/ecosystem-comparison|生态对照]] | — |
 
@@ -166,23 +166,23 @@ flowchart TD
 
 ### 路径 A · 开发者：从需求到可运行小功能
 
-1. 配模型 → 绑工作区  
-2. 底部 **Plan**，用项目团队提示词（见 [项目级 Plan](../guides/chat/project-team-plan-workflow.md)）  
-3. 「开始执行」→ 看右侧工作流 / 任务中心  
-4. 跑通后可 **另存为应用** 供下次填参  
+1. 配模型 → 绑工作区
+2. 底部 **Plan**，用项目团队提示词（见 [项目级 Plan](../guides/chat/project-team-plan-workflow.md)）
+3. 「开始执行」→ 看右侧工作流 / 任务中心
+4. 跑通后可 **另存为应用** 供下次填参
 
 ### 路径 B · 运营：每日汇总推飞书
 
-1. 配模型 + 飞书渠道  
-2. **自动化** 选提示词（并选执行员工/智能体）或已发布工作流，配每天时刻  
-3. 点「运行」试一次 → 看历史 / 飞书是否收到  
+1. 配模型 + 飞书渠道
+2. **自动化** 选提示词（并选执行员工/智能体）或已发布工作流，配每天时刻
+3. 点「运行」试一次 → 看历史 / 飞书是否收到
 
 ### 路径 C · 小团队：岗位盯仓库
 
 1. 侧栏「BOT」点 **加人**，写清**系统提示词**；更多设置里绑仓库工作区，交工审核先选「需要审核」（教程 [加人](../tutorials/hire-first-smart-employee.md)）
-2. 打开 **自动巡检** → 处理待审批；交工后在任务中心看 **任务总结** 再验收  
-3. 临时目标可用 **小V** 委派该员工，或进 [部门群聊](../guides/chat/dept-group-chat.md) `@`，不必改系统提示词  
-4. 大工程仍走 Plan / 任务中心，不要全塞给值班岗  
+2. 打开 **自动巡检** → 处理待审批；交工后在任务中心看 **任务总结** 再验收
+3. 临时目标可用 **小V** 委派该员工，或进 [部门群聊](../guides/chat/dept-group-chat.md) `@`，不必改系统提示词
+4. 大工程仍走 Plan / 任务中心，不要全塞给值班岗
 
 ---
 
@@ -194,7 +194,7 @@ flowchart TD
 | 功能怎么点 | [操作指南总目录](../guides/README.md) [[guides/README|操作指南总目录]] |
 | 面板有哪些入口 | [EvoPanel 指南](../guides/configuration/evopanel-guide.md) [[guides/configuration/evopanel-guide|EvoPanel 指南]] |
 | 产品定义与能力清单 | [项目介绍](introduction.md) [[introduction|项目介绍]] |
-| 设计为什么这样 | [为什么是 EvoFlow](../explanation/why-evoflow.md) [[explanation/why-evoflow|为什么是 EvoFlow]] |
+| 设计为什么这样 | [为什么是 Pivot](../explanation/why-evoflow.md) [[explanation/why-evoflow|为什么是 Pivot]] |
 | 踩坑 | [FAQ](../guides/faq.md) [[guides/faq|FAQ]] |
 
 ---
@@ -203,7 +203,7 @@ flowchart TD
 
 - [[getting-started/introduction|项目介绍]] — 产品定义、能力清单与目标人群
 - [[getting-started/quick-start|5 分钟快速上手]] — 从安装到第一次对话
-- [[explanation/why-evoflow|为什么是 EvoFlow]] — 设计理念与核心差异
+- [[explanation/why-evoflow|为什么是 Pivot]] — 设计理念与核心差异
 - [[explanation/ecosystem-comparison|生态对照]] — 与 DF / 爱马仕 / Codex / 小龙虾的能力地图对照
 - [[guides/configuration/smart-employees|智能体员工]] — BOT 值班、交工与部门群
 - [[guides/configuration/asset-center|资产中心]] — 记忆 / 画像 / 情感

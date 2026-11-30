@@ -1,9 +1,8 @@
 # EvoPanel 贡献指南
 
-EvoPanel 是 EvoFlow 的桌面/Web 管理面板（`evopanel/`）。  
+EvoPanel 是 Pivot 的桌面/Web 管理面板（`evopanel/`）。
 仓库级流程（分支、CLA、PR、全仓 CI）以根目录 [CONTRIBUTING.md](../CONTRIBUTING.md) 为准；本文只写**面板相关**约定。
 
-> 官网：[www.evovexai.com](https://www.evovexai.com/) · 仓库：[EvovexAI/EvoFlow](https://github.com/EvovexAI/EvoFlow) · 许可：[PolyForm Noncommercial 1.0.0](../LICENSE)
 
 ---
 
@@ -15,12 +14,12 @@ EvoPanel 是 EvoFlow 的桌面/Web 管理面板（`evopanel/`）。
 | Rust | stable | Tauri v2 后端 |
 | 平台工具 | 见下 | 桌面构建 |
 
-- **Windows**：Visual Studio Build Tools（C++ 桌面开发）+ WebView2  
+- **Windows**：Visual Studio Build Tools（C++ 桌面开发）+ WebView2
 - **macOS / Linux**：`./scripts/dev.sh` 或 `npm run dev:tauri`
 
 ```bash
-git clone https://github.com/EvovexAI/EvoFlow.git
-cd EvoFlow/evopanel
+git clone <repository>
+cd Pivot/evopanel
 npm install
 ```
 
@@ -35,7 +34,7 @@ npm install
 
 ### 桌面壳（Tauri）与 Gateway sidecar
 
-克隆后的 `src-tauri/binaries/evoflow-gateway/` **只有占位**（真实 PyInstaller 产物不进 Git）。  
+克隆后的 `src-tauri/binaries/evoflow-gateway/` **只有占位**（真实 PyInstaller 产物不进 Git）。
 `tauri.conf.json` 需要该目录存在；正式安装包请走仓库打包脚本 / 公开仓 Release Actions。
 
 本地 `npm run dev:tauri` 推荐二选一（不要指望空目录里的 sidecar）：
@@ -129,5 +128,5 @@ npm run version:sync           # 按当前 VERSION 再同步一遍
 
 ## 问题反馈
 
-Bug / 需求：[GitHub Issues](https://github.com/EvovexAI/EvoFlow/issues)  
+Bug / 需求：GitHub Issues
 安全问题：见仓库 [SECURITY.md](../SECURITY.md)（若面板侧有 `evopanel/SECURITY.md` 也可对照）。

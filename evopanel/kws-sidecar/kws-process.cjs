@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * EvoFlow KWS sidecar — isolated Keyword Spotter child process.
+ * Pivot KWS sidecar — isolated Keyword Spotter child process.
  *
  * Why a child process: browser/Tauri WebView cannot load the npm Node WASM build
  * (NODERAWFS). Run sherpa-onnx here (Node), feed 16 kHz Float32 PCM from the UI.

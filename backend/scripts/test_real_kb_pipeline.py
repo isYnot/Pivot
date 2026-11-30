@@ -1,4 +1,4 @@
-"""Real end-to-end owned knowledge-base test against a running EvoFlow API.
+"""Real end-to-end owned knowledge-base test against a running Pivot API.
 
 This intentionally does not mock HTTP, parsers, embeddings, SQLite, or jobs.
 It creates real PDF/DOCX/XLSX/MD/TXT files, uploads them through port 8070,

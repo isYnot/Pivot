@@ -1,6 +1,6 @@
-# Kill bash/python/node orphans that still touch this EvoFlow install dir.
+# Kill bash/python/node orphans that still touch this Pivot install dir.
 # Used by installer-hooks.nsh (PREINSTALL / PREUNINSTALL) and safe to run manually:
-#   powershell -NoProfile -ExecutionPolicy Bypass -File kill-install-orphans.ps1 -InstallDir 'D:\app\EvoFlow'
+#   powershell -NoProfile -ExecutionPolicy Bypass -File kill-install-orphans.ps1 -InstallDir 'D:\app\Pivot'
 #
 # Never blanket-kills python.exe — only processes whose ExecutablePath or CommandLine
 # falls under -InstallDir (Agent bash background / extension runtimes).

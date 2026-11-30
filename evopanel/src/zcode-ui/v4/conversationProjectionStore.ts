@@ -1697,7 +1697,7 @@ export class ConversationProjectionStore {
 
   /**
    * 上拉历史统一经此打点（视口「查历史」滤芯）。
-   * EvoFlow 实际 transport=EvoFlowV4Transport→HTTP；不能只靠 agent RPC 腿。
+   * Pivot 实际 transport=EvoFlowV4Transport→HTTP；不能只靠 agent RPC 腿。
    */
   private async rowsRangeWithTap(
     params: {
@@ -1955,7 +1955,7 @@ export class ConversationProjectionStore {
   async loadAllOlder(opts?: {
     /**
      * 对齐 ZCode：日常问题导航 `rows/range` 分页直到 `!hasMore`（到 firstRowId）。
-     * 分享导出额外限 SHARE_CAP（EvoFlow 独有，避免一次钉 8k+）。
+     * 分享导出额外限 SHARE_CAP（Pivot 独有，避免一次钉 8k+）。
      */
     forShare?: boolean;
   }): Promise<ConversationTurnNavigatorHydrationResult> {

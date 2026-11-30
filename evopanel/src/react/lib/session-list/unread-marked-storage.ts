@@ -2,7 +2,7 @@ export const SS_UNREAD_MARKED_SESSIONS = 'evopanel_shell_session_unread'
 
 /**
  * 侧栏「标为未读」标记（对齐 zcode taskList.markAsUnread）。
- * zcode 持久在 task meta；EvoFlow 落 localStorage，点开会话即清除。
+ * zcode 持久在 task meta；Pivot 落 localStorage，点开会话即清除。
  */
 export function loadUnreadMarkedKeys(): Set<string> {
   try {

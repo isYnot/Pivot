@@ -362,11 +362,11 @@ pub fn write_mcp_config(config: Value) -> Result<(), String> {
     fs::write(&path, json).map_err(|e| format!("写入失败: {e}"))
 }
 
-// EvoFlow 版本列表与升级入口已移除
+// Pivot 版本列表与升级入口已移除
 
-// EvoFlow 历史安装/卸载内部实现已移除
+// Pivot 历史安装/卸载内部实现已移除
 
-// EvoFlow 初始化/Node 检测旧功能已移除
+// Pivot 初始化/Node 检测旧功能已移除
 
 #[tauri::command]
 pub fn write_env_file(path: String, config: String) -> Result<(), String> {
@@ -502,11 +502,7 @@ pub async fn check_panel_update() -> Result<Value, String> {
         crate::commands::build_http_client(std::time::Duration::from_secs(8), Some(&ua))
             .map_err(|e| format!("创建 HTTP 客户端失败: {e}"))?;
 
-    let sources = [(
-        "https://api.github.com/repos/EvovexAI/EvoFlow/releases/latest",
-        "https://github.com/EvovexAI/EvoFlow/releases",
-        "github",
-    )];
+    let sources: [(&str, &str, &str); 0] = [];
 
     let mut last_err = String::new();
     for (api_url, releases_url, source) in &sources {
@@ -540,7 +536,7 @@ pub async fn check_panel_update() -> Result<Value, String> {
                 result.insert("source".into(), Value::String(source.to_string()));
                 result.insert(
                     "downloadUrl".into(),
-                    Value::String("https://www.evovexai.com".into()),
+                    Value::String(String::new()),
                 );
                 return Ok(Value::Object(result));
             }

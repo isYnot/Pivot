@@ -17,7 +17,7 @@ def fake_home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]
     monkeypatch.setattr(Path, "home", staticmethod(lambda: home))
     monkeypatch.delenv("EVOFLOW_SKILLS_PATH", raising=False)
     monkeypatch.delenv("EVOFLOW_HOME", raising=False)
-    # 隔离开发机仓库 checkout（D:\...\EvoFlow\skills）这个真实候选根
+    # 隔离开发机仓库 checkout（D:\...\Pivot\skills）这个真实候选根
     monkeypatch.setattr(loader, "_skills_root_from_source_tree", lambda: None)
     # describe_skills_root_context 结果按 TTL（默认 60s）缓存在模块级
     # ``_skills_root_ctx_cache`` 里，不随 monkeypatch 的 Path.home / 环境变量失效。

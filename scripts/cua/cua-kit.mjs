@@ -4,7 +4,7 @@
 // 猜色板坐标 + 猜撤销次数，一个动作要 4~6 个 cell，而且我这次真的把用户画的横线
 // 用 ctrl+z 多撤给撤掉了。这些都不是知识点问题，是**每次都要重新拼装**的问题。
 // 用法（node_repl cell 里一行）：
-//   const kit = await import("file:///D:/dev/github/EvoFlow/scripts/cua/cua-kit.mjs");
+//   const kit = await import("file:///D:/dev/github/Pivot/scripts/cua/cua-kit.mjs");
 //   const { cu, app, win } = await kit.attach({ app: /画图|paint/i });
 //
 // 设计约束（踩过才知道）：
@@ -216,7 +216,7 @@ export async function drawPath(app, pts, { canvas = PAINT_CANVAS, stroke } = {})
   // 【2026-11-22 · 修 bug】快路径：一条笔迹只发一次系统调用（见 drawStroke）。
   // 原实现（下面这段逐段循环）在本机实测的两种失败都出现过：
   //   ① 72 段 → 72 次 broker 往返，单个 node_repl cell 直接 120s 超时（tool 被中断）；
-  //   ② 任一段前 EvoFlow 自己的窗口抢回前台 → 该段被拒：
+  //   ② 任一段前 Pivot 自己的窗口抢回前台 → 该段被拒：
   //      `drag: raw foreground event ... was refused because the live frontmost
   //       application is pid N. action_sent=false.` 于是笔迹断成几截。
   // 判据：段数不是画家的问题，是往返次数的问题 —— 整条线必须在**一个**进程里画完。

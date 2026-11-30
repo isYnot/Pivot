@@ -47,7 +47,7 @@ ls byted-ark-seedream-skill/
 
 | 平台 | 自动检测位置 |
 |------|-------------|
-| **EvoFlow** | `models.providers.*.apiKey` |
+| **Pivot** | `models.providers.*.apiKey` |
 | **Hermes** | `model.api_key` |
 | **Claude Code** | `ANTHROPIC_AUTH_TOKEN` 环境变量 |
 
@@ -60,9 +60,9 @@ ls byted-ark-seedream-skill/
 如果还没配置 Agent Plan，直接在对话中发送你的 API Key 即可（以 ark- 开头）。
 
 > 💡 **安全默认**：API Key 默认仅本次临时使用，不会自动保存到全局配置。
-> 
+>
 > 如需保存为全局配置（下次直接使用），请明确说明：**「保存这个 API Key」**。
-> 
+>
 > 保存后，语言模型、生图、生视频、Embedding 等所有 Agent Plan 能力将自动复用该配置。
 
 ---

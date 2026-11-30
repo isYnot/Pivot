@@ -18,6 +18,6 @@ Licensed under the Apache License, Version 2.0.
 A copy of the Apache-2.0 license text is kept in this repository at
 `licenses/zcode-APACHE-2.0.txt`. The Apache-2.0 license applies only to
 this `vendor/zcode-cua` directory and the other zcode-* paths listed in
-the top-level `NOTICE`; it does not change EvoFlow's primary
+the top-level `NOTICE`; it does not change Pivot's primary
 PolyForm Noncommercial 1.0.0 license for the rest of the repository,
 and it does not grant any right to use Z.AI's trademarks.

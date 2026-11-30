@@ -199,7 +199,7 @@ def load_claude_code_credential() -> ClaudeCodeCredential | None:
 def load_codex_cli_credential() -> runtimeCliCredential | None:
     """Load ChatGPT/Codex subscription auth.
 
-    Prefer EvoFlow-owned store (``codex_oauth`` / device-code login), then fall
+    Prefer Pivot-owned store (``codex_oauth`` / device-code login), then fall
     back to Codex CLI ``~/.codex/auth.json`` (or ``$CODEX_AUTH_PATH``).
     """
     try:

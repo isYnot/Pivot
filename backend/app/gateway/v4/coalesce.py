@@ -9,7 +9,7 @@ profile 处理同一事件序列后，终态必须逐字节一致。黄金裁判
   3. row.delta 后随同 rowId 的 row.upserted → 前者丢弃（整行替换蕴含所有追加）；
   4. row.removed 是屏障，任何规则不得跨越；
   5. 帧超限切分不在本函数（由通道层打帧）；
-  6. workflowRun.* 增量合并：EvoFlow 当前不产出 workflowRun delta，原样透传（不合并
+  6. workflowRun.* 增量合并：Pivot 当前不产出 workflowRun delta，原样透传（不合并
      仍是语义保持的——coalesce 是可选优化，不做优化不改变终态）。
 """
 

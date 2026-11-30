@@ -1,1 +1,1 @@
-"""EvoFlow core modules: scheduler, executor, and runtime infrastructure."""
+"""Pivot core modules: scheduler, executor, and runtime infrastructure."""

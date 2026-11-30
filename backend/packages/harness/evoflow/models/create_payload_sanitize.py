@@ -1,4 +1,4 @@
-"""Strip LangGraph / EvoFlow runtime keys that must never reach vendor ``create()``.
+"""Strip LangGraph / Pivot runtime keys that must never reach vendor ``create()``.
 
 LangChain ``ChatOpenAI`` folds unknown constructor kwargs into ``model_kwargs``, then
 merges them into the OpenAI chat-completions payload. OpenAI SDK 2.x rejects unknown

@@ -2153,7 +2153,7 @@ button.msg-file-card.msg-file-card--button:focus-visible {
   color: var(--text-secondary, #666);
 }
 
-/* EvoFlow CUA（电脑控制）工具预览卡 —— node_repl js 结果的目标应用徽标 + 截图 */
+/* Pivot CUA（电脑控制）工具预览卡 —— node_repl js 结果的目标应用徽标 + 截图 */
 .msg-tool-cua {
   margin: 4px 0;
 }

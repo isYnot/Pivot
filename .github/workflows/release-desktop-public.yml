@@ -1,5 +1,5 @@
 # Public repo: tag v* or dispatch → build Windows + macOS and publish Release assets.
-name: Release EvoFlow Desktop
+name: Release Pivot Desktop
 
 on:
   push:

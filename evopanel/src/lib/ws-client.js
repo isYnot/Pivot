@@ -1,5 +1,5 @@
 /**
- * EvoFlow 聊天客户端（HTTP/SSE 版本）
+ * Pivot 聊天客户端（HTTP/SSE 版本）
  * 兼容原 wsClient 的调用接口，彻底移除旧 ws-rpc 聊天链路。
  */
 
@@ -617,7 +617,7 @@ function _logStreamRecv(eventName, key, runId, data) {
         preview = String(extractAssistantText(anyLastAi) || '').slice(0, 240)
       }
     } catch {}
-     
+
   } catch {}
 }
 
@@ -633,7 +633,7 @@ function evfWsToolStreamDebug(label, compactPayload) {
       typeof compactPayload === 'string'
         ? compactPayload
         : JSON.stringify(compactPayload, (_k, v) => (typeof v === 'bigint' ? String(v) : v))
-     
+
   } catch {
     /* ignore */
   }
@@ -2331,7 +2331,7 @@ async function migrateLocalWorkspaceHistoryToDbOnce() {
       /* ignore */
     }
   } catch (e) {
-     
+
     console.warn('[evoflow] migrate workspace history to db failed', e)
   }
 }
@@ -5820,7 +5820,7 @@ export class WsClient {
     try {
       return await this._ensureThread(key)
     } catch (e) {
-       
+
       console.warn('[evoflow] resolveSessionThreadId failed', key, e)
       return ''
     }
@@ -7711,7 +7711,7 @@ export class WsClient {
             try {
               dispatchEvfUiStreamEvent(this, key, runId, data, evfLane)
             } catch (evfErr) {
-               
+
               console.warn('[evoflow] evf ui stream event failed', data?.type, evfErr)
             }
             if (data?.type === '_debug_upstream' && data?.upstream_event_counts) {
@@ -9044,7 +9044,7 @@ export class WsClient {
         groups = Array.isArray(data?.groups) ? data.groups : []
       } catch (e) {
         if (e?.name === 'AbortError') throw e
-         
+
         console.warn('[evoflow] GET /api/chat/sessions/workspace-groups failed', e)
       }
       return { groups, source }
@@ -9086,7 +9086,7 @@ export class WsClient {
         applySessionsListToCache(sessions)
       } catch (e) {
         if (e?.name === 'AbortError') throw e
-         
+
         console.warn('[evoflow] GET /api/chat/sessions failed', e)
       }
       sessions.sort((a, b) => {

@@ -360,7 +360,7 @@ def browser_tool(
     return refs like ``e1, e2, …`` from the latest snapshot; use them to
     address elements.
 
-    Prerequisite: the EvoFlow desktop app must be running. Do not invent
+    Prerequisite: the Pivot desktop app must be running. Do not invent
     alternate browsers.
 
     Args:

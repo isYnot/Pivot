@@ -158,7 +158,7 @@ function releaseEntry(entry: RegistryEntry): void {
  * 创建 registry entry，同时仍禁止回落 base services 或为 pane 另起独立 runtime。
  */
 /**
- * EvoFlow V4 宿主的 transport 覆盖注册表：独立宿主（无 ZCode agentService RPC）
+ * Pivot V4 宿主的 transport 覆盖注册表：独立宿主（无 ZCode agentService RPC）
  * 按 workspace scope 注册自己的 SSE transport，ZCode 全部侧栏框架
  * （SubagentSessionSidePane / 文件查看器 / 审查卡……）即可直接消费。
  * 注册一次、全局生效；acquire 命中覆盖时完全不触碰 agentService。

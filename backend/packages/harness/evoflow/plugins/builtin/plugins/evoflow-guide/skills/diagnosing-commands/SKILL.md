@@ -1,15 +1,15 @@
 ---
 name: diagnosing-commands
-description: Use to diagnose and fix EvoFlow slash command problems. Applies when a /command is missing, overridden by another plugin, has frontmatter errors, does not substitute arguments, or its body is not injected. Provides discovery rules, invocation mechanism, and a step-by-step localization and repair workflow.
+description: Use to diagnose and fix Pivot slash command problems. Applies when a /command is missing, overridden by another plugin, has frontmatter errors, does not substitute arguments, or its body is not injected. Provides discovery rules, invocation mechanism, and a step-by-step localization and repair workflow.
 ---
 
 # Diagnosing Commands Configuration
 
 Goal: reduce any command problem to a concrete plugin file edit.
 
-## 1. How commands work in EvoFlow
+## 1. How commands work in Pivot
 
-EvoFlow slash commands come from **plugins only**. There is no standalone user command configuration file.
+Pivot slash commands come from **plugins only**. There is no standalone user command configuration file.
 
 - Each plugin's `commands/*.md` files are commands
 - The filename (without `.md`) is the command name (e.g. `commands/review.md` → `/review`)

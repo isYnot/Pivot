@@ -61,7 +61,7 @@ export function usePptxFileWatch({
       };
     }
 
-    // 无可用 watcher（EvoFlow Web / 残缺 stub）：直接 ready，不自动热刷新。
+    // 无可用 watcher（Pivot Web / 残缺 stub）：直接 ready，不自动热刷新。
     // onDynamicChange(id) 必须返回「订阅函数」；否则 watch 成功后仍会炸。
     if (
       !fileWatcherService?.watch ||

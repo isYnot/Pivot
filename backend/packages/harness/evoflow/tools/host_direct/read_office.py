@@ -2,7 +2,7 @@
 
 zcode's read pipeline has NO Office support: docx/xlsx/pptx hit the fs
 adapter's binary detection and fail with "Unsupported or binary text
-encoding". EvoFlow aligns that binary guard for unknown binaries, but goes
+encoding". Pivot aligns that binary guard for unknown binaries, but goes
 one step further for Office files because the dependency already ships:
 ``markitdown[all,xlsx]`` is declared in pyproject and used by the upload
 pipeline (utils/file_conversion.py) and the knowledge parser.

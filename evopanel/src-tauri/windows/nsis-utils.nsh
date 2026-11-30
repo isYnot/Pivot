@@ -23,7 +23,7 @@
   ${EndIf}
 !macroend
 
-; EvoFlow: stock Tauri CheckIfAppIsRunning disabled; see EvpPromptCloseRunningApp.
+; Pivot: stock Tauri CheckIfAppIsRunning disabled; see EvpPromptCloseRunningApp.
 !macro CheckIfAppIsRunning executableName productName
 !macroend
 

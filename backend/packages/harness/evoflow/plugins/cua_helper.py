@@ -1,4 +1,4 @@
-r"""CUA helper runtime for EvoFlow — discovery, self-healing copy, kernel env.
+r"""CUA helper runtime for Pivot — discovery, self-healing copy, kernel env.
 
 电脑控制工具面由 node-repl-host broker 提供；helper（windows-helper.js +
 ax_native.node）只做底层原语（UIA / 截图 / SendInput / 应用枚举）。宿主 broker
@@ -50,7 +50,7 @@ def is_helper_runtime(root: Path) -> bool:
 
 
 def resolve_helper_runtime(storage_root: Path | None = None) -> Path | None:
-    """Resolve a usable helper runtime root; self-heal a copy into the EvoFlow cache."""
+    """Resolve a usable helper runtime root; self-heal a copy into the Pivot cache."""
     override = os.getenv("EVOFLOW_CUA_HELPER_ROOT", "").strip()
     if override:
         root = Path(override)

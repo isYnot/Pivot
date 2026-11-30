@@ -109,7 +109,7 @@ def test_ui_panel_snapshot_formats_text(monkeypatch: pytest.MonkeyPatch):
             "ok": True,
             "result": {
                 "url": "app://main",
-                "title": "EvoFlow",
+                "title": "Pivot",
                 "elements": [
                     {"ref": "e1", "role": "button", "name": "发送", "inViewport": True},
                     {"ref": "e2", "role": "textbox", "name": "composer", "inViewport": False},

@@ -1752,7 +1752,7 @@ def _dir_escapes_workspace(child: Path, root_resolved: Path) -> bool:
 
     Windows directory junctions report ``is_symlink() is False`` / ``os.path.islink`` False,
     so ``os.walk(..., followlinks=False)`` still descends into them and indexes foreign
-    repos (e.g. EvoFlow/clawdevoflow → ../evo/clawdevoflow). Skip those.
+    repos (e.g. Pivot/clawdevoflow → ../evo/clawdevoflow). Skip those.
 
     【self-evolution-bot · 2026-11-17 · 第39轮 · 模型:deepseek-v4.1-flash-1017】
     为什么去掉末尾的 ``child.resolve().relative_to(root_resolved)``：
@@ -1761,7 +1761,7 @@ def _dir_escapes_workspace(child: Path, root_resolved: Path) -> bool:
     而它拦下的东西**全是已经拦过的**：两处调用点都在 os.walk 里对 dirnames 逐个判、
     判完 false 就 ``dirnames[:] = kept`` 剪枝，所以任何逃逸目录的子目录根本不会被访问。
     实测核对（probe_escape_diff）：old-only 的 16097 个目录 100% 是
-    ``EvoFlow/clawdevoflow`` 这个 junction 的子目录，它们 resolve 后全在 ``D:\\dev\\github\\evo`` 下。
+    ``Pivot/clawdevoflow`` 这个 junction 的子目录，它们 resolve 后全在 ``D:\\dev\\github\\evo`` 下。
     判据非「看着多余」，而是文件集：去掉后 ``_iter_source_files`` 产出的 8426 个文件
     与去掉前**逐条完全相同**（集合相等，0 差集）。
     兜底保留：万一运行在拿不到 ``is_junction`` 的平台/Python 上（3.12 之前没有该属性），

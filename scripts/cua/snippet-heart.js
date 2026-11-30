@@ -17,7 +17,7 @@ const { setupComputerUseRuntime } = await import(
 await setupComputerUseRuntime({ globals: globalThis });
 
 const flows = await import(
-  pathToFileURL("D:/dev/github/EvoFlow/scripts/cua/flows.mjs").href
+  pathToFileURL("D:/dev/github/Pivot/scripts/cua/flows.mjs").href
 );
 
 const t0 = Date.now();

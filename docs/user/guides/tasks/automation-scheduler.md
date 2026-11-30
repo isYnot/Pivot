@@ -4,7 +4,7 @@
 >
 > **比如你有这样的需求**：自动化任务跑完后，下次还想接着上次的上下文继续（sticky 线程模式）。或者想直接编辑 TOML 文件来管理大量任务。这些在本文讲。
 
-> **读法**：日常在面板怎么点，以 [自动化操作指南](scheduled-tasks.md) [[guides/tasks/scheduled-tasks|自动化操作指南]] 为准。本文偏运维 / TOML / API。  
+> **读法**：日常在面板怎么点，以 [自动化操作指南](scheduled-tasks.md) [[guides/tasks/scheduled-tasks|自动化操作指南]] 为准。本文偏运维 / TOML / API。
 > **存储**：当前以 Gateway 库表为主（如 `evoflow.db` 中的 automations / runs）；`~/.evoflow/tasks/automations/*.toml` 多为遗留或导入路径。推送字段以 `push_channel` + `push_target_id` 为主，旧 `feishu_chat_id` 可能仍兼容。触发时刻以五字段 **`schedule` cron** 为准。
 
 ## 适用场景
@@ -13,7 +13,7 @@
 
 ## 前置条件
 
-- EvoFlow 正在运行
+- Pivot 正在运行
 - 已配置至少一个模型
 
 ## 调度器工作原理
@@ -88,7 +88,7 @@ curl -X POST http://localhost:8001/api/automation/{id}/run
 
 ### 如何手动触发任务？
 
-在 EvoFlow 中点击任务的"立即执行"按钮，或通过 Gateway API `POST /api/automation/{id}/run`。
+在 Pivot 中点击任务的"立即执行"按钮，或通过 Gateway API `POST /api/automation/{id}/run`。
 
 ### 并发执行会怎样？
 

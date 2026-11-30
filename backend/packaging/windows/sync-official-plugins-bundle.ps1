@@ -216,7 +216,7 @@ Get-ChildItem -LiteralPath $resolvedSource -Directory -ErrorAction SilentlyConti
 $pluginArray = @($listings.ToArray())
 $marketplace = @{
   name        = "evoflow-plugins-official"
-  description = "EvoFlow official plugins (packaged with the installer)."
+  description = "Pivot official plugins (packaged with the installer)."
   plugins     = $pluginArray
 }
 $marketplacePath = Join-Path $Dest "marketplace.json"

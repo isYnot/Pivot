@@ -166,7 +166,7 @@ describe("v4-viewport-api-tap", () => {
     clearViewportApiTap();
   });
 
-  it("matches store rowsRange tap (EvoFlow loadOlder choke point)", () => {
+  it("matches store rowsRange tap (Pivot loadOlder choke point)", () => {
     clearViewportApiTap();
     expect(matchViewportPageApi("conversation.rowsRange")?.label).toBe(
       "查历史·上拉",

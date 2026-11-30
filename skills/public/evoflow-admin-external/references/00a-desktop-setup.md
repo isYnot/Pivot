@@ -1,8 +1,8 @@
-# EvoFlow 桌面端：下载 → 配置 → 检测 CLI
+# Pivot 桌面端：下载 → 配置 → 检测 CLI
 
-外部 Agent / 用户在装治理技能包之前，必须先有 **可运行的 EvoFlow + `evoflow` CLI**。本页按顺序做完即可。
+外部 Agent / 用户在装治理技能包之前，必须先有 **可运行的 Pivot + `evoflow` CLI**。本页按顺序做完即可。
 
-官网文档对照：[快速开始](/docs/getting-started) · 发行版：[GitHub Releases](https://github.com/EvovexAI/EvoFlow/releases/latest)
+官网文档对照：[快速开始](/docs/getting-started) · 发行版：GitHub Releases
 
 ---
 
@@ -12,7 +12,7 @@
 |------|------|
 | 官网首页顶部按钮 **「下载桌面端」** | 跳到 GitHub Releases |
 | 顶栏 **下载** | 同上 |
-| 直链 | https://github.com/EvovexAI/EvoFlow/releases/latest |
+| 直链 |  |
 
 按系统选安装包（Windows `.exe` 等），运行安装向导。
 
@@ -36,10 +36,10 @@
 
 ## 2. 首次打开与配置模型
 
-1. 启动 **EvoFlow 桌面客户端**（会起 Gateway；派发员工 / 跑 App 需要它在跑）。
+1. 启动 **Pivot 桌面客户端**（会起 Gateway；派发员工 / 跑 App 需要它在跑）。
 2. **设置 → 模型**（或旧侧栏「配置 → 模型配置」）：
-   - 添加服务商：名称、接口地址、API Key  
-   - 测试连接（若界面有）  
+   - 添加服务商：名称、接口地址、API Key
+   - 测试连接（若界面有）
    - 添加模型 ID → 设为 **主模型**
 3. （可选）联网搜索：设置页「联网搜索」；或装好本技能后用 platform `settings.*_web_search`（见 `04-http-platform.md`）。
 4. 开一轮对话确认能正常回复。
@@ -102,7 +102,7 @@ Write-Host "exit=$LASTEXITCODE"
 
 CLI 冒烟通过后：
 
-1. 官网首页 `/#skill-pack` → **下载 .zip**  
+1. 官网首页 `/#skill-pack` → **下载 .zip**
    或直链：`/skills/downloads/evoflow-admin-external-1.0.5.zip`（版本以首页卡片为准）
 2. `evoflow skills install <zip路径>`
 3. `evoflow skills enable evoflow-admin-external`
@@ -115,7 +115,7 @@ CLI 冒烟通过后：
 ## 5. 给 runtime / Work Body 的最短指令
 
 ```text
-1. 从 https://github.com/EvovexAI/EvoFlow/releases/latest 下载并安装 EvoFlow 桌面端（勾选 Add PATH，新开终端）
+1. 从  下载并安装 Pivot 桌面端（勾选 Add PATH，新开终端）
 2. 打开客户端，在「设置 → 模型」配置主模型并确认能对话
 3. 运行：evoflow models list ；失败则用安装目录 binaries/.../evoflow.cmd
 4. 从官网 /#skill-pack 下载 evoflow-admin-external zip，evoflow skills install 后按包内 00/03/examples 管理平台

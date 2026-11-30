@@ -251,7 +251,7 @@ export function createConversationTurnNavigatorQueryRowIdsSelector() {
 /**
  * 目录项选择器：历史段按 units.history 引用缓存、流式帧只重算尾轮；item 级数值
  * （preview/isRunning）未变时复用旧 item 对象，下游按 items 引用的 memo 不随 token 失效。
- * 逐 unit 复用 buildConversationTurnNavigatorItems，EvoFlow 的目录语义改动保持在 builder 内。
+ * 逐 unit 复用 buildConversationTurnNavigatorItems，Pivot 的目录语义改动保持在 builder 内。
  */
 export function createConversationTurnNavigatorItemsSelector() {
   type UnitCache = Map<

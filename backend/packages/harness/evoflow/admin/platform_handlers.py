@@ -3234,7 +3234,7 @@ def diagnostics_run(args: dict[str, Any]) -> dict[str, Any]:
 
     # 生成可读报告
     report_lines = [
-        "## 🔍 EvoFlow 系统诊断报告",
+        "## 🔍 Pivot 系统诊断报告",
         f"- 诊断时间：{time.strftime('%Y-%m-%d %H:%M:%S')}",
         f"- 耗时：{elapsed}s",
         f"- 关注模块：{focus or '全量'}",
@@ -3705,7 +3705,7 @@ def ui_kinds(_args: dict[str, Any]) -> dict[str, Any]:
 def ui_panel(args: dict[str, Any]) -> dict[str, Any]:
     """Drive the main desktop window via ``/main-cdp/*`` (not the embed browser).
 
-    Requires EvoFlow desktop. Optional auth: env ``EVOFLOW_PANEL_CDP_TOKEN`` or
+    Requires Pivot desktop. Optional auth: env ``EVOFLOW_PANEL_CDP_TOKEN`` or
     ``~/.evoflow/panel-cdp-token``.
     """
     from evoflow.tools.builtins.panel_engine import panel_request

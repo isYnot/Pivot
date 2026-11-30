@@ -7,10 +7,10 @@ cd /d "%~dp0..\..\.."
 if errorlevel 1 exit /b 1
 echo Repo: %CD%
 if not exist "%~dp0local-publish.env" (
-  echo [EvoFlow] No local-publish.env - copy local-publish.env.example if you need TOS/SSH keys.
+  echo [Pivot] No local-publish.env - copy local-publish.env.example if you need TOS/SSH keys.
 )
 if "%~1"=="" (
-  echo [EvoFlow] No args - for setup.exe only, double-click build-desktop-installer.bat
+  echo [Pivot] No args - for setup.exe only, double-click build-desktop-installer.bat
   echo.
 )
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0local-publish.ps1" %*

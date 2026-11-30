@@ -8,7 +8,7 @@
  * - 双栏：`secondaryThreadId` 与主选并排可见（ZCode split leaf 仍 layout-visible；
  *   focused 只影响 composer/快捷键，对齐 SessionPane.focused vs telemetryVisible）。
  * - 单栏 composer：由 chat-app-view 挂在 HostStack 外稳定槽（ZCode 每 pane 自带
- *   bottomDock；EvoFlow 单栏共用一个 portal，避免切 host 时 sticky 重挂）。
+ *   bottomDock；Pivot 单栏共用一个 portal，避免切 host 时 sticky 重挂）。
  */
 import {
   useLayoutEffect,

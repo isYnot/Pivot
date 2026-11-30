@@ -51,7 +51,7 @@ function pickInstallerUrl(manifest) {
   if (github) return `https://ghfast.top/${github}`
   if (gitee) return gitee
   if (primary) return primary
-  return 'https://github.com/EvovexAI/EvoFlow/releases'
+  return ''
 }
 
 /**

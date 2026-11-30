@@ -1,5 +1,5 @@
 ﻿# -*- keep-utf8 -*-
-# 实时尾随 EvoFlow 后端运行日志(桌面 pack 模式下 Gateway 是 Tauri 无窗口子进程,
+# 实时尾随 Pivot 后端运行日志(桌面 pack 模式下 Gateway 是 Tauri 无窗口子进程,
 # 运行时日志只落文件;本脚本把它接到一个可看的控制台窗口)。
 #
 # 用法:
@@ -107,7 +107,7 @@ if ($ResolveOnly) { return }
 
 function Start-TailWindow {
     param([System.IO.FileInfo] $File)
-    $title = "EvoFlow 日志尾随 - $($File.Name)"
+    $title = "Pivot 日志尾随 - $($File.Name)"
     # 文件名不含单引号(日期+前缀),单引号包裹字面量安全;转义 PowerShell 内层引号用反引号。
     $inner = "chcp 65001 > `$null; " +
         "`$OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); " +

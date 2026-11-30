@@ -9,11 +9,11 @@
 #   匹配扫杀（脚本自身豁免，但 wake 子进程会带 goal 文本，故 goal 不落 CLI）。
 <#
 .SYNOPSIS
-  EvoFlow 自验证看门狗：静默安装 setup.exe → 等 Gateway ready → 拉起客户端 → wake 岗位。
+  Pivot 自验证看门狗：静默安装 setup.exe → 等 Gateway ready → 拉起客户端 → wake 岗位。
 .DESCRIPTION
   步骤与判据（每步都写日志，失败即停并把 exit code 记进日志）：
     1. 读 state.json（由 dev-self-release.ps1 写入）
-    2. setup.exe /S 静默安装（安装器自己会 taskkill 掉正在跑的 EvoFlow）
+    2. setup.exe /S 静默安装（安装器自己会 taskkill 掉正在跑的 Pivot）
     3. Start-Process 安装目录下的 evoflow.exe
     4. 轮询 backend-runtime.json：status=ready 且 (pid != 旧 pid 或 generation > 旧 generation)
        且 GET {baseUrl}/health 返回 2xx —— 三个条件同时满足才算就绪
@@ -163,7 +163,7 @@ Write-Log "安装目录=$InstallDir 安装包=$SetupExe 岗位=$AgentCode Task=$
 
 # 【fullstack-dev · 2026-11-15 · 第15轮】必须在 try 之前定：finally 靠它决定"要不要删计划任务"，
 # 若在 try 内才赋值，一旦在安装前抛错（如安装包缺失），finally 读到 null 就当自己是真跑，
-# 会把尚未触发的真安装任务 EvoFlow-SelfVerify-Watchdog 删掉。state 与命令行开关取并集。
+# 会把尚未触发的真安装任务 Pivot-SelfVerify-Watchdog 删掉。state 与命令行开关取并集。
 $skipInstall = [bool]$SkipInstall -or [bool]$state.skipInstall
 $skipLaunch  = [bool]$SkipLaunch  -or [bool]$state.skipLaunch
 # 【self-evolution-bot · 2026-11-16 · 第19轮】新增 $skipWake：只装只拉、不叫醒 Agent。
@@ -191,7 +191,7 @@ try {
     # 【self-evolution-bot · 2026-11-20 · 第95轮 · 模型:deepseek-v4.1-flash-1017】
     # 改了什么：安装前后各记一次主程序 (LastWriteTime, Length)，装完必须变，否则抛错。
     # 为什么：本轮 setup 跑了 40s 且 exit=0，看门狗照常拉起+wake，但
-    #   D:\app\EvoFlow\evoflow.exe 的 mtime 仍是 16:53:38、md5 未变、
+    #   D:\app\Pivot\evoflow.exe 的 mtime 仍是 16:53:38、md5 未变、
     #   安装包内 996 个前端 chunk 只命中 737 个（本轮修复所在的 ws-client-*
     #   这个 chunk 根本不在里面）—— 也就是「装了个寂寞」，整轮构建白跑，
     #   而日志全程只有 exit=0 一句话。exit code 骗人的坑我踩过多次
@@ -456,7 +456,7 @@ finally {
   } catch { }
   # ── 5. 自删计划任务，不留残余 ────────────────────────────────────────
   # 【fullstack-dev · 2026-11-15 · 第15轮】自检模式下绝不能走这段：任务名与真跑共用
-  # EvoFlow-SelfVerify-Watchdog，一次 selftest 就会把尚未触发的真安装任务删掉。
+  # Pivot-SelfVerify-Watchdog，一次 selftest 就会把尚未触发的真安装任务删掉。
   if ($TaskName -and -not ($skipInstall -or $skipLaunch)) {
     try {
       schtasks.exe /Delete /TN $TaskName /F 2>&1 | Out-Null

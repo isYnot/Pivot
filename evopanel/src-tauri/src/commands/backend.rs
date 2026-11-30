@@ -106,7 +106,7 @@ fn profile_lock_path() -> PathBuf {
     runtime_dir().join("sidecar.lock")
 }
 
-/// True when `path` looks like an EvoFlow / EvoPanel desktop binary.
+/// True when `path` looks like an Pivot / EvoPanel desktop binary.
 fn path_looks_like_desktop_owner(path: &str) -> bool {
     let p = path.to_ascii_lowercase();
     // Windows packaged / cargo-run names
@@ -121,7 +121,7 @@ fn path_looks_like_desktop_owner(path: &str) -> bool {
         || p.contains("/evopanel.app/")
 }
 
-/// True only when `pid` is a live **EvoFlow / EvoPanel desktop** process.
+/// True only when `pid` is a live **Pivot / EvoPanel desktop** process.
 ///
 /// Bare process-exists is not enough: after install/`taskkill /F`/crash/reboot
 /// the lock file often still points at a dead PID, and the OS may reuse that
@@ -1175,7 +1175,7 @@ fn verify_sidecar_panel_pin(backend_exe: &Path) -> Result<(), String> {
                     manifest_path.display()
                 ));
                 return Err(
-                    "内置网关缺少版本清单，与桌面端不是同一安装包。请重新安装官方 EvoFlow 桌面端。"
+                    "内置网关缺少版本清单，与桌面端不是同一安装包。请重新安装官方 Pivot 桌面端。"
                         .to_string(),
                 );
             }
@@ -1195,7 +1195,7 @@ fn verify_sidecar_panel_pin(backend_exe: &Path) -> Result<(), String> {
         .unwrap_or("");
     if got.is_empty() {
         return Err(
-            "内置网关版本清单缺少 panel_version。请重新安装官方 EvoFlow 桌面端。".to_string(),
+            "内置网关版本清单缺少 panel_version。请重新安装官方 Pivot 桌面端。".to_string(),
         );
     }
     if got != expected {

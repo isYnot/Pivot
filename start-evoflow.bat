@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions EnableDelayedExpansion
 rem ============================================================================
-rem  EvoFlow - double-click launcher (Windows, source checkout)
+rem  Pivot - double-click launcher (Windows, source checkout)
 rem
 rem  Just double-click this file. It starts the local backend stack:
 rem    * LangGraph server  -> http://localhost:2024
@@ -15,20 +15,20 @@ rem
 rem  To stop the services: press Ctrl+C in this window (or just close it).
 rem
 rem  Note: this launcher starts the BACKEND only. The desktop UI is started by
-rem        double-clicking the installed EvoFlow shortcut / evoflow.exe.
+rem        double-clicking the installed Pivot shortcut / evoflow.exe.
 rem ============================================================================
 
 set "GATEWAY_PORT=8012"
 set "LANGGRAPH_PORT=2024"
 cd /d "%~dp0" || (
-  echo [EvoFlow] Cannot enter repo folder: %~dp0
+  echo [Pivot] Cannot enter repo folder: %~dp0
   pause
   exit /b 1
 )
 
 echo.
 echo  ==========================================
-echo   EvoFlow local stack
+echo   Pivot local stack
 echo  ==========================================
 echo   Repo:        %CD%
 echo   LangGraph:   http://localhost:%LANGGRAPH_PORT%
@@ -38,9 +38,9 @@ echo.
 rem --- already running? -------------------------------------------------------
 netstat -ano | findstr /R /C:":%GATEWAY_PORT% .*LISTENING" >nul 2>&1
 if not errorlevel 1 (
-  echo [EvoFlow] Gateway port %GATEWAY_PORT% is already in use.
-  echo [EvoFlow] EvoFlow may already be running. If it is, just use it.
-  echo [EvoFlow] Otherwise stop the other process first ^(see: netstat -ano ^| findstr :%GATEWAY_PORT%^).
+  echo [Pivot] Gateway port %GATEWAY_PORT% is already in use.
+  echo [Pivot] Pivot may already be running. If it is, just use it.
+  echo [Pivot] Otherwise stop the other process first ^(see: netstat -ano ^| findstr :%GATEWAY_PORT%^).
   echo.
   pause
   exit /b 0
@@ -48,25 +48,25 @@ if not errorlevel 1 (
 
 rem --- prerequisites ----------------------------------------------------------
 if not exist "scripts\serve.sh" (
-  echo [EvoFlow] scripts\serve.sh not found - is this the repo root?
+  echo [Pivot] scripts\serve.sh not found - is this the repo root?
   pause
   exit /b 1
 )
 if not exist "scripts\run-with-git-bash.cmd" (
-  echo [EvoFlow] scripts\run-with-git-bash.cmd not found.
+  echo [Pivot] scripts\run-with-git-bash.cmd not found.
   pause
   exit /b 1
 )
 if not exist "backend\.venv\Scripts\python.exe" (
-  echo [EvoFlow] backend\.venv is missing.
-  echo [EvoFlow] Create it once from Git Bash:
+  echo [Pivot] backend\.venv is missing.
+  echo [Pivot] Create it once from Git Bash:
   echo            make install
   pause
   exit /b 1
 )
 if not exist "config.yaml" if not exist "backend\config.yaml" (
-  echo [EvoFlow] config.yaml is missing.
-  echo [EvoFlow] Generate it once from Git Bash:
+  echo [Pivot] config.yaml is missing.
+  echo [Pivot] Generate it once from Git Bash:
   echo            make config
   pause
   exit /b 1
@@ -74,14 +74,14 @@ if not exist "config.yaml" if not exist "backend\config.yaml" (
 
 where git >nul 2>&1
 if errorlevel 1 (
-  echo [EvoFlow] git.exe not found on PATH. Install Git for Windows first.
+  echo [Pivot] git.exe not found on PATH. Install Git for Windows first.
   pause
   exit /b 1
 )
 
 rem --- run --------------------------------------------------------------------
-echo [EvoFlow] Starting services... ^(first start can take a minute^)
-echo [EvoFlow] Keep this window open. Press Ctrl+C to stop.
+echo [Pivot] Starting services... ^(first start can take a minute^)
+echo [Pivot] Keep this window open. Press Ctrl+C to stop.
 echo.
 
 call "scripts\run-with-git-bash.cmd" ./scripts/serve.sh
@@ -89,10 +89,10 @@ set "RC=%ERRORLEVEL%"
 
 echo.
 if not "%RC%"=="0" (
-  echo [EvoFlow] Services stopped with exit code %RC%.
-  echo [EvoFlow] Check the logs above, or logs\ under the repo for details.
+  echo [Pivot] Services stopped with exit code %RC%.
+  echo [Pivot] Check the logs above, or logs\ under the repo for details.
 ) else (
-  echo [EvoFlow] Services stopped.
+  echo [Pivot] Services stopped.
 )
 pause
 endlocal & exit /b %RC%

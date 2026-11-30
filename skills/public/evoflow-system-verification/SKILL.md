@@ -1,7 +1,7 @@
 ---
 name: evoflow-system-verification
 description: >-
-  EvoFlow 全平台系统验证（真实串联案例「内容运营工作室一日」）：用 platform /
+  Pivot 全平台系统验证（真实串联案例「内容运营工作室一日」）：用 platform /
   HTTP /api/platform 的 verification.* 开轮、seed 待开始、按 ID 接力真实调用
   全部业务接口并 step 回填、conclude。凡 AI 运行（workflow.run / wake 派发等）须单独
   等待并审 progress/轨迹/提示词。覆盖 78 业务 API + verification 元接口；
@@ -9,9 +9,9 @@ description: >-
   内容运营验证时使用。详表同目录 scenario-full-chain.md。
 ---
 
-# EvoFlow 系统验证
+# Pivot 系统验证
 
-对话助手用内置工具 **`platform`**；脚本 / 外部 Agent用 **`POST http://127.0.0.1:8070/api/platform`**（同一套分发）。  
+对话助手用内置工具 **`platform`**；脚本 / 外部 Agent用 **`POST http://127.0.0.1:8070/api/platform`**（同一套分发）。
 **禁止**用临时文件/自建表代替 `verification.*` 记账。
 
 日常治理总表：`evoflow-admin`。本技能 = **验证轮次 + 全平台真实串联案例**。
@@ -37,7 +37,7 @@ description: >-
 | 业务接口 | **78**（故事必须覆盖：真跑或显式 `skipped`+原因） |
 | 元接口 | **9** × `verification.*`（记账用，不进业务故事） |
 
-**真实案例名：**「内容运营工作室一日」  
+**真实案例名：**「内容运营工作室一日」
 开事项 → 角色/员工就绪 → 派活 → 跑工作流 → 知识库/经验 → 定时自动化 → 诊断。
 
 **故意不真改（须 `skipped` + detail 写原因）：**
@@ -166,46 +166,46 @@ model + agentCode
 
 ### 1) Act A — 环境就绪
 
-真跑：`settings.list_models` → `get_default_model` → `get_model` → `assets.get_profile` → `get_web_search` → `test_web_search`  
-→ `agents.list/get` → 必要时 `create` → **`agents.update`**  
-→ `employees.list` → 必要时 `hire` → `get` → **`update` → `pause` → `resume`**  
-→ `skills.list/get`（`enable` 可还原或 skip）  
-→ `mcp.get` → **`mcp.set` 原样回写**  
+真跑：`settings.list_models` → `get_default_model` → `get_model` → `assets.get_profile` → `get_web_search` → `test_web_search`
+→ `agents.list/get` → 必要时 `create` → **`agents.update`**
+→ `employees.list` → 必要时 `hire` → `get` → **`update` → `pause` → `resume`**
+→ `skills.list/get`（`enable` 可还原或 skip）
+→ `mcp.get` → **`mcp.set` 原样回写**
 写配置类 settings / skills.install|delete → **skipped**
 
 ### 2) Act B — 开单派活（真实唤醒）
 
-`items.create`（标题含 `[验证]`）→ `get` → `update` → `list`  
-→ **`employees.resume` 确保在岗** → **`items.dispatch(wake_now=true, force/interrupt 按需)`**  
-→ **独立等待** 该 `taskId` 终态，并用 `tasks.execution_trail` / `employees.trail` 审**任务内工具步骤**（不是只看子任务状态列表）  
-→ 再 `tasks.create`（行政覆盖）→ `list` / `set_state`（勿对手动打断刚跑完的派发任务）  
+`items.create`（标题含 `[验证]`）→ `get` → `update` → `list`
+→ **`employees.resume` 确保在岗** → **`items.dispatch(wake_now=true, force/interrupt 按需)`**
+→ **独立等待** 该 `taskId` 终态，并用 `tasks.execution_trail` / `employees.trail` 审**任务内工具步骤**（不是只看子任务状态列表）
+→ 再 `tasks.create`（行政覆盖）→ `list` / `set_state`（勿对手动打断刚跑完的派发任务）
 → `employees.worklog` → **`stop` → `resume`（必须在唤醒等待之后）**
 
 禁止 `wake_now=false` 冒充验收；禁止派发后立刻 stop。
 
 ### 3) Act C — 生产（AI 运行：单独等待 + 审轨迹/提示词）
 
-`workflow.list` 选 **appId**（没有则整幕 skipped/failed + exception）  
-→ `workflow.get`：**先审** plan/steps 的 goal、description（提示词/目标是否具体可验收）  
-→ `workflow.run`（参数必须填真实 `theme` / `video_count` 等，禁止占位符裸跑）拿 **runId**  
-→ **独立等待循环** `workflow.run_status`（看 `progress` + 步骤状态）直到终态  
-→ **`tasks.execution_trail`** 审每个子任务 session 的工具调用序列是否合理  
+`workflow.list` 选 **appId**（没有则整幕 skipped/failed + exception）
+→ `workflow.get`：**先审** plan/steps 的 goal、description（提示词/目标是否具体可验收）
+→ `workflow.run`（参数必须填真实 `theme` / `video_count` 等，禁止占位符裸跑）拿 **runId**
+→ **独立等待循环** `workflow.run_status`（看 `progress` + 步骤状态）直到终态
+→ **`tasks.execution_trail`** 审每个子任务 session 的工具调用序列是否合理
 → 回填 `trail_ok` / `prompt_ok` / `tool_steps`；不合理可 failed
 
 ### 4) Act D — 沉淀
 
-`knowledge.list` → 必要时 `create/enable` → `ingest` → `notes` → `note_get` → `search`  
-→ 经验/记忆沉淀改走 `assets` 工具（旧 `experience.*` / `memory.*` 已退役）  
+`knowledge.list` → 必要时 `create/enable` → `ingest` → `notes` → `note_get` → `search`
+→ 经验/记忆沉淀改走 `assets` 工具（旧 `experience.*` / `memory.*` 已退役）
 → `sessions.search`
 
 ### 5) Act E — 定时与审批
 
-`automation.create` → `get` → **`update`** → `list` → `history` → **`set_status=paused`**  
+`automation.create` → `get` → **`update`** → `list` → `history` → **`set_status=paused`**
 → `approvals.list` → 有单才 `approve`/`reject`，否则 skipped
 
 ### 6) Act F — 诊断
 
-`diagnostics.sources` → `scan` → `timeline`  
+`diagnostics.sources` → `scan` → `timeline`
 （有 ERROR 写入 round.exceptions 摘要，不单凭日志判业务失败）
 
 ### 7) Act G — 清理（仅 `cleanup=true`）
@@ -217,20 +217,20 @@ model + agentCode
 ## 全量核对（78 业务 API，执行时勾完）
 
 - **knowledge(9+)** create, enable, ingest, list, note_delete, note_get, notes, search ｜ delete→G（自建临时库）
-- **workflow(5)** get, list, run, run_status, stop  
-- **settings(9)** list_models, get_default_model, get_model, get_web_search, test_web_search ｜ *skip:* set_default_model, patch_web_search, create_model, delete_model  
-- **assets(2)** get_profile ｜ *skip:* update_profile  
-- **agents(5)** list, get, create, update ｜ delete→G  
-- **employees(10)** list, hire, get, update, pause, resume, stop, worklog, trail ｜ delete→G  
-- **tasks(5)** create, get, list, set_state ｜ delete→G  
-- **items(6)** create, get, update, list, dispatch ｜ delete→G  
-- **skills(5)** list, get, enable ｜ *skip/sandbox:* install, delete  
-- **mcp(2)** get, set(原样回写)  
-- **automation(7)** create, get, update, list, history, set_status ｜ delete→G  
-- **approvals(3)** list ｜ approve/reject 有单才跑  
-- **memory(4)** agents, get ｜ *skip:* clear, delete_fact  
-- **sessions(1)** search  
-- **diagnostics(3)** sources, scan, timeline  
+- **workflow(5)** get, list, run, run_status, stop
+- **settings(9)** list_models, get_default_model, get_model, get_web_search, test_web_search ｜ *skip:* set_default_model, patch_web_search, create_model, delete_model
+- **assets(2)** get_profile ｜ *skip:* update_profile
+- **agents(5)** list, get, create, update ｜ delete→G
+- **employees(10)** list, hire, get, update, pause, resume, stop, worklog, trail ｜ delete→G
+- **tasks(5)** create, get, list, set_state ｜ delete→G
+- **items(6)** create, get, update, list, dispatch ｜ delete→G
+- **skills(5)** list, get, enable ｜ *skip/sandbox:* install, delete
+- **mcp(2)** get, set(原样回写)
+- **automation(7)** create, get, update, list, history, set_status ｜ delete→G
+- **approvals(3)** list ｜ approve/reject 有单才跑
+- **memory(4)** agents, get ｜ *skip:* clear, delete_fact
+- **sessions(1)** search
+- **diagnostics(3)** sources, scan, timeline
 
 漏任一业务 API（未 passed/failed/skipped）→ **不得 conclude 为全绿**。
 
@@ -257,9 +257,9 @@ platform(action="verification.conclude", args_json="{\"roundId\":\"svr_…\",\"c
 
 ## 对用户回报
 
-- 开轮：`roundId`、seed 步数  
-- 进度：当前 Act + 刚完成的 api + passed/failed  
-- 结束：结论一句 + 失败/跳过条数  
+- 开轮：`roundId`、seed 步数
+- 进度：当前 Act + 刚完成的 api + passed/failed
+- 结束：结论一句 + 失败/跳过条数
 
 ## 用户一句话
 

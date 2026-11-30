@@ -60,7 +60,7 @@ export function ConversationAgentToolCallRow({
       failureStage: "subagent_open",
     });
   }, [childSessionId, context, subagentType, title]);
-  // EvoFlow：子代理是 executor task 而非独立会话线程，没有 childSessionId。
+  // Pivot：子代理是 executor task 而非独立会话线程，没有 childSessionId。
   // 摘要行点击经宿主 onOpenSubagentToolCall 按 toolCallId 联接 subagentTasks
   // 打开右侧实时 transcript——与未配对路径（ConversationRowView）同一入口。
   const openSubagentTranscript = context.onOpenSubagentToolCall;

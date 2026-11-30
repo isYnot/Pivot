@@ -1251,7 +1251,7 @@ class FeishuChannel(Channel):
 
         When inbound stamped ``metadata.account_id`` (including empty primary), trust it.
         Never fall back to ``_chat_account`` in that case — a prior @小V in the same
-        group would otherwise steal EvoFlow助手 replies.
+        group would otherwise steal Pivot助手 replies.
 
         Also honor top-level ``msg.account_id`` (bus routing key) so primary-slot
         fallback after a missing employee callback still picks the right app.
@@ -1376,7 +1376,7 @@ class FeishuChannel(Channel):
 
         We intentionally avoid ``lark.ws.Client.start()``: on handshake failure it
         enters the SDK's infinite ``_reconnect()`` loop and spams ERROR logs while
-        holding the thread. EvoFlow treats Feishu IM as optional at boot.
+        holding the thread. Pivot treats Feishu IM as optional at boot.
 
         Permanent credential errors (invalid app_id/secret) stop the loop after one
         ERROR — retrying every 120s only floods logs and cannot self-heal.

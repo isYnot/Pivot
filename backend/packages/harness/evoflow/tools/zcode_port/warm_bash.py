@@ -283,7 +283,7 @@ def _build_script(command: str, *, posix_cwd: str, nonce: str) -> str:
     # 修 cwd 持久化「名义上有、实际没有」：
     # 原来标记行在子shell外 printf "$PWD"，而 `cd` 只作用于 `( … )` 子shell，
     # 外层 $PWD 永远是车道初始目录 —— 于是 _remember_cwd 存回的永远是同一个值，
-    # 命令里的 cd 对下一条调用毫无影响。实证：`cd /d/dev/github/EvoFlow && pwd`
+    # 命令里的 cd 对下一条调用毫无影响。实证：`cd /d/dev/github/Pivot && pwd`
     # 内部输出仓库根，但回显 cwd 仍是 backend。这正是 7 天 92.8% 的 bash 命令
     # 都自带 `cd … &&` 前缀的直接原因（模型发现不加就会跑错目录，只能每条都加）。
     # 改法：把标记行搬进子shell，用 trap EXIT 兜住「命令自己 exit」的分支，

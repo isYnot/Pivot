@@ -1,4 +1,4 @@
-"""EvoFlow Sandbox Provisioner Service.
+"""Pivot Sandbox Provisioner Service.
 
 Dynamically creates and manages per-sandbox Pods in Kubernetes.
 Each ``sandbox_id`` gets its own Pod + NodePort Service.  The backend
@@ -179,7 +179,7 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="EvoFlow Sandbox Provisioner", lifespan=lifespan)
+app = FastAPI(title="Pivot Sandbox Provisioner", lifespan=lifespan)
 
 
 # ── Request / Response models ───────────────────────────────────────────

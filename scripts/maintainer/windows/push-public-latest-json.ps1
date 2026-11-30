@@ -11,12 +11,12 @@
   - Clients check for updates via Gitee latest.json first
 
   Clients poll manifests in order:
-    https://gitee.com/evovexai/EvoFlow/raw/main/update/latest.json
-    https://cdn.jsdelivr.net/gh/EvovexAI/EvoFlow@main/update/latest.json
-    https://raw.githubusercontent.com/EvovexAI/EvoFlow/main/update/latest.json
+    https://gitee.com/evovexai/Pivot/raw/main/update/latest.json
+    https://cdn.jsdelivr.net/gh/EvovexAI/Pivot@main/update/latest.json
+    https://raw.githubusercontent.com/EvovexAI/Pivot/main/update/latest.json
 
 .PARAMETER SkipGitee
-  Do not push to gitee.com/evovexai/EvoFlow.
+  Do not push to gitee.com/evovexai/Pivot.
 
 .PARAMETER SkipGithub
   Do not push via GitHub Contents API.
@@ -92,7 +92,7 @@ if ($env:EVOFLOW_LOCAL_PUBLISH_ENV) {
 }
 
 $owner = "EvovexAI"
-$repo = "EvoFlow"
+$repo = "Pivot"
 $tagName = $Tag.Trim()
 if (-not $tagName.StartsWith('v')) { $tagName = "v$tagName" }
 $semVer = $tagName.Substring(1)
@@ -137,7 +137,7 @@ function Resolve-ChangelogLine {
             if ($draft.changelog) { return [string]$draft.changelog }
         } catch { }
     }
-    return "EvoFlow $Version"
+    return "Pivot $Version"
 }
 
 $headers = $null
@@ -147,7 +147,7 @@ $changelogLine = Resolve-ChangelogLine -Version $semVer -Override $Changelog
 
 $hash = ""
 $size = 0
-$assetName = "EvoFlow_${semVer}_x64-setup.exe"
+$assetName = "Pivot_${semVer}_x64-setup.exe"
 $platforms = $null
 
 # GitHub token only when we need Release metadata or will push to GitHub.
@@ -247,7 +247,7 @@ if (-not $hash) { throw "hash is empty" }
 if ($size -le 0) { throw "size must be > 0 (got $size)" }
 
 $giteeOwner = if ($env:GITEE_OWNER) { $env:GITEE_OWNER.Trim() } else { "evovexai" }
-$giteeRepo = if ($env:GITEE_REPO) { $env:GITEE_REPO.Trim() } else { "EvoFlow" }
+$giteeRepo = if ($env:GITEE_REPO) { $env:GITEE_REPO.Trim() } else { "Pivot" }
 $urlGithub = "https://github.com/$owner/$repo/releases/download/$tagName/$assetName"
 # Gitee Releases attach_files hard-caps ~100MB — cannot host ~380MB setup.exe.
 $urlGiteeRelease = "https://gitee.com/$giteeOwner/$giteeRepo/releases/download/$tagName/$assetName"
@@ -491,7 +491,7 @@ function Push-GiteeLatestJson {
         Push-Location $work
         try {
             & git add --force -- update/latest.json
-            & git -c user.name="EvoFlow Updater" -c user.email="updater@evovexai.com" commit -m $commitMsg
+            & git -c user.name="Pivot Updater" -c user.email="updater@evovexai.com" commit -m $commitMsg
             if ($LASTEXITCODE -ne 0) {
                 # nothing to commit is ok if identical
                 $status = (& git status --porcelain)

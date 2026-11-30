@@ -116,7 +116,7 @@ const V4_TOOL_STATUS_EXECUTING_OR_DONE = new Set(["running", "error", "cancelled
 const EMPTY_V4_ROWS: NonNullable<ConversationSnapshot["rows"]["window"]> = [];
 
 /**
- * 部分服务访问器：fileService / mediaPreviewService 全部走 EvoFlow 沙箱文件通道
+ * 部分服务访问器：fileService / mediaPreviewService 全部走 Pivot 沙箱文件通道
  * （GET /api/workspaces/serve-file，按当前会话 thread 解析相对路径）。
  * PreviewPane 需要 fileService.stat / readTextFile / readFileRange /
  * readMediaPreview / readBinaryPreview（Office）、fileWatcherService（PPTX 热刷新，
@@ -128,7 +128,7 @@ const EMPTY_V4_ROWS: NonNullable<ConversationSnapshot["rows"]["window"]> = [];
 /** 对齐 ZCode fileService：Office 预览硬上限 25MB（ZIP/OLE 需整档）。 */
 const EVO_BINARY_PREVIEW_MAX_BYTES = 25 * 1024 * 1024;
 
-/** EvoFlow Web 无本机 fs.watch：轮询间隔（目录签名 / 文件 stat）。 */
+/** Pivot Web 无本机 fs.watch：轮询间隔（目录签名 / 文件 stat）。 */
 const EVO_WATCH_POLL_INTERVAL_MS = 4000;
 
 /** 误打到 SPA / Vite 壳时常见开头；.html 真文件预览不拦截。 */
@@ -1042,7 +1042,7 @@ export function createEvoflowPartialServices(
         mediaPreviewById.delete(previewId);
       },
     },
-    // Web/EvoFlow 无本机 fs.watch：按目录/文件粒度轮询（readdir 签名 / Range 探测 size），
+    // Web/Pivot 无本机 fs.watch：按目录/文件粒度轮询（readdir 签名 / Range 探测 size），
     // onDynamicChange(id) 返回「订阅函数」，订阅后再返回 disposable（ZCode Event 形态）。
     fileWatcherService: {
       async watch(params: { path: string }) {
@@ -1138,7 +1138,7 @@ export function V4ZCodeTimeline(props: {
   connectionFailed?: boolean;
   /** 失败态的「重新连接」落点（store.retry()）；未提供则不渲染按钮。 */
   onRetryConnection?: () => void;
-  /** EvoFlow 会话 key：stream-compare 落盘目录名（与 sse/v4-recv 同轮对账）。 */
+  /** Pivot 会话 key：stream-compare 落盘目录名（与 sse/v4-recv 同轮对账）。 */
   evoflowSessionKey?: string | null;
   /**
    * 窄栏嵌入（小V）：composer 在面板外，禁用空态居中；sessionKey 用 evoflow key 保持稳定，
@@ -1160,11 +1160,11 @@ export function V4ZCodeTimeline(props: {
   /** 在途发送的稳定消息 id（entityId 精确认领，对齐 ZCode sourceCommandId 语义）。 */
   optimisticUserMessageId?: string | null;
   /**
-   * EvoFlow 底部输入区：作为 ConversationTimeline sticky bottomDock 挂进同一滚动视口
+   * Pivot 底部输入区：作为 ConversationTimeline sticky bottomDock 挂进同一滚动视口
    * （对齐 ZCode SessionPane），避免 messages 区单独滚动、下方空出「留给输入框」的空白。
    */
   bottomDock?: ReactNode;
-  /** 工具卡/文件 chip 点击 → EvoFlow 右侧面板文件预览（ZCode CodeViewerSource 语义）。 */
+  /** 工具卡/文件 chip 点击 → Pivot 右侧面板文件预览（ZCode CodeViewerSource 语义）。 */
   onOpenCodeViewer?: (source: import("@zcode/ui/lib/codeViewer.js").CodeViewerSource) => void;
   /**
    * Markdown 文件链接点击。未传时回落到 onOpenCodeViewer（type:file），
@@ -1558,7 +1558,7 @@ export function V4ZCodeTimeline(props: {
   ]);
 
   // 冷快照首 turn 缺 header：ZCode 只走 SessionPane `loadOlder`（有界逐页）。
-  // EvoFlow 曾另开 autoBackfillForRestore，会在宽屏 `loadAllOlder` 全量合并前
+  // Pivot 曾另开 autoBackfillForRestore，会在宽屏 `loadAllOlder` 全量合并前
   // 再撑一次窗高 → 左侧目录/右侧滚动条抖两回。对齐 ZCode：这里不再预拉；
   // 不完整首轮由 SessionPane effect 处理，宽屏目录由 Timeline loadAllOlder 一次合并。
 
@@ -2260,7 +2260,7 @@ export function V4ZCodeTimeline(props: {
       workflowDigestSticky,
       onWorkflowDigestSticky,
       onOpenWorkflowRun: (request) => {
-        // EvoFlow：runId ≡ mainTaskId（投影侧已对齐），右栏 collab-workflow 按主任务拉子节点。
+        // Pivot：runId ≡ mainTaskId（投影侧已对齐），右栏 collab-workflow 按主任务拉子节点。
         const tid = String(request?.runId || "").trim();
         if (!tid) return;
         openCollabWorkflowInRightStage(
@@ -2359,13 +2359,13 @@ export function V4ZCodeTimeline(props: {
     <ZCodeIntlProvider initialLocale="zh-CN">
       {/*
         MessageFileLink / useFileContextActions 强依赖 PlatformProvider；
-        EvoFlow 无桌面 window.zcode：用本机 reveal 平台（打开位置），避免 markdown 整段降级。
+        Pivot 无桌面 window.zcode：用本机 reveal 平台（打开位置），避免 markdown 整段降级。
       */}
       <PlatformProvider platform={evoflowLocalRevealPlatform}>
       <MarkdownTableVariantProvider value="evoflow">
       {/*
         ControlHintTooltip（复制等消息动作）默认 standalone=false，依赖祖先 TooltipProvider。
-        ZCode Root 有共享 Provider；EvoFlow 只嵌 ConversationTimeline，需在此补一层（同分享只读时间线）。
+        ZCode Root 有共享 Provider；Pivot 只嵌 ConversationTimeline，需在此补一层（同分享只读时间线）。
       */}
       <TooltipProvider delayDuration={0}>
       {/*

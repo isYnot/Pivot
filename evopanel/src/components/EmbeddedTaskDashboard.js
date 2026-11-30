@@ -1,10 +1,10 @@
 /**
  * 嵌入式任务仪表板
  * 文件：evopanel/src/components/EmbeddedTaskDashboard.js
- * 
+ *
  * 显示在聊天页面中，当有 2 个及以上并行任务时自动显示
  * 实时展示任务进度和统计信息
- * 参考文档：EvoFlow 前端实现进度.md - Task 2.1
+ * 参考文档：Pivot 前端实现进度.md - Task 2.1
  */
 
 import { tasksAPI } from '../lib/api-client.js'
@@ -27,14 +27,14 @@ export class EmbeddedTaskDashboard {
       refreshInterval: 5000,
       ...options
     }
-    
+
     this.tasks = []
     this.eventStream = null
     this.refreshTimer = null
     this.streamTaskId = null
     this.isVisible = false
     this._loading = false
-    
+
     this.render()
   }
 
@@ -49,17 +49,17 @@ export class EmbeddedTaskDashboard {
     try {
       const allTasks = await tasksAPI.listTasks()
       // 筛选执行中的任务（planning 和 executing 状态）
-      this.tasks = allTasks.filter(task => 
-        task.status === 'executing' || 
+      this.tasks = allTasks.filter(task =>
+        task.status === 'executing' ||
         task.status === 'planning' ||
         task.status === 'paused'
       )
-      
+
       if (this.tasks.length > 0 && this.tasks[0].id) {
         this.streamTaskId = this.tasks[0].id
         this.connectEventStream(this.streamTaskId)
       }
-      
+
       this.render()
     } catch (error) {
       console.error('[EmbeddedTaskDashboard] Failed to load tasks:', error)
@@ -81,7 +81,7 @@ export class EmbeddedTaskDashboard {
     }
 
     this.eventStream = EventStreamManager.getInstance().getStream(mainTaskId)
-    
+
     // 监听任务进度更新
     this.eventStream.on(EventTypes.TASK_PROGRESS, (data) => {
       this.updateTaskProgress(data.task_id, data.progress, data.current_step)
@@ -149,7 +149,7 @@ export class EmbeddedTaskDashboard {
       if (result !== undefined) {
         task.result = result
       }
-      
+
       // 如果任务完成或失败，从列表中移除
       if (status === 'completed' || status === 'failed') {
         setTimeout(() => {
@@ -176,14 +176,14 @@ export class EmbeddedTaskDashboard {
 
     this.container.style.display = 'block'
     this.isVisible = true
-    
+
     // 计算统计信息
     const completedCount = this.tasks.filter(t => t.status === 'completed').length
     const runningCount = this.tasks.filter(t => t.status === 'executing').length
     const pausedCount = this.tasks.filter(t => t.status === 'paused').length
     const totalCount = this.tasks.length
-    const overallProgress = totalCount > 0 
-      ? Math.round((completedCount / totalCount) * 100) 
+    const overallProgress = totalCount > 0
+      ? Math.round((completedCount / totalCount) * 100)
       : 0
 
     this.container.innerHTML = `
@@ -201,14 +201,14 @@ export class EmbeddedTaskDashboard {
               ${pausedCount > 0 ? `<span class="task-stat paused">⏸ ${pausedCount} 暂停</span>` : ''}
             </div>
           </div>
-          
+
           <div class="task-dashboard-progress">
             <div class="task-progress-bar">
               <div class="task-progress-fill" style="width: ${overallProgress}%"></div>
             </div>
             <span class="task-progress-text">${overallProgress}%</span>
           </div>
-          
+
           <div class="task-dashboard-overview">
             ${this.tasks.map(task => this.renderTaskOverview(task)).join('')}
           </div>
@@ -228,7 +228,7 @@ export class EmbeddedTaskDashboard {
     const statusIcon = this.getStatusIcon(task.status)
     const taskName = this.escapeHtml(task.name || '未命名任务')
     const progress = task.progress || 0
-    
+
     return `
       <div class="task-overview-item ${statusClass}">
         <div class="task-overview-left">

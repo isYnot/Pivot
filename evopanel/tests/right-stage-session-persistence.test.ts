@@ -450,7 +450,7 @@ describe('workspace 级签跨重载（第115轮）', () => {
       store.rightStageStore.show({
         kind: 'workspace-browse',
         id: 'primary',
-        data: { path: 'D:/dev/github/EvoFlow' },
+        data: { path: 'D:/dev/github/Pivot' },
       })
       store.rightStageStore.show({ kind: 'mind-map', id: 'primary' })
       mem.flushRightStageSessionPersistence()
